@@ -4,3 +4,4 @@
 /data/cache/** -text
 /data/samples/** -text
 /data/ground_truth/positions/** -text
+/data/fixtures/** -text
