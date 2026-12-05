@@ -1,0 +1,6 @@
+* text=auto
+*.py text eol=lf
+/data/corpora/** -text
+/data/cache/** -text
+/data/samples/** -text
+/data/ground_truth/positions/** -text

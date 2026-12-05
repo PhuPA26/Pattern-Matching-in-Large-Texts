@@ -1,0 +1,24 @@
+{
+  "id": "english200",
+  "category": "natural_language",
+  "language": "English",
+  "url": "https://pizzachili.dcc.uchile.cl/texts/nlang/english.200MB.gz",
+  "source_page": "https://pizzachili.dcc.uchile.cl/texts.html",
+  "archive": "english.200MB.gz",
+  "format": "gzip",
+  "output": "english.200MB.txt",
+  "expected_bytes": 209715200,
+  "description": "Pizza&Chili prefix of concatenated Project Gutenberg English books.",
+  "license_note": "Follow Pizza&Chili and original Project Gutenberg text terms; rights can vary by jurisdiction.",
+  "bytes": 209715200,
+  "sha256": "825509473e2b0ac0dab8c4b8d2ac76641ae08cd30cd71df5764669e305c66876",
+  "md5": "a4b63099108c7c267e483333fc7be074",
+  "path": "data/corpora/english.200MB.txt",
+  "archive_fingerprint": {
+    "bytes": 78941298,
+    "sha256": "16da801a678d49942ff2a1c590daa7dcc1f1943133415851b9e068d126d155b2",
+    "md5": "755cc6128cda04f63a4e666666d531b9"
+  },
+  "retrieved_at_utc": "2026-10-29T08:45:24.280039+00:00",
+  "integrity": "CRC + output size + local SHA-256"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "dna200",
+  "category": "dna_sequence",
+  "language": "DNA symbols",
+  "url": "https://pizzachili.dcc.uchile.cl/texts/dna/dna.200MB.gz",
+  "source_page": "https://pizzachili.dcc.uchile.cl/texts.html",
+  "archive": "dna.200MB.gz",
+  "format": "gzip",
+  "output": "dna.200MB.txt",
+  "expected_bytes": 209715200,
+  "description": "Pizza&Chili DNA sequences originally obtained from Project Gutenberg; small alphabet and repetitions.",
+  "license_note": "Follow Pizza&Chili and original Project Gutenberg data terms.",
+  "bytes": 209715200,
+  "sha256": "705b604e87be53dd90a0f69eb5024716cb3b86ea1ebda439be035710dc040902",
+  "md5": "b4c0c94b398962aaa1016d206975a2d0",
+  "path": "data/corpora/dna.200MB.txt",
+  "archive_fingerprint": {
+    "bytes": 56671384,
+    "sha256": "522fc221e375ddd87e05484f58817c88a7bf1fa787af8a42c5b7b463815e4c25",
+    "md5": "236a56742557c92d3e3a0d172d3ca98e"
+  },
+  "retrieved_at_utc": "2026-10-29T08:45:42.663820+00:00",
+  "integrity": "CRC + output size + local SHA-256"
+}

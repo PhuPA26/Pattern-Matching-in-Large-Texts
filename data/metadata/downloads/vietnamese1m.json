@@ -1,0 +1,26 @@
+{
+  "id": "vietnamese1m",
+  "category": "vietnamese_natural_language",
+  "language": "Vietnamese UTF-8",
+  "url": "https://downloads.wortschatz-leipzig.de/corpora/vie_wikipedia_2021_1M.tar.gz",
+  "source_page": "https://wortschatz.uni-leipzig.de/en/download/Vietnamese",
+  "archive": "vie_wikipedia_2021_1M.tar.gz",
+  "format": "leipzig_tar",
+  "member_suffix": "vie_wikipedia_2021_1M-sentences.txt",
+  "output": "vie_wikipedia_2021_1M.txt",
+  "expected_records": 1000000,
+  "description": "Leipzig Vietnamese Wikipedia 2021, one million sentences. Remove only numeric sentence ID and its first TAB; retain sentence bytes and LF. Sentence order is the published corpus order, not original document order.",
+  "license_note": "Credit Leipzig Corpora Collection and Wikipedia. Check archive README and https://wortschatz.uni-leipzig.de/en/usage for exact terms; the web terms page was bot-protected during selection.",
+  "bytes": 134697442,
+  "sha256": "ea893bf32b2b5c61ae0c7c750dd7bbb111b7bd3135b8732f92763fad74bb7316",
+  "md5": "476a283721abf26bad7a7707a6e86cbc",
+  "records": 1000000,
+  "path": "data/corpora/vie_wikipedia_2021_1M.txt",
+  "archive_fingerprint": {
+    "bytes": 217200865,
+    "sha256": "d2bd8e39ae6b4a5d1e5b3adddd400280520361439d863dc6c1a783f3db0a9b50",
+    "md5": "ec2d7032d45071769925e20013c72ea4"
+  },
+  "retrieved_at_utc": "2026-10-29T08:48:48.809775+00:00",
+  "integrity": "CRC + output size + local SHA-256"
+}

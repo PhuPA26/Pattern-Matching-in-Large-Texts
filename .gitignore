@@ -1,0 +1,14 @@
+# Large datasets stay on disk in this repository; recreate them with the scripts.
+/data/corpora/
+/data/cache/
+/data/ground_truth/positions/
+/data/samples/
+__pycache__/
+*.part
+
+# Build và dữ liệu sinh ra (tái tạo bằng scripts/generate_data.ps1)
+/build/
+/data/generated/*
+!/data/generated/.gitkeep
+# Tài liệu ôn tập cá nhân, không thuộc đồ án
+/GK/

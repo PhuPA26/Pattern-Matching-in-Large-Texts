@@ -1,0 +1,269 @@
+{
+  "dataset_id": "dna200",
+  "dataset_sha256": "705b604e87be53dd90a0f69eb5024716cb3b86ea1ebda439be035710dc040902",
+  "offset_format": "unsigned 64-bit little-endian; zero-based bytes; sorted; overlaps included",
+  "reference": "Python mmap.find, advance start by 1 after each match; correctness oracle, not algorithm timing",
+  "coverage": "Only patterns marked oracle=true; workload samples without this flag have no precomputed full oracle",
+  "patterns": [
+    {
+      "pattern_id": "p0000",
+      "label": "natural_frequent_candidate",
+      "count": 142,
+      "first_offsets": [
+        5178053,
+        5781132,
+        5916318,
+        5956907,
+        6356213,
+        6580829,
+        10128415,
+        11866773,
+        13466042,
+        14335880
+      ],
+      "last_offsets": [
+        191874121,
+        193930771,
+        194934186,
+        197876761,
+        199250591,
+        199339909,
+        199738449,
+        204788890,
+        206632294,
+        206632318
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0000.u64",
+      "positions_sha256": "cfa440cbb9bc1b30e17706a9744924aef6668597ac28604e274493d7cf17fd0e",
+      "positions_bytes": 1136
+    },
+    {
+      "pattern_id": "p0001",
+      "label": "natural_frequent_candidate",
+      "count": 317586,
+      "first_offsets": [
+        3113,
+        3114,
+        3115,
+        3116,
+        3117,
+        8765,
+        8766,
+        8767,
+        8930,
+        8931
+      ],
+      "last_offsets": [
+        209714288,
+        209714289,
+        209714290,
+        209714291,
+        209714292,
+        209714293,
+        209714294,
+        209714295,
+        209714296,
+        209714297
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0001.u64",
+      "positions_sha256": "43bbc3390b4c0a0dab117f7c1d8994151640e275052efff59339cf54b2a9118e",
+      "positions_bytes": 2540688
+    },
+    {
+      "pattern_id": "p0002",
+      "label": "natural_frequent_candidate",
+      "count": 44985,
+      "first_offsets": [
+        27740,
+        49001,
+        58650,
+        68847,
+        79176,
+        83716,
+        92782,
+        94525,
+        94897,
+        105099
+      ],
+      "last_offsets": [
+        209624733,
+        209656306,
+        209658376,
+        209677236,
+        209677896,
+        209684283,
+        209698637,
+        209708476,
+        209711196,
+        209711338
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0002.u64",
+      "positions_sha256": "2fbaba09627cefb4815e115f202d1c7c8b9c47ff09422988ab67a27b5fe704ae",
+      "positions_bytes": 359880
+    },
+    {
+      "pattern_id": "p0003",
+      "label": "file_prefix",
+      "count": 1,
+      "first_offsets": [
+        0
+      ],
+      "last_offsets": [
+        0
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0003.u64",
+      "positions_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0004",
+      "label": "file_suffix",
+      "count": 1,
+      "first_offsets": [
+        209715168
+      ],
+      "last_offsets": [
+        209715168
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0004.u64",
+      "positions_sha256": "3429d259d99dc8af93a91c93d3f379b0a1c51b8337a2c9dba3e17262f10e5e05",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0005",
+      "label": "natural_boundary_4096",
+      "count": 1,
+      "first_offsets": [
+        4065
+      ],
+      "last_offsets": [
+        4065
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0005.u64",
+      "positions_sha256": "b0ed0bea45f26de80f289539e57af57bcecea50e820a8633afb9f3caae7577a6",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0006",
+      "label": "natural_boundary_65536",
+      "count": 1,
+      "first_offsets": [
+        65505
+      ],
+      "last_offsets": [
+        65505
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0006.u64",
+      "positions_sha256": "a366a3b2c040cdf08ccc867eb0bfa6758065799a47d4dbf3dcb2344f43ba7987",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0007",
+      "label": "natural_boundary_1048576",
+      "count": 1,
+      "first_offsets": [
+        1048545
+      ],
+      "last_offsets": [
+        1048545
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0007.u64",
+      "positions_sha256": "ccd9c07f4c18a4751808cd6d4368dccb3b175bdd42b6a10d48712291e603492e",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0008",
+      "label": "natural_boundary_4194304",
+      "count": 1,
+      "first_offsets": [
+        4194273
+      ],
+      "last_offsets": [
+        4194273
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0008.u64",
+      "positions_sha256": "53a33aae9d44e5b85c2879ce101cd0f69b33e6ed0e5399b08a01815af5c998d5",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0009",
+      "label": "natural_boundary_16777216",
+      "count": 1,
+      "first_offsets": [
+        16777185
+      ],
+      "last_offsets": [
+        16777185
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0009.u64",
+      "positions_sha256": "530e1d4bf3e21212f147cd7f3768c10d85d2788ac14719b47e50e20c1d2daa93",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0010",
+      "label": "natural_boundary_67108864",
+      "count": 1,
+      "first_offsets": [
+        67108833
+      ],
+      "last_offsets": [
+        67108833
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0010.u64",
+      "positions_sha256": "19c893268c0b5dc9b5be321e8b8cec48229a59794152f2e9183614321247dc6a",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0011",
+      "label": "shared_prefix_16",
+      "count": 1,
+      "first_offsets": [
+        69905066
+      ],
+      "last_offsets": [
+        69905066
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0011.u64",
+      "positions_sha256": "bd208cf37086d97a680e6606c0c8080baa77fef459b54cd40647be910b1e2d83",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0012",
+      "label": "shared_prefix_32",
+      "count": 1,
+      "first_offsets": [
+        69905066
+      ],
+      "last_offsets": [
+        69905066
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0012.u64",
+      "positions_sha256": "bd208cf37086d97a680e6606c0c8080baa77fef459b54cd40647be910b1e2d83",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0013",
+      "label": "shared_prefix_64",
+      "count": 1,
+      "first_offsets": [
+        69905066
+      ],
+      "last_offsets": [
+        69905066
+      ],
+      "positions_path": "data/ground_truth/positions/dna200/p0013.u64",
+      "positions_sha256": "bd208cf37086d97a680e6606c0c8080baa77fef459b54cd40647be910b1e2d83",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0014",
+      "label": "absent",
+      "count": 0,
+      "first_offsets": [],
+      "last_offsets": [],
+      "positions_path": "data/ground_truth/positions/dna200/p0014.u64",
+      "positions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "positions_bytes": 0
+    }
+  ]
+}

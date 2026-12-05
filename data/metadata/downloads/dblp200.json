@@ -1,0 +1,24 @@
+{
+  "id": "dblp200",
+  "category": "bibliographic_xml",
+  "language": "XML / bibliographic metadata",
+  "url": "https://pizzachili.dcc.uchile.cl/texts/xml/dblp.xml.200MB.gz",
+  "source_page": "https://pizzachili.dcc.uchile.cl/texts.html",
+  "archive": "dblp.xml.200MB.gz",
+  "format": "gzip",
+  "output": "dblp.xml.200MB.txt",
+  "expected_bytes": 209715200,
+  "description": "Pizza&Chili prefix of the September 2005 DBLP bibliography XML snapshot.",
+  "license_note": "Retain DBLP/Pizza&Chili attribution; consult original snapshot terms before redistribution. No assumed modern license for historical data.",
+  "bytes": 209715200,
+  "sha256": "d2b11f8bc6278febab11cd0f8bc46c265af04d159156697a3ec8b84ce3c3a9f7",
+  "md5": "094862463a45645e5a71fa6d8e7d9950",
+  "path": "data/corpora/dblp.xml.200MB.txt",
+  "archive_fingerprint": {
+    "bytes": 35897168,
+    "sha256": "46e74643b22fa8dfe5aa5c8ce234531d64fd3877843fdd40eeb76154ed85c8c1",
+    "md5": "b58bd51d79dbae7df9a3dc1d96eed5e9"
+  },
+  "retrieved_at_utc": "2026-10-29T08:45:35.215886+00:00",
+  "integrity": "CRC + output size + local SHA-256"
+}

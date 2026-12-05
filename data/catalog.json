@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "selection_date": "2026-10-29",
+  "offset_convention": "zero-based byte offsets; exact case-sensitive matches including overlaps",
+  "datasets": [
+    {
+      "id": "enwik9",
+      "category": "encyclopedia_xml",
+      "language": "primarily English, multilingual UTF-8",
+      "url": "https://mattmahoney.net/dc/enwik9.zip",
+      "source_page": "https://mattmahoney.net/dc/textdata.html",
+      "archive": "enwik9.zip",
+      "format": "zip",
+      "member": "enwik9",
+      "output": "enwik9.txt",
+      "expected_bytes": 1000000000,
+      "expected_md5": "e206c3450ac99950df65bf70ef61a12d",
+      "description": "First 10^9 bytes of English Wikipedia XML dump, March 2006; canonical benchmark bytes.",
+      "license_note": "Historical Wikipedia content; retain attribution and consult the original snapshot terms (GFDL-era). No new blanket license is asserted."
+    },
+    {
+      "id": "english200",
+      "category": "natural_language",
+      "language": "English",
+      "url": "https://pizzachili.dcc.uchile.cl/texts/nlang/english.200MB.gz",
+      "source_page": "https://pizzachili.dcc.uchile.cl/texts.html",
+      "archive": "english.200MB.gz",
+      "format": "gzip",
+      "output": "english.200MB.txt",
+      "expected_bytes": 209715200,
+      "description": "Pizza&Chili prefix of concatenated Project Gutenberg English books.",
+      "license_note": "Follow Pizza&Chili and original Project Gutenberg text terms; rights can vary by jurisdiction."
+    },
+    {
+      "id": "sources200",
+      "category": "source_code",
+      "language": "C/C++/Java and comments",
+      "url": "https://pizzachili.dcc.uchile.cl/texts/code/sources.200MB.gz",
+      "source_page": "https://pizzachili.dcc.uchile.cl/texts.html",
+      "archive": "sources.200MB.gz",
+      "format": "gzip",
+      "output": "sources.200MB.txt",
+      "expected_bytes": 209715200,
+      "description": "Pizza&Chili source code from Linux 2.6.11.6 and GCC 4.0.0 distributions.",
+      "license_note": "Original source file licenses apply, including GPL-family licenses. This dataset is not relicensed by this project."
+    },
+    {
+      "id": "dblp200",
+      "category": "bibliographic_xml",
+      "language": "XML / bibliographic metadata",
+      "url": "https://pizzachili.dcc.uchile.cl/texts/xml/dblp.xml.200MB.gz",
+      "source_page": "https://pizzachili.dcc.uchile.cl/texts.html",
+      "archive": "dblp.xml.200MB.gz",
+      "format": "gzip",
+      "output": "dblp.xml.200MB.txt",
+      "expected_bytes": 209715200,
+      "description": "Pizza&Chili prefix of the September 2005 DBLP bibliography XML snapshot.",
+      "license_note": "Retain DBLP/Pizza&Chili attribution; consult original snapshot terms before redistribution. No assumed modern license for historical data."
+    },
+    {
+      "id": "dna200",
+      "category": "dna_sequence",
+      "language": "DNA symbols",
+      "url": "https://pizzachili.dcc.uchile.cl/texts/dna/dna.200MB.gz",
+      "source_page": "https://pizzachili.dcc.uchile.cl/texts.html",
+      "archive": "dna.200MB.gz",
+      "format": "gzip",
+      "output": "dna.200MB.txt",
+      "expected_bytes": 209715200,
+      "description": "Pizza&Chili DNA sequences originally obtained from Project Gutenberg; small alphabet and repetitions.",
+      "license_note": "Follow Pizza&Chili and original Project Gutenberg data terms."
+    },
+    {
+      "id": "proteins200",
+      "category": "protein_sequence",
+      "language": "amino-acid symbols",
+      "url": "https://pizzachili.dcc.uchile.cl/texts/protein/proteins.200MB.gz",
+      "source_page": "https://pizzachili.dcc.uchile.cl/texts.html",
+      "archive": "proteins.200MB.gz",
+      "format": "gzip",
+      "output": "proteins.200MB.txt",
+      "expected_bytes": 209715200,
+      "description": "Pizza&Chili Swissprot protein sequence prefix; 20 common amino-acid letters plus separators/special symbols.",
+      "license_note": "Retain Swiss-Prot/Pizza&Chili attribution and consult source dataset terms."
+    },
+    {
+      "id": "vietnamese1m",
+      "category": "vietnamese_natural_language",
+      "language": "Vietnamese UTF-8",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/vie_wikipedia_2021_1M.tar.gz",
+      "source_page": "https://wortschatz.uni-leipzig.de/en/download/Vietnamese",
+      "archive": "vie_wikipedia_2021_1M.tar.gz",
+      "format": "leipzig_tar",
+      "member_suffix": "vie_wikipedia_2021_1M-sentences.txt",
+      "output": "vie_wikipedia_2021_1M.txt",
+      "expected_records": 1000000,
+      "description": "Leipzig Vietnamese Wikipedia 2021, one million sentences. Remove only numeric sentence ID and its first TAB; retain sentence bytes and LF. Sentence order is the published corpus order, not original document order.",
+      "license_note": "Credit Leipzig Corpora Collection and Wikipedia. Check archive README and https://wortschatz.uni-leipzig.de/en/usage for exact terms; the web terms page was bot-protected during selection."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "seed": 20261029,
+  "generator": "random.Random.randbytes with fixed 1 MiB calls, translated to lowercase ASCII; disjoint marker replacement",
+  "path": "data/corpora/boundary_stress.txt",
+  "plantings": [
+    {
+      "offset": 0,
+      "bytes": 14,
+      "label": "start_of_file"
+    },
+    {
+      "offset": 67174388,
+      "bytes": 12,
+      "label": "end_of_file"
+    },
+    {
+      "offset": 63,
+      "bytes": 13,
+      "label": "cross_64"
+    },
+    {
+      "offset": 128,
+      "bytes": 13,
+      "label": "starts_at_64"
+    },
+    {
+      "offset": 181,
+      "bytes": 11,
+      "label": "ends_at_64"
+    },
+    {
+      "offset": 308,
+      "bytes": 31,
+      "label": "utf8_split_64"
+    },
+    {
+      "offset": 4095,
+      "bytes": 15,
+      "label": "cross_4096"
+    },
+    {
+      "offset": 8192,
+      "bytes": 15,
+      "label": "starts_at_4096"
+    },
+    {
+      "offset": 12275,
+      "bytes": 13,
+      "label": "ends_at_4096"
+    },
+    {
+      "offset": 20466,
+      "bytes": 33,
+      "label": "utf8_split_4096"
+    },
+    {
+      "offset": 65535,
+      "bytes": 16,
+      "label": "cross_65536"
+    },
+    {
+      "offset": 131072,
+      "bytes": 16,
+      "label": "starts_at_65536"
+    },
+    {
+      "offset": 196594,
+      "bytes": 14,
+      "label": "ends_at_65536"
+    },
+    {
+      "offset": 327665,
+      "bytes": 34,
+      "label": "utf8_split_65536"
+    },
+    {
+      "offset": 1048575,
+      "bytes": 18,
+      "label": "cross_1048576"
+    },
+    {
+      "offset": 2097152,
+      "bytes": 18,
+      "label": "starts_at_1048576"
+    },
+    {
+      "offset": 3145712,
+      "bytes": 16,
+      "label": "ends_at_1048576"
+    },
+    {
+      "offset": 5242863,
+      "bytes": 36,
+      "label": "utf8_split_1048576"
+    },
+    {
+      "offset": 4194303,
+      "bytes": 18,
+      "label": "cross_4194304"
+    },
+    {
+      "offset": 8388608,
+      "bytes": 18,
+      "label": "starts_at_4194304"
+    },
+    {
+      "offset": 12582896,
+      "bytes": 16,
+      "label": "ends_at_4194304"
+    },
+    {
+      "offset": 20971503,
+      "bytes": 36,
+      "label": "utf8_split_4194304"
+    },
+    {
+      "offset": 16777215,
+      "bytes": 19,
+      "label": "cross_16777216"
+    },
+    {
+      "offset": 33554432,
+      "bytes": 19,
+      "label": "starts_at_16777216"
+    },
+    {
+      "offset": 50331631,
+      "bytes": 17,
+      "label": "ends_at_16777216"
+    },
+    {
+      "offset": 67108846,
+      "bytes": 37,
+      "label": "utf8_split_16777216"
+    },
+    {
+      "offset": 1048704,
+      "bytes": 7,
+      "label": "overlap_region"
+    },
+    {
+      "offset": 2097280,
+      "bytes": 22,
+      "label": "crlf_across_lines"
+    },
+    {
+      "offset": 3145856,
+      "bytes": 22,
+      "label": "unicode_nfc"
+    },
+    {
+      "offset": 3145984,
+      "bytes": 26,
+      "label": "unicode_nfd"
+    },
+    {
+      "offset": 8388731,
+      "bytes": 65537,
+      "label": "longer_than_64KiB_chunk"
+    }
+  ],
+  "known_overlap_offsets": {
+    "ABA": [
+      1048704,
+      1048706,
+      1048708
+    ],
+    "ABABA": [
+      1048704,
+      1048706
+    ]
+  },
+  "note": "Synthetic diagnostic corpus, not a naturally collected dataset. No Unicode normalization or case folding."
+}

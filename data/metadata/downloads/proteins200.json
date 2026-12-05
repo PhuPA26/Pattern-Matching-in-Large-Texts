@@ -1,0 +1,24 @@
+{
+  "id": "proteins200",
+  "category": "protein_sequence",
+  "language": "amino-acid symbols",
+  "url": "https://pizzachili.dcc.uchile.cl/texts/protein/proteins.200MB.gz",
+  "source_page": "https://pizzachili.dcc.uchile.cl/texts.html",
+  "archive": "proteins.200MB.gz",
+  "format": "gzip",
+  "output": "proteins.200MB.txt",
+  "expected_bytes": 209715200,
+  "description": "Pizza&Chili Swissprot protein sequence prefix; 20 common amino-acid letters plus separators/special symbols.",
+  "license_note": "Retain Swiss-Prot/Pizza&Chili attribution and consult source dataset terms.",
+  "bytes": 209715200,
+  "sha256": "517f122f439f26651201446cabe9f8da0a2a291bcb0427994ea9bf45bc2c07e2",
+  "md5": "168f32541252c20ffc8f0a7c432b6e8a",
+  "path": "data/corpora/proteins.200MB.txt",
+  "archive_fingerprint": {
+    "bytes": 97541481,
+    "sha256": "206a52098d4d06234472715737c8b6d0065f247566177b8579d50f61a8b5827a",
+    "md5": "e6331c85239f0884dc315b1950157fb0"
+  },
+  "retrieved_at_utc": "2026-10-29T08:46:24.162168+00:00",
+  "integrity": "CRC + output size + local SHA-256"
+}

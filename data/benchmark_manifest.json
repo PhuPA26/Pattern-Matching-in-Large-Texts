@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "seed": 20261029,
+  "datasets": [
+    {
+      "id": "enwik9",
+      "path": "data/corpora/enwik9.txt",
+      "bytes": 1000000000,
+      "sha256": "159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc",
+      "category": "encyclopedia_xml",
+      "patterns": 1000,
+      "oracle_patterns": 15,
+      "oracle_matches": 6718465
+    },
+    {
+      "id": "english200",
+      "path": "data/corpora/english.200MB.txt",
+      "bytes": 209715200,
+      "sha256": "825509473e2b0ac0dab8c4b8d2ac76641ae08cd30cd71df5764669e305c66876",
+      "category": "natural_language",
+      "patterns": 1000,
+      "oracle_patterns": 15,
+      "oracle_matches": 3036819
+    },
+    {
+      "id": "sources200",
+      "path": "data/corpora/sources.200MB.txt",
+      "bytes": 209715200,
+      "sha256": "d1d59296e31f9dcd41461c808a21e1fa05d9b6415ab474bfe5989720194db729",
+      "category": "source_code",
+      "patterns": 1000,
+      "oracle_patterns": 15,
+      "oracle_matches": 614204
+    },
+    {
+      "id": "dblp200",
+      "path": "data/corpora/dblp.xml.200MB.txt",
+      "bytes": 209715200,
+      "sha256": "d2b11f8bc6278febab11cd0f8bc46c265af04d159156697a3ec8b84ce3c3a9f7",
+      "category": "bibliographic_xml",
+      "patterns": 1000,
+      "oracle_patterns": 15,
+      "oracle_matches": 2066567
+    },
+    {
+      "id": "dna200",
+      "path": "data/corpora/dna.200MB.txt",
+      "bytes": 209715200,
+      "sha256": "705b604e87be53dd90a0f69eb5024716cb3b86ea1ebda439be035710dc040902",
+      "category": "dna_sequence",
+      "patterns": 1000,
+      "oracle_patterns": 15,
+      "oracle_matches": 362724
+    },
+    {
+      "id": "proteins200",
+      "path": "data/corpora/proteins.200MB.txt",
+      "bytes": 209715200,
+      "sha256": "517f122f439f26651201446cabe9f8da0a2a291bcb0427994ea9bf45bc2c07e2",
+      "category": "protein_sequence",
+      "patterns": 1000,
+      "oracle_patterns": 15,
+      "oracle_matches": 77043
+    },
+    {
+      "id": "vietnamese1m",
+      "path": "data/corpora/vie_wikipedia_2021_1M.txt",
+      "bytes": 134697442,
+      "sha256": "ea893bf32b2b5c61ae0c7c750dd7bbb111b7bd3135b8732f92763fad74bb7316",
+      "category": "vietnamese_natural_language",
+      "patterns": 1000,
+      "oracle_patterns": 15,
+      "oracle_matches": 250820
+    },
+    {
+      "id": "boundary_stress",
+      "path": "data/corpora/boundary_stress.txt",
+      "bytes": 67174400,
+      "sha256": "df63ae9ffac92aea155078b4d400fbb3110f5255bac8f1b59b552c43e574dca4",
+      "category": "synthetic_correctness",
+      "patterns": 1000,
+      "oracle_patterns": 37,
+      "oracle_matches": 65571
+    }
+  ],
+  "total_bytes": 2250447842,
+  "real_corpus_bytes": 2183273442,
+  "recommended_block_bytes": [
+    4096,
+    65536,
+    1048576,
+    4194304,
+    16777216,
+    67108864
+  ],
+  "recommended_workers": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "workload_pattern_counts": [
+    1,
+    10,
+    100,
+    1000
+  ]
+}

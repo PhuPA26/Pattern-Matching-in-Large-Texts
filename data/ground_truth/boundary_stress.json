@@ -1,0 +1,547 @@
+{
+  "dataset_id": "boundary_stress",
+  "dataset_sha256": "df63ae9ffac92aea155078b4d400fbb3110f5255bac8f1b59b552c43e574dca4",
+  "offset_format": "unsigned 64-bit little-endian; zero-based bytes; sorted; overlaps included",
+  "reference": "Python mmap.find, advance start by 1 after each match; correctness oracle, not algorithm timing",
+  "coverage": "Only patterns marked oracle=true; workload samples without this flag have no precomputed full oracle",
+  "patterns": [
+    {
+      "pattern_id": "p0000",
+      "label": "start_of_file",
+      "count": 1,
+      "first_offsets": [
+        0
+      ],
+      "last_offsets": [
+        0
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0000.u64",
+      "positions_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0001",
+      "label": "end_of_file",
+      "count": 1,
+      "first_offsets": [
+        67174388
+      ],
+      "last_offsets": [
+        67174388
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0001.u64",
+      "positions_sha256": "f34d1e6c73553bcedd81b92f9559462d6d1bea383fb7ec1d1cc290dd7fe3889b",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0002",
+      "label": "cross_64",
+      "count": 1,
+      "first_offsets": [
+        63
+      ],
+      "last_offsets": [
+        63
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0002.u64",
+      "positions_sha256": "8250ab532e40d24a67c08f58e0cd1d76cef63a045599ae5dc9279472cada42dd",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0003",
+      "label": "starts_at_64",
+      "count": 1,
+      "first_offsets": [
+        128
+      ],
+      "last_offsets": [
+        128
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0003.u64",
+      "positions_sha256": "b1b0bee5378188f5250138bcce25855f2617f9c55b20b9628e13d367c47404a9",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0004",
+      "label": "ends_at_64",
+      "count": 1,
+      "first_offsets": [
+        181
+      ],
+      "last_offsets": [
+        181
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0004.u64",
+      "positions_sha256": "a23e9ca1df29ecb08c3586787df4a1d12148eb6f205b62e79cda98df378389e0",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0005",
+      "label": "utf8_split_64",
+      "count": 1,
+      "first_offsets": [
+        308
+      ],
+      "last_offsets": [
+        308
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0005.u64",
+      "positions_sha256": "f62ecd515b90a93b5a3f45c460ee20fc5a21669eb75d491225a87fe0231a62aa",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0006",
+      "label": "cross_4096",
+      "count": 1,
+      "first_offsets": [
+        4095
+      ],
+      "last_offsets": [
+        4095
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0006.u64",
+      "positions_sha256": "8e724f600f50c21b6467d16f9811c71b9dfb8f9ac0f18dc08b8801409a94a576",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0007",
+      "label": "starts_at_4096",
+      "count": 1,
+      "first_offsets": [
+        8192
+      ],
+      "last_offsets": [
+        8192
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0007.u64",
+      "positions_sha256": "4c6d7e0c6891e6a9fa287ec16b85caf8bc7b4cf40e3d750591fb47e7e0403a9b",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0008",
+      "label": "ends_at_4096",
+      "count": 1,
+      "first_offsets": [
+        12275
+      ],
+      "last_offsets": [
+        12275
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0008.u64",
+      "positions_sha256": "6892c5f1ac9cd8b5652ac2565ff3bed7002315384c66ef2f125cef1378f20401",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0009",
+      "label": "utf8_split_4096",
+      "count": 1,
+      "first_offsets": [
+        20466
+      ],
+      "last_offsets": [
+        20466
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0009.u64",
+      "positions_sha256": "bea8359ae100a3582b4dd287a009a8c81fe20205437d5b762e70dbbcc6b51bb3",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0010",
+      "label": "cross_65536",
+      "count": 1,
+      "first_offsets": [
+        65535
+      ],
+      "last_offsets": [
+        65535
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0010.u64",
+      "positions_sha256": "3d73c71ad63f39a8a47bee131c1705f2b8c446a26c36ce5a9b6e6e4162fc9f86",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0011",
+      "label": "starts_at_65536",
+      "count": 1,
+      "first_offsets": [
+        131072
+      ],
+      "last_offsets": [
+        131072
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0011.u64",
+      "positions_sha256": "446bfbd9ec163187d37929dc2e44cc86f8403d574c2d841c9a5e4f3b5a0c20e3",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0012",
+      "label": "ends_at_65536",
+      "count": 1,
+      "first_offsets": [
+        196594
+      ],
+      "last_offsets": [
+        196594
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0012.u64",
+      "positions_sha256": "1db3b3017f185dcbc8cfb670e0ab40059cddd404067fa79e6af20c5e593d304f",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0013",
+      "label": "utf8_split_65536",
+      "count": 1,
+      "first_offsets": [
+        327665
+      ],
+      "last_offsets": [
+        327665
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0013.u64",
+      "positions_sha256": "7e120bcc02ef6a9461dbe99070b609cbc61d15b67420d976e49f18214ba43940",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0014",
+      "label": "cross_1048576",
+      "count": 1,
+      "first_offsets": [
+        1048575
+      ],
+      "last_offsets": [
+        1048575
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0014.u64",
+      "positions_sha256": "8870e385c1a1053d900027a97d06bee381a2b2c19cfdab9b4012e31221d9f799",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0015",
+      "label": "starts_at_1048576",
+      "count": 1,
+      "first_offsets": [
+        2097152
+      ],
+      "last_offsets": [
+        2097152
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0015.u64",
+      "positions_sha256": "291f6b4fa86b5fc9fd6e8a420eb811c2bf16f2db788344ba3eb0993378773e51",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0016",
+      "label": "ends_at_1048576",
+      "count": 1,
+      "first_offsets": [
+        3145712
+      ],
+      "last_offsets": [
+        3145712
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0016.u64",
+      "positions_sha256": "2f0162bccbc28542fcd175f9d786368750b91eff99310ac27266ace7e7e809e4",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0017",
+      "label": "utf8_split_1048576",
+      "count": 1,
+      "first_offsets": [
+        5242863
+      ],
+      "last_offsets": [
+        5242863
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0017.u64",
+      "positions_sha256": "f136b64e48fa1cab9abd286c0cfcc795d91061447d73e01529bfd4b572508fca",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0018",
+      "label": "cross_4194304",
+      "count": 1,
+      "first_offsets": [
+        4194303
+      ],
+      "last_offsets": [
+        4194303
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0018.u64",
+      "positions_sha256": "5004e6d19f501769041f29fd89ef3e825c752e03d211998f843071c52af7b87d",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0019",
+      "label": "starts_at_4194304",
+      "count": 1,
+      "first_offsets": [
+        8388608
+      ],
+      "last_offsets": [
+        8388608
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0019.u64",
+      "positions_sha256": "4513a1a516fbf1cb042bc78f9e9c4861a91aa218294f81230d0dcd0abdc84648",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0020",
+      "label": "ends_at_4194304",
+      "count": 1,
+      "first_offsets": [
+        12582896
+      ],
+      "last_offsets": [
+        12582896
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0020.u64",
+      "positions_sha256": "9e903f1705e98044940188e196fbc6a215b634823b9af400db9a4b3778c4f98a",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0021",
+      "label": "utf8_split_4194304",
+      "count": 1,
+      "first_offsets": [
+        20971503
+      ],
+      "last_offsets": [
+        20971503
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0021.u64",
+      "positions_sha256": "2d2502498d40fd6cfe52c33dea99b271ddd7f4db34ee12c098d6567edee9a799",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0022",
+      "label": "cross_16777216",
+      "count": 1,
+      "first_offsets": [
+        16777215
+      ],
+      "last_offsets": [
+        16777215
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0022.u64",
+      "positions_sha256": "90a2249a9949ea6b3d54de3b91b6c223b0236b0149f853affc38fe6279c77a68",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0023",
+      "label": "starts_at_16777216",
+      "count": 1,
+      "first_offsets": [
+        33554432
+      ],
+      "last_offsets": [
+        33554432
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0023.u64",
+      "positions_sha256": "9ee50aea7e52f17dc807488bbd631e368da3a3ad3d5a31ad4b0f049581366c4d",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0024",
+      "label": "ends_at_16777216",
+      "count": 1,
+      "first_offsets": [
+        50331631
+      ],
+      "last_offsets": [
+        50331631
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0024.u64",
+      "positions_sha256": "2647496733e3b0ce80c688832dffc5377f28edcd79902484e83df7168fea4586",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0025",
+      "label": "utf8_split_16777216",
+      "count": 1,
+      "first_offsets": [
+        67108846
+      ],
+      "last_offsets": [
+        67108846
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0025.u64",
+      "positions_sha256": "7b3d933ae1d1f61c362be319e83b49e1490ca74d64c02d499fdd9a73992e6cb5",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0026",
+      "label": "overlap_region",
+      "count": 1,
+      "first_offsets": [
+        1048704
+      ],
+      "last_offsets": [
+        1048704
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0026.u64",
+      "positions_sha256": "ac11d96a6e8e3bff7c079fa80d0c994219771f510e5ca7e8a256692d6a8876b1",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0027",
+      "label": "overlapping_ABA",
+      "count": 3,
+      "first_offsets": [
+        1048704,
+        1048706,
+        1048708
+      ],
+      "last_offsets": [
+        1048704,
+        1048706,
+        1048708
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0027.u64",
+      "positions_sha256": "58cae5bdf7b1fa739ad7c36884e4a5af6034db2b16ba33bfa78d4f720c5f11d5",
+      "positions_bytes": 24
+    },
+    {
+      "pattern_id": "p0028",
+      "label": "overlapping_ABABA",
+      "count": 2,
+      "first_offsets": [
+        1048704,
+        1048706
+      ],
+      "last_offsets": [
+        1048704,
+        1048706
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0028.u64",
+      "positions_sha256": "26fbe737cd058a20a6bb4369993372fb1514674bd356108f3a35177ced3fb40f",
+      "positions_bytes": 16
+    },
+    {
+      "pattern_id": "p0029",
+      "label": "suffix_BA",
+      "count": 3,
+      "first_offsets": [
+        1048705,
+        1048707,
+        1048709
+      ],
+      "last_offsets": [
+        1048705,
+        1048707,
+        1048709
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0029.u64",
+      "positions_sha256": "3a9a8f261159ccf8b4e8531fa0644d3718b27aa05da2e789cc1bb0daa95e5f82",
+      "positions_bytes": 24
+    },
+    {
+      "pattern_id": "p0030",
+      "label": "crlf_across_lines",
+      "count": 1,
+      "first_offsets": [
+        2097280
+      ],
+      "last_offsets": [
+        2097280
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0030.u64",
+      "positions_sha256": "85cecba9ce335d3d58a47116d79dc3d4e5b855422de902b0b2f343e561eaab5a",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0031",
+      "label": "unicode_nfc",
+      "count": 1,
+      "first_offsets": [
+        3145856
+      ],
+      "last_offsets": [
+        3145856
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0031.u64",
+      "positions_sha256": "0dade7da24107fafbd1f548abfdf76654644377dfb0f26b26387fae7b4cbd228",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0032",
+      "label": "unicode_nfd",
+      "count": 1,
+      "first_offsets": [
+        3145984
+      ],
+      "last_offsets": [
+        3145984
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0032.u64",
+      "positions_sha256": "2562db2bea2d0649c51eb911040f7935ac036c265d2c61867bbdf74a4c4c0210",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0033",
+      "label": "longer_than_64KiB_chunk",
+      "count": 1,
+      "first_offsets": [
+        8388731
+      ],
+      "last_offsets": [
+        8388731
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0033.u64",
+      "positions_sha256": "e74f15e672f3a3f1ee5741a53c4499fa6e223ef3593655cfc73dcefe63911503",
+      "positions_bytes": 8
+    },
+    {
+      "pattern_id": "p0034",
+      "label": "dense_overlapping_matches",
+      "count": 65532,
+      "first_offsets": [
+        8388731,
+        8388732,
+        8388733,
+        8388734,
+        8388735,
+        8388736,
+        8388737,
+        8388738,
+        8388739,
+        8388740
+      ],
+      "last_offsets": [
+        8454253,
+        8454254,
+        8454255,
+        8454256,
+        8454257,
+        8454258,
+        8454259,
+        8454260,
+        8454261,
+        8454262
+      ],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0034.u64",
+      "positions_sha256": "12a10989fa3f1892cf13bd57df45807e8797662d1bb3bbd4f9e39fcf5e35c895",
+      "positions_bytes": 524256
+    },
+    {
+      "pattern_id": "p0035",
+      "label": "long_near_miss",
+      "count": 0,
+      "first_offsets": [],
+      "last_offsets": [],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0035.u64",
+      "positions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "positions_bytes": 0
+    },
+    {
+      "pattern_id": "p0036",
+      "label": "absent",
+      "count": 0,
+      "first_offsets": [],
+      "last_offsets": [],
+      "positions_path": "data/ground_truth/positions/boundary_stress/p0036.u64",
+      "positions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "positions_bytes": 0
+    }
+  ]
+}

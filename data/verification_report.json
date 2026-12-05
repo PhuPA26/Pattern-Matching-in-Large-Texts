@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "fixture_checks": 42,
+  "planted_markers": "PASS",
+  "elapsed_seconds": 72.782,
+  "datasets": [
+    {
+      "id": "enwik9",
+      "status": "PASS",
+      "bytes": 1000000000,
+      "sha256": "159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc",
+      "utf8": "strict_utf8_pass",
+      "workload_patterns": 1000,
+      "oracle_patterns": 15,
+      "block_sizes_verified": [
+        1048576
+      ],
+      "offsets_compared": 6718465
+    },
+    {
+      "id": "english200",
+      "status": "PASS",
+      "bytes": 209715200,
+      "sha256": "825509473e2b0ac0dab8c4b8d2ac76641ae08cd30cd71df5764669e305c66876",
+      "utf8": "not_required_for_byte_corpus",
+      "workload_patterns": 1000,
+      "oracle_patterns": 15,
+      "block_sizes_verified": [
+        1048576
+      ],
+      "offsets_compared": 3036819
+    },
+    {
+      "id": "sources200",
+      "status": "PASS",
+      "bytes": 209715200,
+      "sha256": "d1d59296e31f9dcd41461c808a21e1fa05d9b6415ab474bfe5989720194db729",
+      "utf8": "not_required_for_byte_corpus",
+      "workload_patterns": 1000,
+      "oracle_patterns": 15,
+      "block_sizes_verified": [
+        1048576
+      ],
+      "offsets_compared": 614204
+    },
+    {
+      "id": "dblp200",
+      "status": "PASS",
+      "bytes": 209715200,
+      "sha256": "d2b11f8bc6278febab11cd0f8bc46c265af04d159156697a3ec8b84ce3c3a9f7",
+      "utf8": "not_required_for_byte_corpus",
+      "workload_patterns": 1000,
+      "oracle_patterns": 15,
+      "block_sizes_verified": [
+        1048576
+      ],
+      "offsets_compared": 2066567
+    },
+    {
+      "id": "dna200",
+      "status": "PASS",
+      "bytes": 209715200,
+      "sha256": "705b604e87be53dd90a0f69eb5024716cb3b86ea1ebda439be035710dc040902",
+      "utf8": "not_required_for_byte_corpus",
+      "workload_patterns": 1000,
+      "oracle_patterns": 15,
+      "block_sizes_verified": [
+        1048576
+      ],
+      "offsets_compared": 362724
+    },
+    {
+      "id": "proteins200",
+      "status": "PASS",
+      "bytes": 209715200,
+      "sha256": "517f122f439f26651201446cabe9f8da0a2a291bcb0427994ea9bf45bc2c07e2",
+      "utf8": "not_required_for_byte_corpus",
+      "workload_patterns": 1000,
+      "oracle_patterns": 15,
+      "block_sizes_verified": [
+        1048576
+      ],
+      "offsets_compared": 77043
+    },
+    {
+      "id": "vietnamese1m",
+      "status": "PASS",
+      "bytes": 134697442,
+      "sha256": "ea893bf32b2b5c61ae0c7c750dd7bbb111b7bd3135b8732f92763fad74bb7316",
+      "utf8": "strict_utf8_pass",
+      "workload_patterns": 1000,
+      "oracle_patterns": 15,
+      "block_sizes_verified": [
+        1048576
+      ],
+      "offsets_compared": 250820
+    },
+    {
+      "id": "boundary_stress",
+      "status": "PASS",
+      "bytes": 67174400,
+      "sha256": "df63ae9ffac92aea155078b4d400fbb3110f5255bac8f1b59b552c43e574dca4",
+      "utf8": "strict_utf8_pass",
+      "workload_patterns": 1000,
+      "oracle_patterns": 37,
+      "block_sizes_verified": [
+        1048576,
+        65536
+      ],
+      "offsets_compared": 131142
+    }
+  ],
+  "scope": "Dataset integrity and correctness oracles; not timing evidence for KMP, Rabin-Karp, Aho-Corasick or parallel speedup"
+}
