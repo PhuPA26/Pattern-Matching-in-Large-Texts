@@ -5,7 +5,7 @@
 /data/samples/
 __pycache__/
 *.part
-
+.vscode/
 # Build và dữ liệu sinh ra (tái tạo bằng scripts/generate_data.ps1)
 /build/
 /data/generated/*

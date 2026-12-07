@@ -1,0 +1,6 @@
+{
+  "cmake.sourceDirectory": "D:/Baigiang/Tính toán song song/project/Pattern-Matching-in-Large-Texts",
+  "terminal.integrated.env.windows": {
+    "PATH": "C:\\Strawberry\\c\\bin;${env:PATH}"
+  }
+}
