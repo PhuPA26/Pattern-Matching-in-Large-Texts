@@ -87,7 +87,7 @@ target_link_libraries(pts_datagen PRIVATE pts_core)
 # Kiểm thử
 # ---------------------------------------------------------------------------
 enable_testing()
-foreach(test_name test_file_reader test_search_correctness test_dot_product)
+foreach(test_name test_file_reader test_search_correctness test_dot_product test_race_condition)
     add_executable(${test_name} tests/${test_name}.cpp)
     target_link_libraries(${test_name} PRIVATE pts_core)
     add_test(NAME ${test_name} COMMAND ${test_name})
