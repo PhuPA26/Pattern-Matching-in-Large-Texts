@@ -23,6 +23,11 @@ inline void kmpScan(const char* text, size_t begin, size_t end, size_t ownEnd, s
     size_t j = 0;                                    // số ký tự đầu của mẫu đang khớp liên tiếp
     for (size_t i = begin; i < end; ++i)             // duyệt từng ký tự văn bản, i KHÔNG bao giờ lùi
     {
+        // Dừng sớm (TV2): i - j là vị trí bắt đầu của đoạn đang khớp dở và chỉ tăng dần.
+        // Khi nó >= ownEnd thì mọi lần khớp tìm được từ đây đều bị bỏ (thuộc khối sau),
+        // nên dừng luôn thay vì quét hết phần overlap. Bản tuần tự (ownEnd = N) không bao giờ vào nhánh này.
+        if (i - j >= ownEnd)
+            break;
         // Ký tự text[i] không khớp pattern[j]: lùi j về lps[j-1]
         // (độ dài tiền tố dài nhất của mẫu vẫn còn khớp), thử lại cho tới khi khớp hoặc j = 0.
         while (j > 0 && text[i] != pattern[j])
