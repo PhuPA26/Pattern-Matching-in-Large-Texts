@@ -1,6 +1,6 @@
 ﻿# Môi trường thực nghiệm
 
-Thu thập lúc: 2026-12-16 23:29:45 bằng scripts/collect_env.ps1
+Thu thập lúc: 2026-12-16 23:30:10 bằng scripts/collect_env.ps1
 
 | Mục | Giá trị |
 |---|---|
