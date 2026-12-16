@@ -1,0 +1,37 @@
+\frametitle{KMP song song trên RAM (\code {searchKMPParallel})}\framesubtitle {Mỗi luồng ghi vào vector riêng, nối theo thứ tự luồng sau barrier}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+\begin{lstlisting}[style=hustcode, language=C++]
+const size_t totalPos  = n - m + 1;
+const size_t numChunks = (totalPos + C - 1) / C;
+const int threads = min(numThreads, numChunks);
+vector<vector<size_t>> parts(threads);
+
+#pragma omp parallel num_threads(threads)
+{
+  auto& local = parts[omp_get_thread_num()];
+  #pragma omp for schedule(static)
+  for (size_t c = 0; c < numChunks; ++c) {
+    size_t start = c * C;
+    size_t end   = start + min(C, totalPos - start);
+    size_t scanEnd = min(end + m - 1, n); // +M-1
+    kmpScan(text, start, scanEnd, end, 0,
+            pattern, lps, local);
+  }
+}  // barrier ngam
+for (auto& p : parts)  // noi theo thu tu luong
+  result.insert(result.end(), p.begin(), p.end());
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Điểm chính}
+        \small
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \code{text}, \code{pattern}, \code{lps}: \textbf{chỉ đọc}, dùng chung.
+          \item Kết quả: \code{parts[tid]} riêng từng luồng $\Rightarrow$ không race, không cần \code{critical}.
+          \item Đo riêng: \code{preprocess} (LPS), \code{search}, \code{merge}.
+          \item Độ phức tạp: $O\!\left(M + \frac{N + K(M-1)}{p} + R\right)$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}

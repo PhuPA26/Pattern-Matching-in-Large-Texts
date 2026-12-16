@@ -1,0 +1,7 @@
+\beamer@sectionintoc {1}{Bài toán và yêu cầu}{3}{0}{1}
+\beamer@sectionintoc {2}{Thuật toán KMP tuần tự}{5}{0}{2}
+\beamer@sectionintoc {3}{Thiết kế song song theo PCAM và xử lý ranh giới khối}{8}{0}{3}
+\beamer@sectionintoc {4}{Cài đặt và kiểm chứng}{13}{0}{4}
+\beamer@sectionintoc {5}{Bài chung A1: tích vô hướng}{18}{0}{5}
+\beamer@sectionintoc {6}{Phương pháp đo và kết quả}{20}{0}{6}
+\beamer@sectionintoc {7}{Sản phẩm và kết luận}{27}{0}{7}

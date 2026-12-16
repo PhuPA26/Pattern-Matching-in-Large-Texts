@@ -1,0 +1,205 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{kmp1977}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=ec08e6f01da5f3814f28a70c89c64656}{%
+           family={Knuth},
+           familyi={K\bibinitperiod},
+           given={Donald\bibnamedelima E.},
+           giveni={D\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=178dd9ead3f16cdc777a67d0d94cfab9}{%
+           family={Morris},
+           familyi={M\bibinitperiod},
+           given={James\bibnamedelima H.},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=068b10476f97392aa59f421bb931fa88}{%
+           family={Pratt},
+           familyi={P\bibinitperiod},
+           given={Vaughan\bibnamedelima R.},
+           giveni={V\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \strng{namehash}{bdb7650fb32d3ea7897427911d6d66f6}
+      \strng{fullhash}{d7561c4cdc52c8e26621d5e1995a62af}
+      \strng{fullhashraw}{d7561c4cdc52c8e26621d5e1995a62af}
+      \strng{bibnamehash}{d7561c4cdc52c8e26621d5e1995a62af}
+      \strng{authorbibnamehash}{d7561c4cdc52c8e26621d5e1995a62af}
+      \strng{authornamehash}{bdb7650fb32d3ea7897427911d6d66f6}
+      \strng{authorfullhash}{d7561c4cdc52c8e26621d5e1995a62af}
+      \strng{authorfullhashraw}{d7561c4cdc52c8e26621d5e1995a62af}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{SIAM Journal on Computing}
+      \field{number}{2}
+      \field{title}{Fast Pattern Matching in Strings}
+      \field{volume}{6}
+      \field{year}{1977}
+      \field{pages}{323\bibrangedash 350}
+      \range{pages}{28}
+    \endentry
+    \entry{karp1987}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=5290385c419686f6312edeb3578dc9cf}{%
+           family={Karp},
+           familyi={K\bibinitperiod},
+           given={Richard\bibnamedelima M.},
+           giveni={R\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=d186d95ce7d033a70e4582d23fdd4da6}{%
+           family={Rabin},
+           familyi={R\bibinitperiod},
+           given={Michael\bibnamedelima O.},
+           giveni={M\bibinitperiod\bibinitdelim O\bibinitperiod}}}%
+      }
+      \strng{namehash}{02d6ead8f7b6e5cfc82c2f83510d739e}
+      \strng{fullhash}{02d6ead8f7b6e5cfc82c2f83510d739e}
+      \strng{fullhashraw}{02d6ead8f7b6e5cfc82c2f83510d739e}
+      \strng{bibnamehash}{02d6ead8f7b6e5cfc82c2f83510d739e}
+      \strng{authorbibnamehash}{02d6ead8f7b6e5cfc82c2f83510d739e}
+      \strng{authornamehash}{02d6ead8f7b6e5cfc82c2f83510d739e}
+      \strng{authorfullhash}{02d6ead8f7b6e5cfc82c2f83510d739e}
+      \strng{authorfullhashraw}{02d6ead8f7b6e5cfc82c2f83510d739e}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IBM Journal of Research and Development}
+      \field{number}{2}
+      \field{title}{Efficient Randomized Pattern-Matching Algorithms}
+      \field{volume}{31}
+      \field{year}{1987}
+      \field{pages}{249\bibrangedash 260}
+      \range{pages}{12}
+    \endentry
+    \entry{aho1975}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=87e9142329f09390b038692270dc2168}{%
+           family={Aho},
+           familyi={A\bibinitperiod},
+           given={Alfred\bibnamedelima V.},
+           giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=65b65a5cded071310bcde7c516c99e08}{%
+           family={Corasick},
+           familyi={C\bibinitperiod},
+           given={Margaret\bibnamedelima J.},
+           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{c7f0ca070d60353d9cbffd164f4fd84d}
+      \strng{fullhash}{c7f0ca070d60353d9cbffd164f4fd84d}
+      \strng{fullhashraw}{c7f0ca070d60353d9cbffd164f4fd84d}
+      \strng{bibnamehash}{c7f0ca070d60353d9cbffd164f4fd84d}
+      \strng{authorbibnamehash}{c7f0ca070d60353d9cbffd164f4fd84d}
+      \strng{authornamehash}{c7f0ca070d60353d9cbffd164f4fd84d}
+      \strng{authorfullhash}{c7f0ca070d60353d9cbffd164f4fd84d}
+      \strng{authorfullhashraw}{c7f0ca070d60353d9cbffd164f4fd84d}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Communications of the ACM}
+      \field{number}{6}
+      \field{title}{Efficient String Matching: An Aid to Bibliographic Search}
+      \field{volume}{18}
+      \field{year}{1975}
+      \field{pages}{333\bibrangedash 340}
+      \range{pages}{8}
+    \endentry
+    \entry{foster1995}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=ef1fd4a400dec702b5baeeac0f942be7}{%
+           family={Foster},
+           familyi={F\bibinitperiod},
+           given={Ian},
+           giveni={I\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Addison-Wesley}%
+      }
+      \strng{namehash}{ef1fd4a400dec702b5baeeac0f942be7}
+      \strng{fullhash}{ef1fd4a400dec702b5baeeac0f942be7}
+      \strng{fullhashraw}{ef1fd4a400dec702b5baeeac0f942be7}
+      \strng{bibnamehash}{ef1fd4a400dec702b5baeeac0f942be7}
+      \strng{authorbibnamehash}{ef1fd4a400dec702b5baeeac0f942be7}
+      \strng{authornamehash}{ef1fd4a400dec702b5baeeac0f942be7}
+      \strng{authorfullhash}{ef1fd4a400dec702b5baeeac0f942be7}
+      \strng{authorfullhashraw}{ef1fd4a400dec702b5baeeac0f942be7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Designing and Building Parallel Programs}
+      \field{year}{1995}
+    \endentry
+    \entry{openmp52}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=d9c1cca3c39d86eea86d0fdfa7d70cfd}{%
+           family={{OpenMP Architecture Review Board}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{d9c1cca3c39d86eea86d0fdfa7d70cfd}
+      \strng{fullhash}{d9c1cca3c39d86eea86d0fdfa7d70cfd}
+      \strng{fullhashraw}{d9c1cca3c39d86eea86d0fdfa7d70cfd}
+      \strng{bibnamehash}{d9c1cca3c39d86eea86d0fdfa7d70cfd}
+      \strng{authorbibnamehash}{d9c1cca3c39d86eea86d0fdfa7d70cfd}
+      \strng{authornamehash}{d9c1cca3c39d86eea86d0fdfa7d70cfd}
+      \strng{authorfullhash}{d9c1cca3c39d86eea86d0fdfa7d70cfd}
+      \strng{authorfullhashraw}{d9c1cca3c39d86eea86d0fdfa7d70cfd}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{OpenMP Application Programming Interface, Version 5.2}
+      \field{year}{2021}
+    \endentry
+    \entry{pizzachili}{misc}{}{}
+      \name{author}{2}{}{%
+        {{hash=a56d83e896383417c553388f0e01ad7a}{%
+           family={Ferragina},
+           familyi={F\bibinitperiod},
+           given={Paolo},
+           giveni={P\bibinitperiod}}}%
+        {{hash=697bd3656cca495b0dc036e828de9cc6}{%
+           family={Navarro},
+           familyi={N\bibinitperiod},
+           given={Gonzalo},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{702211f1f61bb2dd53638cb3e2674674}
+      \strng{fullhash}{702211f1f61bb2dd53638cb3e2674674}
+      \strng{fullhashraw}{702211f1f61bb2dd53638cb3e2674674}
+      \strng{bibnamehash}{702211f1f61bb2dd53638cb3e2674674}
+      \strng{authorbibnamehash}{702211f1f61bb2dd53638cb3e2674674}
+      \strng{authornamehash}{702211f1f61bb2dd53638cb3e2674674}
+      \strng{authorfullhash}{702211f1f61bb2dd53638cb3e2674674}
+      \strng{authorfullhashraw}{702211f1f61bb2dd53638cb3e2674674}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://pizzachili.dcc.uchile.cl/texts.html}}
+      \field{title}{Pizza\&Chili Corpus: Compressed Indexes and their Testbeds}
+      \field{year}{2005}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

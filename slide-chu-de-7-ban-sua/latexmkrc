@@ -1,0 +1,4 @@
+# Biên dịch bằng LuaLaTeX + Biber (Overleaf, VS Code LaTeX Workshop và latexmk đều đọc tệp này)
+$pdf_mode = 4;
+$lualatex = 'lualatex -interaction=nonstopmode -synctex=1 %O %S';
+$bibtex_use = 2;

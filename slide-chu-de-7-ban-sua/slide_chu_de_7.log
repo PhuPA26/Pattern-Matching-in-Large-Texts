@@ -1,0 +1,2722 @@
+This is LuaHBTeX, Version 1.25.7 (MiKTeX 26.5) (format=lualatex 2026.11.22)  17 DEC 2026 00:04
+ restricted system commands enabled.
+ file:line:error style messages enabled.
+**"d:/Baigiang/Tính toán song song/slide-chu-de-7-ban-sua/slide_chu_de_7"
+("d:/Baigiang/Tính toán song song/slide-chu-de-7-ban-sua/slide_chu_de_7.tex"
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-09-09>
+Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
+Lua module: lualibs 2023-07-13 v2.76 ConTeXt Lua standard libraries.
+Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended 
+collection.
+luaotfload | conf : Root cache directory is "C:/Users/ThinkPad/AppData/Local/MiK
+TeX/luatex-cache/generic/names".
+luaotfload | init : Loading fontloader "fontloader-2023-12-28.lua" from kpse-res
+olved path "D:/MikTex/tex/luatex/luaotfload/fontloader-2023-12-28.lua".
+Lua-only attribute luaotfload@noligature = 1
+luaotfload | init : Context OpenType loader version 3.134
+Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
+Inserting `luaotfload.node_processor' in `hpack_filter'.
+Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
+Inserting `luaotfload.define_font' in `define_font'.
+Lua-only attribute luaotfload_color_attribute = 2
+luaotfload | conf : Root cache directory is "C:/Users/ThinkPad/AppData/Local/MiK
+TeX/luatex-cache/generic/names".
+Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
+Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
+Removing  `luaotfload.glyph_stream' from `glyph_stream_provider'.
+Inserting `luaotfload.harf.glyphstream' in `glyph_stream_provider'.
+Inserting `luaotfload.harf.finalize_vlist' in `post_linebreak_filter'.
+Inserting `luaotfload.harf.finalize_hlist' in `hpack_filter'.
+Inserting `luaotfload.cleanup_files' in `wrapup_run'.
+Inserting `luaotfload.harf.finalize_unicode' in `finish_pdffile'.
+Inserting `luaotfload.glyphinfo' in `glyph_info'.
+Lua-only attribute luaotfload.letterspace_done = 3
+Inserting `luaotfload.aux.set_sscale_dimens' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
+Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
+Inserting `tracingstacklevels' in `input_level_string'. (D:/MikTex/tex/latex/be
+amer/beamer.cls
+Document Class: beamer 2026/08/20 v3.78 A class for typesetting presentations
+(D:/MikTex/tex/latex/beamer/beamerbasemodes.sty
+(D:/MikTex/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count274
+)
+\beamer@tempbox=\box53
+\beamer@tempcount=\count275
+\c@beamerpauses=\count276
+
+(D:/MikTex/tex/latex/beamer/beamerbasedecode.sty
+\beamer@slideinframe=\count277
+\beamer@minimum=\count278
+\beamer@decode@box=\box54
+)
+\beamer@commentbox=\box55
+\beamer@modecount=\count279
+)
+(D:/MikTex/tex/generic/iftex/iftex.sty
+Package: iftex 2026/11/17 v1.0h TeX engine tests
+)
+\headdp=\dimen149
+\footheight=\dimen150
+\sidebarheight=\dimen151
+\beamer@tempdim=\dimen152
+\beamer@finalheight=\dimen153
+\beamer@animht=\dimen154
+\beamer@animdp=\dimen155
+\beamer@animwd=\dimen156
+\beamer@leftmargin=\dimen157
+\beamer@rightmargin=\dimen158
+\beamer@leftsidebar=\dimen159
+\beamer@rightsidebar=\dimen160
+\beamer@boxsize=\dimen161
+\beamer@vboxoffset=\dimen162
+\beamer@descdefault=\dimen163
+\beamer@descriptionwidth=\dimen164
+\beamer@lastskip=\skip49
+\beamer@areabox=\box56
+\beamer@animcurrent=\box57
+\beamer@animshowbox=\box58
+\beamer@sectionbox=\box59
+\beamer@logobox=\box60
+\beamer@linebox=\box61
+\beamer@sectioncount=\count280
+\beamer@subsubsectionmax=\count281
+\beamer@subsectionmax=\count282
+\beamer@sectionmax=\count283
+\beamer@totalheads=\count284
+\beamer@headcounter=\count285
+\beamer@partstartpage=\count286
+\beamer@sectionstartpage=\count287
+\beamer@subsectionstartpage=\count288
+\beamer@animationtempa=\count289
+\beamer@animationtempb=\count290
+\beamer@xpos=\count291
+\beamer@ypos=\count292
+\beamer@ypos@offset=\count293
+\beamer@showpartnumber=\count294
+\beamer@currentsubsection=\count295
+\beamer@coveringdepth=\count296
+\beamer@sectionadjust=\count297
+\beamer@toclastsection=\count298
+\beamer@tocsectionnumber=\count299
+
+(D:/MikTex/tex/latex/beamer/beamerbaseoptions.sty
+(D:/MikTex/tex/latex/graphics/keyval.sty
+Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+))
+\beamer@paperwidth=\skip50
+\beamer@paperheight=\skip51
+
+(D:/MikTex/tex/latex/geometry/geometry.sty
+Package: geometry 2026/11/15 v6.2 Page Geometry
+
+(D:/MikTex/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2026/10/27 v1.7 ifvtex compatibility package
+)
+\Gm@cnth=\count300
+\Gm@cntv=\count301
+\c@Gm@tempcnt=\count302
+\Gm@bindingoffset=\dimen165
+\Gm@wd@mp=\dimen166
+\Gm@odd@mp=\dimen167
+\Gm@even@mp=\dimen168
+\Gm@layoutwidth=\dimen169
+\Gm@layoutheight=\dimen170
+\Gm@layouthoffset=\dimen171
+\Gm@layoutvoffset=\dimen172
+\Gm@dimlist=\toks18
+
+(D:/MikTex/tex/latex/geometry/geometry.cfg))
+(D:/MikTex/tex/latex/pgf/math/pgfmath.sty
+(D:/MikTex/tex/latex/pgf/utilities/pgfrcs.sty
+(D:/MikTex/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks19
+\pgfutil@tempdima=\dimen173
+\pgfutil@tempdimb=\dimen174
+)
+(D:/MikTex/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box62
+)
+(D:/MikTex/tex/generic/pgf/utilities/pgfrcs.code.tex
+(D:/MikTex/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2026-08-01 v3.1.12 (3.1.12)
+))
+(D:/MikTex/tex/latex/pgf/utilities/pgfkeys.sty
+(D:/MikTex/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks20
+\pgfkeys@temptoks=\toks21
+
+(D:/MikTex/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks22
+)))
+(D:/MikTex/tex/generic/pgf/math/pgfmath.code.tex
+(D:/MikTex/tex/generic/pgf/math/pgfmathutil.code.tex
+\pgf@x=\dimen175
+\pgf@xa=\dimen176
+\pgf@xb=\dimen177
+\pgf@xc=\dimen178
+\pgf@y=\dimen179
+\pgf@ya=\dimen180
+\pgf@yb=\dimen181
+\pgf@yc=\dimen182
+\c@pgf@counta=\count303
+\c@pgf@countb=\count304
+\c@pgf@countc=\count305
+\c@pgf@countd=\count306
+)
+(D:/MikTex/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen183
+\pgfmath@count=\count307
+\pgfmath@box=\box63
+\pgfmath@toks=\toks23
+\pgfmath@stack@operand=\toks24
+\pgfmath@stack@operation=\toks25
+)
+(D:/MikTex/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(D:/MikTex/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex)
+(D:/MikTex/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex)
+(D:/MikTex/tex/generic/pgf/math/pgfmathfunctions.random.code.tex)
+(D:/MikTex/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex)
+(D:/MikTex/tex/generic/pgf/math/pgfmathfunctions.base.code.tex)
+(D:/MikTex/tex/generic/pgf/math/pgfmathfunctions.round.code.tex)
+(D:/MikTex/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex)
+(D:/MikTex/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex)
+(D:/MikTex/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(D:/MikTex/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count308
+)))
+(D:/MikTex/tex/latex/base/size10.clo
+File: size10.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
+luaotfload | db : Font names database loaded from C:/Users/ThinkPad/AppData/Loca
+l/MiKTeX/luatex-cache/generic/names/luaotfload-names.luc.gz)
+(D:/MikTex/tex/latex/pgf/basiclayer/pgfcore.sty
+(D:/MikTex/tex/latex/graphics/graphicx.sty
+Package: graphicx 2026-06-26 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(D:/MikTex/tex/latex/graphics/graphics.sty
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
+
+(D:/MikTex/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(D:/MikTex/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: luatex.def on input line 106.
+
+(D:/MikTex/tex/latex/graphics-def/luatex.def
+File: luatex.def 2025/09/29 v1.2f Graphics/color driver for luatex
+))
+\Gin@req@height=\dimen184
+\Gin@req@width=\dimen185
+)
+(D:/MikTex/tex/latex/pgf/systemlayer/pgfsys.sty
+(D:/MikTex/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2026-08-01 v3.1.12 (3.1.12)
+\pgf@x=\dimen186
+\pgf@y=\dimen187
+\pgf@xa=\dimen188
+\pgf@ya=\dimen189
+\pgf@xb=\dimen190
+\pgf@yb=\dimen191
+\pgf@xc=\dimen192
+\pgf@yc=\dimen193
+\pgf@xd=\dimen194
+\pgf@yd=\dimen195
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count309
+\c@pgf@countb=\count310
+\c@pgf@countc=\count311
+\c@pgf@countd=\count312
+\t@pgf@toka=\toks26
+\t@pgf@tokb=\toks27
+\t@pgf@tokc=\toks28
+\pgf@sys@id@count=\count313
+Lua function pgfsys@strcmp = 31
+(D:/MikTex/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2026-08-01 v3.1.12 (3.1.12)
+)
+Driver file for pgf: pgfsys-luatex.def
+
+(D:/MikTex/tex/generic/pgf/systemlayer/pgfsys-luatex.def
+File: pgfsys-luatex.def 2026-08-01 v3.1.12 (3.1.12)
+
+(D:/MikTex/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2026-08-01 v3.1.12 (3.1.12)
+)))
+(D:/MikTex/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfsyssoftpath@smallbuffer@items=\count314
+\pgfsyssoftpath@bigbuffer@items=\count315
+)
+(D:/MikTex/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))
+(D:/MikTex/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(D:/MikTex/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: luatex.def on input line 274.
+
+(D:/MikTex/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2026-08-01 v3.1.12 (3.1.12)
+
+(D:/MikTex/tex/generic/pgf/math/pgfint.code.tex)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@picminx=\dimen196
+\pgf@picmaxx=\dimen197
+\pgf@picminy=\dimen198
+\pgf@picmaxy=\dimen199
+\pgf@pathminx=\dimen256
+\pgf@pathmaxx=\dimen257
+\pgf@pathminy=\dimen258
+\pgf@pathmaxy=\dimen259
+\pgf@xx=\dimen260
+\pgf@xy=\dimen261
+\pgf@yx=\dimen262
+\pgf@yy=\dimen263
+\pgf@zx=\dimen264
+\pgf@zy=\dimen265
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@path@lastx=\dimen266
+\pgf@path@lasty=\dimen267
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@shorten@end@additional=\dimen268
+\pgf@shorten@start@additional=\dimen269
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfpic=\box64
+\pgf@hbox=\box65
+\pgf@layerbox@main=\box66
+\pgf@picture@serial@count=\count316
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgflinewidth=\dimen270
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@pt@x=\dimen271
+\pgf@pt@y=\dimen272
+\pgf@pt@temp=\dimen273
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowsep=\dimen274
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@max=\dimen275
+\pgf@sys@shading@range@num=\count317
+\pgf@shadingcount=\count318
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfexternal@startupbox=\box67
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:/MikTex/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)))
+(D:/MikTex/tex/latex/pgf/utilities/xxcolor.sty
+Package: xxcolor 2003/10/24 ver 0.1
+\XC@nummixins=\count319
+\XC@countmixins=\count320
+)
+(D:/MikTex/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+(D:/MikTex/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-11-03 v7.01t Hypertext links for LaTeX
+
+(D:/MikTex/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(D:/MikTex/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(D:/MikTex/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(D:/MikTex/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(D:/MikTex/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2026-10-28 v0.34 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(D:/MikTex/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+\pdftexcmds@toks=\toks29
+))
+(D:/MikTex/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(D:/MikTex/tex/latex/nameref/nameref.sty
+Package: nameref 2026-11-03 v2.60 Cross-referencing by name of section
+
+(D:/MikTex/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(D:/MikTex/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
+
+(D:/MikTex/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
+))
+\c@section@level=\count321
+)
+(D:/MikTex/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen276
+\Hy@linkcounter=\count322
+\Hy@pagecounter=\count323
+
+(D:/MikTex/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-11-03 v7.01t Hyperref: PDFDocEncoding definition (HO)
+)
+(D:/MikTex/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count324
+
+(D:/MikTex/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-11-03 v7.01t Hyperref: PDF Unicode definition (HO)
+)
+Package hyperref Info: Option `bookmarks' set `true' on input line 4070.
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 4070.
+Package hyperref Info: Option `implicit' set `false' on input line 4070.
+Package hyperref Info: Hyper figures OFF on input line 4199.
+Package hyperref Info: Link nesting OFF on input line 4204.
+Package hyperref Info: Hyper index ON on input line 4207.
+Package hyperref Info: Plain pages OFF on input line 4214.
+Package hyperref Info: Backreferencing OFF on input line 4219.
+Package hyperref Info: Implicit mode OFF; no redefinition of LaTeX internals.
+Package hyperref Info: Bookmarks ON on input line 4466.
+\c@Hy@tempcnt=\count325
+ (D:/MikTex/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4805.
+\XeTeXLinkMargin=\dimen277
+
+(D:/MikTex/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(D:/MikTex/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count326
+\Field@Width=\dimen278
+\Fld@charsize=\dimen279
+Package hyperref Info: Hyper figures OFF on input line 6091.
+Package hyperref Info: Link nesting OFF on input line 6096.
+Package hyperref Info: Hyper index ON on input line 6099.
+Package hyperref Info: backreferencing OFF on input line 6106.
+Package hyperref Info: Link coloring OFF on input line 6111.
+Package hyperref Info: Link coloring with OCG OFF on input line 6116.
+Package hyperref Info: PDF/A mode OFF on input line 6121.
+\Hy@abspage=\count327
+
+
+Package hyperref Message: Stopped early.
+
+)
+Package hyperref Info: Driver (autodetected): hluatex.
+ (D:/MikTex/tex/latex/hyperref/hluatex.def
+File: hluatex.def 2026-11-03 v7.01t Hyperref driver for luaTeX
+\Fld@listcount=\count328
+\c@bookmark@seq@number=\count329
+
+(D:/MikTex/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(D:/MikTex/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+))
+(D:/MikTex/tex/latex/beamer/beamerbaserequires.sty
+(D:/MikTex/tex/latex/beamer/beamerbasecompatibility.sty)
+(D:/MikTex/tex/latex/beamer/beamerbasefont.sty
+(D:/MikTex/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(D:/MikTex/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\@emptytoks=\toks30
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(D:/MikTex/tex/latex/sansmathaccent/sansmathaccent.sty
+Package: sansmathaccent 2020/01/31
+
+(D:/MikTex/tex/latex/koma-script/scrlfile.sty
+Package: scrlfile 2026/10/19 v3.49.3 KOMA-Script package (file load hooks)
+
+(D:/MikTex/tex/latex/koma-script/scrlfile-hook.sty
+Package: scrlfile-hook 2026/10/19 v3.49.3 KOMA-Script package (using LaTeX hook
+s)
+
+(D:/MikTex/tex/latex/koma-script/scrlogo.sty
+Package: scrlogo 2026/10/19 v3.49.3 KOMA-Script package (logo)
+)))))
+(D:/MikTex/tex/latex/beamer/beamerbasetranslator.sty
+(D:/MikTex/tex/latex/translator/translator.sty
+Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
+))
+(D:/MikTex/tex/latex/beamer/beamerbasemisc.sty)
+(D:/MikTex/tex/latex/beamer/beamerbasetwoscreens.sty)
+(D:/MikTex/tex/latex/beamer/beamerbaseoverlay.sty
+\beamer@argscount=\count330
+\beamer@lastskipcover=\skip52
+\beamer@trivlistdepth=\count331
+)
+(D:/MikTex/tex/latex/beamer/beamerbasetitle.sty)
+(D:/MikTex/tex/latex/beamer/beamerbasesection.sty
+\c@lecture=\count332
+\c@part=\count333
+\c@section=\count334
+\c@subsection=\count335
+\c@subsubsection=\count336
+)
+(D:/MikTex/tex/latex/beamer/beamerbaseframe.sty
+\beamer@framebox=\box68
+\beamer@frametitlebox=\box69
+\beamer@zoombox=\box70
+\beamer@zoomcount=\count337
+\beamer@zoomframecount=\count338
+\beamer@frametextheight=\dimen280
+\c@subsectionslide=\count339
+\beamer@frametopskip=\skip53
+\beamer@framebottomskip=\skip54
+\beamer@frametopskipautobreak=\skip55
+\beamer@framebottomskipautobreak=\skip56
+\beamer@envbody=\toks31
+\framewidth=\dimen281
+\c@framenumber=\count340
+)
+(D:/MikTex/tex/latex/beamer/beamerbaseverbatim.sty
+\beamer@verbatimfileout=\write4
+)
+(D:/MikTex/tex/latex/beamer/beamerbaseframesize.sty
+\beamer@splitbox=\box71
+\beamer@autobreakcount=\count341
+\beamer@autobreaklastheight=\dimen282
+\beamer@frametitletoks=\toks32
+\beamer@framesubtitletoks=\toks33
+)
+(D:/MikTex/tex/latex/beamer/beamerbaseframecomponents.sty
+\beamer@colheight=\skip57
+\beamer@footins=\box72
+)
+(D:/MikTex/tex/latex/beamer/beamerbasecolor.sty)
+(D:/MikTex/tex/latex/beamer/beamerbasenotes.sty
+\beamer@frameboxcopy=\box73
+)
+(D:/MikTex/tex/latex/beamer/beamerbasetoc.sty)
+(D:/MikTex/tex/latex/beamer/beamerbasetemplates.sty
+\beamer@sbttoks=\toks34
+
+(D:/MikTex/tex/latex/beamer/beamerbaseauxtemplates.sty
+(D:/MikTex/tex/latex/beamer/beamerbaseboxes.sty
+\bmb@box=\box74
+\bmb@colorbox=\box75
+\bmb@boxwidth=\dimen283
+\bmb@boxheight=\dimen284
+\bmb@prevheight=\dimen285
+\bmb@temp=\dimen286
+\bmb@dima=\dimen287
+\bmb@dimb=\dimen288
+\bmb@prevheight=\dimen289
+)
+\beamer@blockheadheight=\dimen290
+))
+(D:/MikTex/tex/latex/beamer/beamerbaselocalstructure.sty
+(D:/MikTex/tex/latex/tools/enumerate.sty
+Package: enumerate 2026-06-01 v3.00 enumerate extensions (DPC)
+\@enLab=\toks35
+)
+\beamer@bibiconwidth=\skip58
+\c@figure=\count342
+\c@table=\count343
+\abovecaptionskip=\skip59
+\belowcaptionskip=\skip60
+)
+(D:/MikTex/tex/latex/beamer/beamerbasenavigation.sty
+(D:/MikTex/tex/latex/beamer/beamerbasenavigationsymbols.tex)
+\beamer@section@min@dim=\dimen291
+)
+(D:/MikTex/tex/latex/beamer/beamerbasetheorems.sty
+(D:/MikTex/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2026-08-26 v2.18e AMS math features
+\@mathmargin=\skip61
+
+For additional information on amsmath, use the `?' option.
+(D:/MikTex/tex/latex/amsmath/amstext.sty
+Package: amstext 2026/06/26 v2.01 AMS text
+
+(D:/MikTex/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks36
+\ex@=\dimen292
+))
+(D:/MikTex/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen293
+)
+(D:/MikTex/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count344
+LaTeX Info: Redefining \frac on input line 235.
+\uproot@=\count345
+\leftroot@=\count346
+LaTeX Info: Redefining \overline on input line 370.
+LaTeX Info: Redefining \colon on input line 381.
+\classnum@=\count347
+\DOTSCASE@=\count348
+LaTeX Info: Redefining \ldots on input line 467.
+LaTeX Info: Redefining \dots on input line 470.
+LaTeX Info: Redefining \cdots on input line 591.
+\Mathstrutbox@=\box76
+\strutbox@=\box77
+LaTeX Info: Redefining \big on input line 693.
+LaTeX Info: Redefining \Big on input line 694.
+LaTeX Info: Redefining \bigg on input line 695.
+LaTeX Info: Redefining \Bigg on input line 696.
+\big@size=\dimen294
+LaTeX Font Info:    Redeclaring font encoding OML on input line 714.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 715.
+\macc@depth=\count349
+LaTeX Info: Redefining \bmod on input line 876.
+LaTeX Info: Redefining \pmod on input line 881.
+LaTeX Info: Redefining \smash on input line 911.
+LaTeX Info: Redefining \relbar on input line 941.
+LaTeX Info: Redefining \Relbar on input line 942.
+\c@MaxMatrixCols=\count350
+\dotsspace@=\muskip18
+\c@parentequation=\count351
+\dspbrk@lvl=\count352
+\tag@help=\toks37
+\row@=\count353
+\column@=\count354
+\maxfields@=\count355
+\andhelp@=\toks38
+\eqnshift@=\dimen295
+\alignsep@=\dimen296
+\tagshift@=\dimen297
+\tagwidth@=\dimen298
+\totwidth@=\dimen299
+\lineht@=\dimen300
+\@envbody=\toks39
+\multlinegap=\skip62
+\multlinetaggap=\skip63
+\mathdisplay@stack=\toks40
+LaTeX Info: Redefining \[ on input line 2937.
+LaTeX Info: Redefining \] on input line 2938.
+)
+(D:/MikTex/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks41
+\thm@bodyfont=\toks42
+\thm@headfont=\toks43
+\thm@notefont=\toks44
+\thm@headpunct=\toks45
+\thm@preskip=\skip64
+\thm@postskip=\skip65
+\thm@headsep=\skip66
+\dth@everypar=\toks46
+)
+\c@theorem=\count356
+)
+(D:/MikTex/tex/latex/beamer/beamerbasethemes.sty))
+(D:/MikTex/tex/latex/beamer/beamerthemedefault.sty
+(D:/MikTex/tex/latex/beamer/beamerfontthemedefault.sty)
+(D:/MikTex/tex/latex/beamer/beamercolorthemedefault.sty)
+(D:/MikTex/tex/latex/beamer/beamerinnerthemedefault.sty
+\beamer@dima=\dimen301
+\beamer@dimb=\dimen302
+)
+(D:/MikTex/tex/latex/beamer/beamerouterthemedefault.sty)))
+(./beamerthemeHUST.sty
+Package: beamerthemeHUST 2026/10/26 HUST Beamer theme
+ (./hust-core.sty
+Package: hust-core 2026/10/26 HUST Beamer theme: options, colours, geometry
+
+(D:/MikTex/tex/latex/fontspec/fontspec.sty
+Package: fontspec 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX
+Lua module: fontspec 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX
+(D:/MikTex/tex/latex/fontspec/fontspec-luatex.sty
+Package: fontspec-luatex 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaT
+eX
+\l__fontspec_script_int=\count357
+\l__fontspec_language_int=\count358
+\l__fontspec_strnum_int=\count359
+\l__fontspec_tmp_int=\count360
+\l__fontspec_tmpa_int=\count361
+\l__fontspec_tmpb_int=\count362
+\l__fontspec_tmpc_int=\count363
+\l__fontspec_em_int=\count364
+\l__fontspec_emdef_int=\count365
+\l__fontspec_strong_int=\count366
+\l__fontspec_strongdef_int=\count367
+\l__fontspec_tmpa_dim=\dimen303
+\l__fontspec_tmpb_dim=\dimen304
+\l__fontspec_tmpc_dim=\dimen305
+
+(D:/MikTex/tex/latex/base/fontenc.sty
+Package: fontenc 2026-07-31 v2.2a Standard LaTeX package
+)
+(D:/MikTex/tex/latex/fontspec/fontspec.cfg)))
+(D:/MikTex/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2026/05/01 v1.0l Color table columns (DPC)
+ (D:/MikTex/tex/latex/tools/array.sty
+Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
+\col@sep=\dimen306
+\ar@mcellbox=\box78
+\extrarowheight=\dimen307
+\NC@list=\toks47
+\extratabsurround=\skip67
+\backup@length=\skip68
+\ar@cellbox=\box79
+)
+new hooks used!!
+\minrowclearance=\skip69
+\rownum=\count368
+) (D:/MikTex/tex/latex/pgfopts/pgfopts.sty
+Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
+\pgfopts@list@add@a@toks=\toks48
+\pgfopts@list@add@b@toks=\toks49
+)
+(D:/MikTex/tex/latex/pgf/frontendlayer/tikz.sty
+(D:/MikTex/tex/latex/pgf/basiclayer/pgf.sty
+Package: pgf 2026-08-01 v3.1.12 (3.1.12)
+
+(D:/MikTex/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfnodeparttextbox=\box80
+)
+(D:/MikTex/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:/MikTex/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2026-08-01 v3.1.12 (3.1.12)
+\pgf@nodesepstart=\dimen308
+\pgf@nodesepend=\dimen309
+)
+(D:/MikTex/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2026-08-01 v3.1.12 (3.1.12)
+))
+(D:/MikTex/tex/latex/pgf/utilities/pgffor.sty
+(D:/MikTex/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2026-08-01 v3.1.12 (3.1.12)
+\pgffor@iter=\dimen310
+\pgffor@skip=\dimen311
+\pgffor@stack=\toks50
+\pgffor@toks=\toks51
+))
+(D:/MikTex/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2026-08-01 v3.1.12 (3.1.12)
+
+(D:/MikTex/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@plot@mark@count=\count369
+\pgfplotmarksize=\dimen312
+)
+\tikz@lastx=\dimen313
+\tikz@lasty=\dimen314
+\tikz@lastxsaved=\dimen315
+\tikz@lastysaved=\dimen316
+\tikz@lastmovetox=\dimen317
+\tikz@lastmovetoy=\dimen318
+\tikzleveldistance=\dimen319
+\tikzsiblingdistance=\dimen320
+\tikz@figbox=\box81
+\tikz@figbox@bg=\box82
+\tikz@tempbox=\box83
+\tikz@tempbox@bg=\box84
+\tikztreelevel=\count370
+\tikznumberofchildren=\count371
+\tikznumberofcurrentchild=\count372
+\tikz@fig@count=\count373
+
+(D:/MikTex/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfmatrixcurrentrow=\count374
+\pgfmatrixcurrentcolumn=\count375
+\pgf@matrix@numberofcolumns=\count376
+)
+\tikz@expandcount=\count377
+
+(D:/MikTex/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code
+.tex
+File: tikzlibrarytopaths.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)))
+\hust@tbox=\box85
+\hust@tmax=\dimen321
+\hust@tlow=\count378
+\hust@thigh=\count379
+\hust@tmid=\count380
+luaotfload | cache : Lookup cache loaded from C:/Users/ThinkPad/AppData/Local/Mi
+KTeX/luatex-cache/generic/names/luaotfload-lookup-cache.luc.
+
+Package fontspec Info: 
+(fontspec)             Font family 'TeXGyreAdventor(0)' created for font 'TeX
+(fontspec)             Gyre Adventor' with options [Ligatures=TeX].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Adventor:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: <->"name:TeX
+(fontspec)             Gyre
+(fontspec)             Adventor:mode=node;script=latn;language=dflt;+tlig;+smcp
+;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Adventor/B:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Adventor/B:mode=node;script=latn;language=dflt;+tlig;+sm
+cp;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Adventor/I:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Adventor/I:mode=node;script=latn;language=dflt;+tlig;+sm
+cp;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"name:TeX
+(fontspec)             Gyre
+(fontspec)             Adventor/BI:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Adventor/BI:mode=node;script=latn;language=dflt;+tlig;+s
+mcp;"
+
+\hust@lh@dim=\dimen322
+\hust@lgap@dim=\dimen323
+\hust@rule@w=\dimen324
+\hust@box=\box86
+\hust@boxb=\box87
+\hust@logobox=\box88
+\hust@topbox=\box89
+\hust@botbox=\box90
+\hust@wm@h@dim=\dimen325
+\hust@wm@imgbox=\box91
+\hust@wm@vnbox=\box92
+\hust@wm@enbox=\box93
+) (./beamerinnerthemeHUST.sty
+Package: beamerinnerthemeHUST 2026/10/26 HUST Beamer inner theme
+) (./beamerouterthemeHUST.sty
+Package: beamerouterthemeHUST 2026/10/26 HUST Beamer outer theme
+\hust@sec@w=\dimen326
+\hust@bar@w=\dimen327
+\hust@bar@gap=\dimen328
+\hust@bar@pad=\dimen329
+\hust@bar@step=\dimen330
+\hust@bar@avail=\dimen331
+\hust@sec@xl=\dimen332
+\hust@sec@xr=\dimen333
+\hust@sec@xm=\dimen334
+\hust@bar@xl=\dimen335
+\hust@bar@xr=\dimen336
+\hust@bar@ybot=\dimen337
+\hust@bar@ytop=\dimen338
+\hust@sec@idx=\count381
+\hust@sub@idx=\count382
+\hust@sec@total=\count383
+\hust@sub@total=\count384
+\hust@prog@texty=\dimen339
+\hust@cur@progh=\dimen340
+\hust@hdr@rightbox=\box94
+\hust@cur@bandH=\dimen341
+\hust@cur@headerB=\dimen342
+\hust@title@avail@w=\dimen343
+\hust@slide@citebox=\box95
+\hust@tmp@cbox=\box96
+\hust@citebox@one@i=\box97
+\hust@citebox@one@ii=\box98
+\hust@citebox@one@iii=\box99
+\hust@citebox@one@iv=\box100
+\hust@citebox@one@v=\box101
+\hust@citebox@one@vi=\box102
+\hust@citebox@one@vii=\box103
+\hust@citebox@one@viii=\box104
+\hust@citebox@two@i=\box105
+\hust@citebox@two@ii=\box106
+\hust@citebox@two@iii=\box107
+\hust@citebox@two@iv=\box108
+\hust@citebox@two@v=\box109
+\hust@citebox@two@vi=\box110
+\hust@citebox@two@vii=\box111
+\hust@citebox@two@viii=\box112
+\c@hust@slide@citecount=\count385
+\c@hustnotecnt=\count386
+\hust@footcite@left=\dimen344
+\hust@cite@onecol@w=\dimen345
+\hust@cite@twocol@w=\dimen346
+)
+(./beamercolorthemeHUST.sty
+Package: beamercolorthemeHUST 2026/10/26 HUST Beamer color theme
+) (./beamerfontthemeHUST.sty
+Package: beamerfontthemeHUST 2026/10/26 HUST Beamer font theme
+
+Package fontspec Info: 
+(fontspec)             Font family 'Lato(0)' created for font 'Lato' with
+(fontspec)             options
+(fontspec)             [Ligatures=TeX,Path=fonts/,Extension=.ttf,UprightFont=*-
+Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatur
+es=TeX].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"[fonts/Lato-Regular.ttf]:mode=node;script=latn;langu
+age=dflt;+tlig;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"[fonts/Lato-Bold.ttf]:mode=node;script=latn;language
+=dflt;+tlig;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->"[fonts/Lato-Italic.ttf]:mode=node;script=latn;langua
+ge=dflt;+tlig;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->"[fonts/Lato-BoldItalic.ttf]:mode=node;script=latn;la
+nguage=dflt;+tlig;"
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'TeXGyreAdventor(1)' created for font 'TeX
+(fontspec)             Gyre Adventor' with options
+(fontspec)             [Ligatures=TeX,WordSpace={0.8}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Adventor:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: <->"name:TeX
+(fontspec)             Gyre
+(fontspec)             Adventor:mode=node;script=latn;language=dflt;+tlig;+smcp
+;"
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 2\font =0.8\fontdimen 2\font \fontdimen
+(fontspec)             3\font =0.8\fontdimen 3\font \fontdimen 4\font
+(fontspec)             =0.8\fontdimen 4\font 
+(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Adventor/B:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Adventor/B:mode=node;script=latn;language=dflt;+tlig;+sm
+cp;"
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 2\font =0.8\fontdimen 2\font \fontdimen
+(fontspec)             3\font =0.8\fontdimen 3\font \fontdimen 4\font
+(fontspec)             =0.8\fontdimen 4\font 
+(fontspec)             - 'italic' (m/it) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Adventor/I:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Adventor/I:mode=node;script=latn;language=dflt;+tlig;+sm
+cp;"
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 2\font =0.8\fontdimen 2\font \fontdimen
+(fontspec)             3\font =0.8\fontdimen 3\font \fontdimen 4\font
+(fontspec)             =0.8\fontdimen 4\font 
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"name:TeX
+(fontspec)             Gyre
+(fontspec)             Adventor/BI:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Adventor/BI:mode=node;script=latn;language=dflt;+tlig;+s
+mcp;"
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 2\font =0.8\fontdimen 2\font \fontdimen
+(fontspec)             3\font =0.8\fontdimen 3\font \fontdimen 4\font
+(fontspec)             =0.8\fontdimen 4\font 
+
+)
+\c@hustbibidx=\count387
+) (./hust-setup.tex
+(D:/MikTex/tex/latex/wrapfig/wrapfig.sty
+\wrapoverhang=\dimen347
+\WF@size=\dimen348
+\c@WF@wrappedlines=\count388
+\WF@box=\box113
+\WF@everypar=\toks52
+Package: wrapfig 2003/01/31  v 3.6
+)
+(D:/MikTex/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen349
+\lightrulewidth=\dimen350
+\cmidrulewidth=\dimen351
+\belowrulesep=\dimen352
+\belowbottomsep=\dimen353
+\aboverulesep=\dimen354
+\abovetopsep=\dimen355
+\cmidrulesep=\dimen356
+\cmidrulekern=\dimen357
+\defaultaddspace=\dimen358
+\@cmidla=\count389
+\@cmidlb=\count390
+\@aboverulesep=\dimen359
+\@belowrulesep=\dimen360
+\@thisruleclass=\count391
+\@lastruleclass=\count392
+\@thisrulewidth=\dimen361
+)
+(D:/MikTex/tex/latex/tools/tabularx.sty
+Package: tabularx 2026-06-01 v2.12a `tabularx' package (DPC)
+\TX@col@width=\dimen362
+\TX@old@table=\dimen363
+\TX@old@col=\dimen364
+\TX@target=\dimen365
+\TX@delta=\dimen366
+\TX@cols=\count393
+\TX@ftn=\toks53
+)
+(D:/MikTex/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip70
+\multirow@cntb=\count394
+\multirow@dima=\skip71
+\bigstrutjot=\dimen367
+)
+(D:/MikTex/tex/latex/tools/multicol.sty
+Package: multicol 2026/06/26 v2.0b multicolumn formatting (FMi)
+\c@tracingmulticols=\count395
+\mult@box=\box114
+\multicol@leftmargin=\dimen368
+\c@unbalance=\count396
+\c@collectmore=\count397
+\doublecol@number=\count398
+\multicoltolerance=\count399
+\multicolpretolerance=\count400
+\full@width=\dimen369
+\page@free=\dimen370
+\premulticols=\dimen371
+\postmulticols=\dimen372
+\multicolsep=\skip72
+\multicolbaselineskip=\skip73
+\partial@page=\box115
+\last@line=\box116
+\mc@boxedresult=\box117
+\maxbalancingoverflow=\dimen373
+\mult@rightbox=\box118
+\mult@grightbox=\box119
+\mult@firstbox=\box120
+\mult@gfirstbox=\box121
+\@tempa=\box122
+\@tempa=\box123
+\@tempa=\box124
+\@tempa=\box125
+\@tempa=\box126
+\@tempa=\box127
+\@tempa=\box128
+\@tempa=\box129
+\@tempa=\box130
+\@tempa=\box131
+\@tempa=\box132
+\@tempa=\box133
+\@tempa=\box134
+\@tempa=\box135
+\@tempa=\box136
+\@tempa=\box137
+\@tempa=\box138
+\@tempa=\box139
+\@tempa=\box140
+\@tempa=\box141
+\@tempa=\box142
+\@tempa=\box143
+\@tempa=\box144
+\@tempa=\box145
+\@tempa=\box146
+\@tempa=\box147
+\@tempa=\box148
+\@tempa=\box149
+\@tempa=\box150
+\@tempa=\box151
+\@tempa=\box152
+\@tempa=\box153
+\@tempa=\box154
+\@tempa=\box155
+\@tempa=\box156
+\@tempa=\box157
+\c@minrows=\count401
+\c@columnbadness=\count402
+\c@finalcolumnbadness=\count403
+\last@try=\dimen374
+\multicolovershoot=\dimen375
+\multicolundershoot=\dimen376
+\mult@nat@firstbox=\box158
+\colbreak@box=\box159
+\mc@col@check@num=\count404
+\g__mc_curr_col_int=\count405
+)
+(D:/MikTex/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(D:/MikTex/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen377
+\captionmargin=\dimen378
+\caption@leftmargin=\dimen379
+\caption@rightmargin=\dimen380
+\caption@width=\dimen381
+\caption@indent=\dimen382
+\caption@parindent=\dimen383
+\caption@hangindent=\dimen384
+Package caption Info: beamer document class detected.
+
+(D:/MikTex/tex/latex/caption/caption-beamer.sto
+File: caption-beamer.sto 2022/01/06 v2.0c Adaption of the caption package to th
+e beamer document classes (AR)
+))
+\c@caption@flags=\count406
+\c@continuedfloat=\count407
+Package caption Info: hyperref package is loaded.
+Package caption Info: Hyperref support is turned off
+(caption)             because hyperref has stopped early.
+Package caption Info: wrapfig package is loaded.
+)
+(D:/MikTex/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalc.code.te
+x
+File: tikzlibrarycalc.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:/MikTex/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.
+markings.code.tex
+(D:/MikTex/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.
+code.tex (D:/MikTex/tex/generic/pgf/modules/pgfmoduledecorations.code.tex
+\pgfdecoratedcompleteddistance=\dimen385
+\pgfdecoratedremainingdistance=\dimen386
+\pgfdecoratedinputsegmentcompleteddistance=\dimen387
+\pgfdecoratedinputsegmentremainingdistance=\dimen388
+\pgf@decorate@distancetomove=\dimen389
+\pgf@decorate@repeatstate=\count408
+\pgfdecorationsegmentamplitude=\dimen390
+\pgfdecorationsegmentlength=\dimen391
+)
+\tikz@lib@dec@box=\box160
+)
+(D:/MikTex/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.markings
+.code.tex)) (D:/MikTex/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowinset=\dimen392
+\pgfarrowlength=\dimen393
+\pgfarrowwidth=\dimen394
+\pgfarrowlinewidth=\dimen395
+) (D:/MikTex/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip74
+\enit@outerparindent=\dimen396
+\enit@toks=\toks54
+\enit@inbox=\box161
+\enit@count@id=\count409
+\enitdp@description=\count410
+)
+\c@hustsqlisti=\count411
+\c@hustsqlistii=\count412
+\enitdp@hustsqlist=\count413
+
+(D:/MikTex/tex/latex/tasks/tasks.sty (D:/MikTex/tex/latex/l3kernel/expl3.sty
+Package: expl3 2026-09-09 L3 programming layer (loader) 
+
+(D:/MikTex/tex/latex/l3kernel/l3backend-luatex.def
+File: l3backend-luatex.def 2026-09-09 L3 backend support: PDF output (LuaTeX)
+\l__color_backend_stack_int=\count414
+Inserting `l3color' in `luaotfload.parse_color'.))
+(D:/MikTex/tex/latex/l3packages/xparse/xparse.sty
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+(D:/MikTex/tex/latex/l3packages/xtemplate/xtemplate.sty
+Package: xtemplate 2025-10-09 L3 Experimental prototype document functions
+)
+Package: tasks 2022/01/08 v1.4a lists with columns filled horizontally
+\g__tasks_total_items_int=\count415
+\l__tasks_columns_int=\count416
+\g__tasks_rows_int=\count417
+\g__tasks_current_col_num_int=\count418
+\g__tasks_current_row_num_int=\count419
+\l__tasks_item_columns_int=\count420
+\g__tasks_env_int=\count421
+\l__tasks_start_int=\count422
+\l__tasks_item_indent_dim=\dimen397
+\l__tasks_item_default_indent_dim=\dimen398
+\l__tasks_item_width_dim=\dimen399
+\l__tasks_label_width_dim=\dimen400
+\l__tasks_label_default_width_dim=\dimen401
+\l__tasks_label_offset_dim=\dimen402
+\l__tasks_label_default_offset_dim=\dimen403
+\l__tasks_column_sep_dim=\dimen404
+\l__tasks_correction_dim=\dimen405
+\l__tasks_full_width_dim=\dimen406
+\l__tasks_after_item_skip=\skip75
+\l__tasks_custom_after_item_skip=\skip76
+\l__tasks_before_list_skip=\skip77
+\l__tasks_after_list_skip=\skip78
+\l__tasks_item_coffin=\box162
+\l__tasks_label_coffin=\box163
+\c@task=\count423
+\l__tasks_tmpa_int=\count424
+\l__tasks_tmpb_int=\count425
+\l__tasks_tmpa_coffin=\box164
+\l__tasks_tmpa_box=\box165
+
+LaTeX template Info: Declaring template type 'tasks' taking 3 argument(s) on
+(template)           line 450.
+
+
+(D:/MikTex/tex/latex/tasks/tasks.cfg))
+(D:/MikTex/tex/latex/mathtools/mathtools.sty
+Package: mathtools 2026/11/12 v1.32 mathematical typesetting tools
+
+(D:/MikTex/tex/latex/tools/calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count426
+\calc@Bcount=\count427
+\calc@Adimen=\dimen407
+\calc@Bdimen=\dimen408
+\calc@Askip=\skip79
+\calc@Bskip=\skip80
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count428
+\calc@Cskip=\skip81
+) (D:/MikTex/tex/latex/mathtools/mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+\g_MT_multlinerow_int=\count429
+\l_MT_multwidth_dim=\dimen409
+\origjot=\skip82
+\l_MT_shortvdotswithinadjustabove_dim=\dimen410
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen411
+\l_MT_above_intertext_sep=\dimen412
+\l_MT_below_intertext_sep=\dimen413
+\l_MT_above_shortintertext_sep=\dimen414
+\l_MT_below_shortintertext_sep=\dimen415
+\xmathstrut@box=\box166
+\xmathstrut@dim=\dimen416
+) (D:/MikTex/tex/latex/derivative/derivative.sty
+(D:/MikTex/tex/latex/l3packages/l3keys2e/l3keys2e.sty
+Package: l3keys2e 2025-10-09 LaTeX2e option processing using LaTeX3 keys
+)
+Package: derivative 2024/02/08 v1.4 Nice and easy derivatives and differentials
+ for LaTeX
+\l__deriv_gcd_counter_int=\count430
+\l__deriv_vmo_int=\count431
+\l__deriv_var_count_int=\count432
+\l__deriv_tmpa_int=\count433
+\l__deriv_tmpb_int=\count434
+\l__deriv_seq_pos_int=\count435
+\l__deriv_sort_max_int=\count436
+)
+(D:/MikTex/tex/latex/nicematrix/nicematrix.sty
+Package: nicematrix 2026/11/18 v7.13a Enhanced arrays with the help of PGF/TikZ
+
+\l__nicematrix_tmpc_dim=\dimen417
+\l__nicematrix_tmpd_dim=\dimen418
+\l__nicematrix_tmpc_int=\count437
+\g__nicematrix_env_int=\count438
+\l__nicematrix_the_array_box=\box167
+\g__nicematrix_NiceMatrixBlock_int=\count439
+\g__nicematrix_notes_caption_int=\count440
+\l__nicematrix_columns_width_dim=\dimen419
+\l__nicematrix_col_width_dim=\dimen420
+\g__nicematrix_row_total_int=\count441
+\g__nicematrix_col_total_int=\count442
+\g__nicematrix_last_row_node_int=\count443
+\l__nicematrix_key_nb_rows_int=\count444
+\g__nicematrix_blocks_wd_dim=\dimen421
+\g__nicematrix_blocks_ht_dim=\dimen422
+\g__nicematrix_blocks_dp_dim=\dimen423
+\l__nicematrix_width_dim=\dimen424
+\l__nicematrix_tabular_width_dim=\dimen425
+\l__nicematrix_rule_width_before_dim=\dimen426
+\l__nicematrix_rule_width_after_dim=\dimen427
+\l__nicematrix_old_iRow_int=\count445
+\l__nicematrix_old_jCol_int=\count446
+\l__nicematrix_X_columns_dim=\dimen428
+\l__nicematrix_x_initial_dim=\dimen429
+\l__nicematrix_y_initial_dim=\dimen430
+\l__nicematrix_x_final_dim=\dimen431
+\l__nicematrix_y_final_dim=\dimen432
+\g__nicematrix_dp_row_zero_dim=\dimen433
+\g__nicematrix_ht_row_zero_dim=\dimen434
+\g__nicematrix_ht_row_one_dim=\dimen435
+\g__nicematrix_dp_ante_last_row_dim=\dimen436
+\g__nicematrix_ht_last_row_dim=\dimen437
+\g__nicematrix_dp_last_row_dim=\dimen438
+\l__nicematrix_l_dim=\dimen439
+\g__nicematrix_width_last_col_dim=\dimen440
+\g__nicematrix_width_first_col_dim=\dimen441
+\l__nicematrix_multiplicity_int=\count447
+\g__nicematrix_ddots_int=\count448
+\g__nicematrix_iddots_int=\count449
+\g__nicematrix_delta_x_one_dim=\dimen442
+\g__nicematrix_delta_y_one_dim=\dimen443
+\g__nicematrix_delta_x_two_dim=\dimen444
+\g__nicematrix_delta_y_two_dim=\dimen445
+\l__nicematrix_row_min_int=\count450
+\l__nicematrix_row_max_int=\count451
+\l__nicematrix_col_min_int=\count452
+\l__nicematrix_col_max_int=\count453
+\l__nicematrix_initial_i_int=\count454
+\l__nicematrix_initial_j_int=\count455
+\l__nicematrix_final_i_int=\count456
+\l__nicematrix_final_j_int=\count457
+\l__nicematrix_segment_start_int=\count458
+\l__nicematrix_segment_end_int=\count459
+\g__nicematrix_static_num_of_col_int=\count460
+\g__nicematrix_block_box_int=\count461
+\l__nicematrix_first_row_int=\count462
+\l__nicematrix_first_col_int=\count463
+\l__nicematrix_last_row_int=\count464
+\l__nicematrix_last_col_int=\count465
+\c@tabularnote=\count466
+\g__nicematrix_tabularnote_int=\count467
+\c@nicematrix_draft=\count468
+\c@tabularnotesi=\count469
+\enitdp@tabularnotes=\count470
+\c@tabularnotes*i=\count471
+\enitdp@tabularnotes*=\count472
+\l__nicematrix_xdots_inter_dim=\dimen446
+\l__nicematrix_xdots_shorten_start_dim=\dimen447
+\l__nicematrix_xdots_shorten_end_dim=\dimen448
+\l__nicematrix_number_of_dots_int=\count473
+\l__nicematrix_xdots_radius_dim=\dimen449
+\l__nicematrix_width_of_false_dim=\dimen450
+\l__nicematrix_brace_shift_dim=\dimen451
+\l__nicematrix_trees_line_width_dim=\dimen452
+\l__nicematrix_trees_rounded_corners_dim=\dimen453
+\l__nicematrix_tab_rounded_corners_dim=\dimen454
+\l__nicematrix_cell_space_top_limit_dim=\dimen455
+\l__nicematrix_cell_space_bottom_limit_dim=\dimen456
+\l__nicematrix_left_margin_dim=\dimen457
+\l__nicematrix_right_margin_dim=\dimen458
+\l__nicematrix_extra_left_margin_dim=\dimen459
+\l__nicematrix_extra_right_margin_dim=\dimen460
+\c__nicematrix_max_l_dim=\dimen461
+\l__nicematrix_rounded_corners_dim=\dimen462
+\l__nicematrix_position_int=\count474
+\l__nicematrix_start_int=\count475
+\l__nicematrix_end_int=\count476
+\l__nicematrix_line_width_dim=\dimen463
+\l__nicematrix_xoffset_dim=\dimen464
+\l__nicematrix_yoffset_dim=\dimen465
+\l__nicematrix_submatrix_extra_height_dim=\dimen466
+\l__nicematrix_submatrix_left_xshift_dim=\dimen467
+\l__nicematrix_submatrix_right_xshift_dim=\dimen468
+\l__nicematrix_brace_yshift_dim=\dimen469
+)
+(D:/MikTex/tex/latex/units/nicefrac.sty
+Package: nicefrac 1998/08/04 v0.9b Nice fractions
+\L@UnitsRaiseDisplaystyle=\skip83
+\L@UnitsRaiseTextstyle=\skip84
+\L@UnitsRaiseScriptstyle=\skip85
+ (D:/MikTex/tex/latex/base/ifthen.sty
+Package: ifthen 2026-06-01 v1.1e Standard LaTeX ifthen package (DPC)
+))
+(D:/MikTex/tex/latex/siunitx/siunitx.sty
+Package: siunitx 2026-11-06 v3.6.7 A comprehensive (SI) units package
+\l__siunitx_number_uncert_offset_int=\count477
+\l__siunitx_number_exponent_fixed_int=\count478
+\l__siunitx_number_min_decimal_int=\count479
+\l__siunitx_number_min_integer_int=\count480
+\l__siunitx_number_round_precision_int=\count481
+\l__siunitx_number_lower_threshold_int=\count482
+\l__siunitx_number_upper_threshold_int=\count483
+\l__siunitx_number_group_first_int=\count484
+\l__siunitx_number_group_size_int=\count485
+\l__siunitx_number_group_min_int=\count486
+\l__siunitx_number_group_minimum_int=\count487
+\l__siunitx_compound_count_int=\count488
+
+(D:/MikTex/tex/latex/translations/translations.sty
+Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
+ (CN)
+)
+Include code introduced on 2026-09-12
+\l__siunitx_table_tmp_box=\box168
+\l__siunitx_table_tmp_dim=\dimen470
+\l__siunitx_table_column_width_dim=\dimen471
+\l__siunitx_table_integer_box=\box169
+\l__siunitx_table_decimal_box=\box170
+\l__siunitx_table_uncert_box=\box171
+\l__siunitx_table_before_box=\box172
+\l__siunitx_table_after_box=\box173
+\l__siunitx_table_before_dim=\dimen472
+\l__siunitx_table_carry_dim=\dimen473
+\l__siunitx_unit_tmp_int=\count489
+\l__siunitx_unit_position_int=\count490
+\l__siunitx_unit_total_int=\count491
+\l__siunitx_sexagesimal_tmp_dim=\dimen474
+\l__siunitx_sexagesimal_marker_box=\box174
+\l__siunitx_sexagesimal_unit_box=\box175
+) (D:/MikTex/tex/latex/cleveref/cleveref.sty
+Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
+Package cleveref Info: `hyperref' support loaded on input line 2370.
+LaTeX Info: Redefining \cref on input line 2370.
+LaTeX Info: Redefining \Cref on input line 2370.
+LaTeX Info: Redefining \crefrange on input line 2370.
+LaTeX Info: Redefining \Crefrange on input line 2370.
+LaTeX Info: Redefining \cpageref on input line 2370.
+LaTeX Info: Redefining \Cpageref on input line 2370.
+LaTeX Info: Redefining \cpagerefrange on input line 2370.
+LaTeX Info: Redefining \Cpagerefrange on input line 2370.
+LaTeX Info: Redefining \labelcref on input line 2370.
+LaTeX Info: Redefining \labelcpageref on input line 2370.
+Package cleveref Info: `amsthm' support loaded on input line 3026.
+)
+(D:/MikTex/tex/latex/firstaid/latex-firstaid-pkg-cleveref.ltx
+==> First Aid for cleveref.sty applied!
+)
+\c@hustref=\count492
+ (D:/MikTex/tex/latex/listings/listings.sty
+\lst@mode=\count493
+\lst@gtempboxa=\box176
+\lst@token=\toks55
+\lst@length=\count494
+\lst@currlwidth=\dimen475
+\lst@column=\count495
+\lst@pos=\count496
+\lst@lostspace=\dimen476
+\lst@width=\dimen477
+\lst@newlines=\count497
+\lst@lineno=\count498
+\lst@maxwidth=\dimen478
+
+(D:/MikTex/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+(D:/MikTex/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count499
+\lst@skipnumbers=\count500
+\lst@framebox=\box177
+)
+(D:/MikTex/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+(D:/MikTex/tex/latex/algorithm2e/algorithm2e.sty
+Package: algorithm2e 2017/07/18 v5.2 algorithms environments
+\c@AlgoLine=\count501
+\algocf@hangindent=\skip86
+
+(D:/MikTex/tex/latex/ifoddpage/ifoddpage.sty
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count502
+)
+(D:/MikTex/tex/latex/tools/xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+) (D:/MikTex/tex/latex/relsize/relsize.sty
+Package: relsize 2013/03/29 ver 4.1
+)
+\skiptotal=\skip87
+\skiplinenumber=\skip88
+\skiprule=\skip89
+\skiphlne=\skip90
+\skiptext=\skip91
+\skiplength=\skip92
+\algomargin=\skip93
+\skipalgocfslide=\skip94
+\algowidth=\dimen479
+\inoutsize=\dimen480
+\inoutindent=\dimen481
+\interspacetitleruled=\dimen482
+\interspacealgoruled=\dimen483
+\interspacetitleboxruled=\dimen484
+\algocf@ruledwidth=\skip95
+\algocf@inoutbox=\box178
+\algocf@inputbox=\box179
+\AlCapSkip=\skip96
+\AlCapHSkip=\skip97
+\algoskipindent=\skip98
+\algocf@nlbox=\box180
+\algocf@hangingbox=\box181
+\algocf@untilbox=\box182
+\algocf@skipuntil=\skip99
+\algocf@capbox=\box183
+\algocf@lcaptionbox=\skip100
+\algoheightruledefault=\skip101
+\algoheightrule=\skip102
+\algotitleheightruledefault=\skip103
+\algotitleheightrule=\skip104
+\c@algocfline=\count503
+\c@algocfproc=\count504
+\c@algocf=\count505
+\algocf@algoframe=\box184
+\algocf@algobox=\box185
+))
+(D:/MikTex/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.
+pathreplacing.code.tex
+(D:/MikTex/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathrepl
+acing.code.tex)) (D:/MikTex/tex/latex/biblatex/biblatex.sty
+Package: biblatex 2026/09/24 v3.22a programmable bibliographies (PK/MW)
+
+(D:/MikTex/tex/latex/logreq/logreq.sty
+Package: logreq 2010/08/04 v1.0 xml request logger
+\lrq@indent=\count506
+ (D:/MikTex/tex/latex/logreq/logreq.def
+File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
+))
+\c@tabx@nest=\count507
+\c@listtotal=\count508
+\c@listcount=\count509
+\c@liststart=\count510
+\c@liststop=\count511
+\c@citecount=\count512
+\c@citetotal=\count513
+\c@multicitecount=\count514
+\c@multicitetotal=\count515
+\c@instcount=\count516
+\c@maxnames=\count517
+\c@minnames=\count518
+\c@maxitems=\count519
+\c@minitems=\count520
+\c@citecounter=\count521
+\c@maxcitecounter=\count522
+\c@savedcitecounter=\count523
+\c@uniquelist=\count524
+\c@uniquename=\count525
+\c@refsection=\count526
+\c@refsegment=\count527
+\c@maxextratitle=\count528
+\c@maxextratitleyear=\count529
+\c@maxextraname=\count530
+\c@maxextradate=\count531
+\c@maxextraalpha=\count532
+\c@abbrvpenalty=\count533
+\c@highnamepenalty=\count534
+\c@lownamepenalty=\count535
+\c@maxparens=\count536
+\c@parenlevel=\count537
+\blx@tempcnta=\count538
+\blx@tempcntb=\count539
+\blx@tempcntc=\count540
+\c@blx@maxsection=\count541
+\blx@maxsegment@0=\count542
+\blx@notetype=\count543
+\blx@parenlevel@text=\count544
+\blx@parenlevel@foot=\count545
+\blx@sectionciteorder@0=\count546
+\blx@sectionciteorderinternal@0=\count547
+\blx@entrysetcounter=\count548
+\blx@biblioinstance=\count549
+\labelnumberwidth=\skip105
+\labelalphawidth=\skip106
+\biblabelsep=\skip107
+\bibitemsep=\skip108
+\bibnamesep=\skip109
+\bibinitsep=\skip110
+\bibparsep=\skip111
+\bibhang=\skip112
+\blx@bcfin=\read3
+\blx@bcfout=\write5
+\blx@langwohyphens=\language2
+\c@mincomprange=\count550
+\c@maxcomprange=\count551
+\c@mincompwidth=\count552
+Package biblatex Info: Trying to load biblatex default data model...
+Package biblatex Info: ... file 'blx-dm.def' found.
+(D:/MikTex/tex/latex/biblatex/blx-dm.def
+File: blx-dm.def 2026/09/24 v3.22a biblatex datamodel (PK/MW)
+)
+Package biblatex Info: Trying to load biblatex style data model...
+Package biblatex Info: ... file 'numeric.dbx' not found.
+Package biblatex Info: Trying to load biblatex custom data model...
+Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
+\c@afterword=\count553
+\c@savedafterword=\count554
+\c@annotator=\count555
+\c@savedannotator=\count556
+\c@author=\count557
+\c@savedauthor=\count558
+\c@bookauthor=\count559
+\c@savedbookauthor=\count560
+\c@commentator=\count561
+\c@savedcommentator=\count562
+\c@editor=\count563
+\c@savededitor=\count564
+\c@editora=\count565
+\c@savededitora=\count566
+\c@editorb=\count567
+\c@savededitorb=\count568
+\c@editorc=\count569
+\c@savededitorc=\count570
+\c@foreword=\count571
+\c@savedforeword=\count572
+\c@holder=\count573
+\c@savedholder=\count574
+\c@introduction=\count575
+\c@savedintroduction=\count576
+\c@namea=\count577
+\c@savednamea=\count578
+\c@nameb=\count579
+\c@savednameb=\count580
+\c@namec=\count581
+\c@savednamec=\count582
+\c@translator=\count583
+\c@savedtranslator=\count584
+\c@shortauthor=\count585
+\c@savedshortauthor=\count586
+\c@shorteditor=\count587
+\c@savedshorteditor=\count588
+\c@labelname=\count589
+\c@savedlabelname=\count590
+\c@institution=\count591
+\c@savedinstitution=\count592
+\c@lista=\count593
+\c@savedlista=\count594
+\c@listb=\count595
+\c@savedlistb=\count596
+\c@listc=\count597
+\c@savedlistc=\count598
+\c@listd=\count599
+\c@savedlistd=\count600
+\c@liste=\count601
+\c@savedliste=\count602
+\c@listf=\count603
+\c@savedlistf=\count604
+\c@location=\count605
+\c@savedlocation=\count606
+\c@organization=\count607
+\c@savedorganization=\count608
+\c@origlocation=\count609
+\c@savedoriglocation=\count610
+\c@origpublisher=\count611
+\c@savedorigpublisher=\count612
+\c@publisher=\count613
+\c@savedpublisher=\count614
+\c@language=\count615
+\c@savedlanguage=\count616
+\c@origlanguage=\count617
+\c@savedoriglanguage=\count618
+\c@pageref=\count619
+\c@savedpageref=\count620
+\shorthandwidth=\skip113
+\shortjournalwidth=\skip114
+\shortserieswidth=\skip115
+\shorttitlewidth=\skip116
+\shortauthorwidth=\skip117
+\shorteditorwidth=\skip118
+\locallabelnumberwidth=\skip119
+\locallabelalphawidth=\skip120
+\localshorthandwidth=\skip121
+\localshortjournalwidth=\skip122
+\localshortserieswidth=\skip123
+\localshorttitlewidth=\skip124
+\localshortauthorwidth=\skip125
+\localshorteditorwidth=\skip126
+Package biblatex Info: Trying to load enhanced support for Unicode engines...
+Package biblatex Info: ... file 'blx-unicode.def' found.
+
+(D:/MikTex/tex/latex/biblatex/blx-unicode.def)
+Package biblatex Info: Trying to load compatibility code...
+Package biblatex Info: ... file 'blx-compat.def' found.
+
+(D:/MikTex/tex/latex/biblatex/blx-compat.def
+File: blx-compat.def 2026/09/24 v3.22a biblatex compatibility (PK/MW)
+)
+Package biblatex Info: Trying to load generic definitions...
+Package biblatex Info: ... file 'biblatex.def' found.
+
+(D:/MikTex/tex/latex/biblatex/biblatex.def
+File: biblatex.def 2026/09/24 v3.22a biblatex compatibility (PK/MW)
+\c@textcitecount=\count621
+\c@textcitetotal=\count622
+\c@textcitemaxnames=\count623
+\c@biburlbigbreakpenalty=\count624
+\c@biburlbreakpenalty=\count625
+\c@biburlnumpenalty=\count626
+\c@biburlucpenalty=\count627
+\c@biburllcpenalty=\count628
+\biburlbigskip=\muskip19
+\biburlnumskip=\muskip20
+\biburlucskip=\muskip21
+\biburllcskip=\muskip22
+\c@smartand=\count629
+)
+Package biblatex Info: Trying to load bibliography style 'numeric'...
+Package biblatex Info: ... file 'numeric.bbx' found.
+
+(D:/MikTex/tex/latex/biblatex/bbx/numeric.bbx
+File: numeric.bbx 2026/09/24 v3.22a biblatex bibliography style (PK/MW)
+Package biblatex Info: Trying to load bibliography style 'standard'...
+Package biblatex Info: ... file 'standard.bbx' found.
+
+(D:/MikTex/tex/latex/biblatex/bbx/standard.bbx
+File: standard.bbx 2026/09/24 v3.22a biblatex bibliography style (PK/MW)
+\c@bbx:relatedcount=\count630
+\c@bbx:relatedtotal=\count631
+))
+Package biblatex Info: Trying to load citation style 'numeric'...
+Package biblatex Info: ... file 'numeric.cbx' found.
+
+(D:/MikTex/tex/latex/biblatex/cbx/numeric.cbx
+File: numeric.cbx 2026/09/24 v3.22a biblatex citation style (PK/MW)
+Package biblatex Info: Redefining '\cite'.
+Package biblatex Info: Redefining '\parencite'.
+Package biblatex Info: Redefining '\footcite'.
+Package biblatex Info: Redefining '\footcitetext'.
+Package biblatex Info: Redefining '\smartcite'.
+Package biblatex Info: Redefining '\supercite'.
+Package biblatex Info: Redefining '\textcite'.
+Package biblatex Info: Redefining '\textcites'.
+Package biblatex Info: Redefining '\cites'.
+Package biblatex Info: Redefining '\parencites'.
+Package biblatex Info: Redefining '\smartcites'.
+)
+Package biblatex Info: Trying to load configuration file...
+Package biblatex Info: ... file 'biblatex.cfg' found.
+
+(D:/MikTex/tex/latex/biblatex/biblatex.cfg
+File: biblatex.cfg 
+)
+Package biblatex Info: LuaTeX detected.
+(biblatex)             Assuming input encoding 'utf8'.
+Package biblatex Info: Document encoding is UTF8 ....
+Package biblatex Info: ... and expl3
+(biblatex)             2026-09-09 L3 programming layer (loader) 
+(biblatex)             is new enough (at least 2020/04/06),
+(biblatex)             setting 'casechanger=expl3'.
+
+(D:/MikTex/tex/latex/biblatex/blx-case-expl3.sty
+Package: blx-case-expl3 2026/09/24 v3.22a expl3 case changing code for biblatex
+
+)) (./so_lieu.tex)
+Package translations Info: No language package found. I am going to use `englis
+h' as default language. on input line 80.
+
+
+Package biblatex Warning: Patching footnotes failed.
+(biblatex)                Footnote detection will not work.
+
+\@quotelevel=\count632
+\@quotereset=\count633
+(./slide_chu_de_7.aux)
+\openout1 = slide_chu_de_7.aux
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 80.
+LaTeX Font Info:    ... okay on input line 80.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 80.
+LaTeX Font Info:    ... okay on input line 80.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 80.
+LaTeX Font Info:    ... okay on input line 80.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 80.
+LaTeX Font Info:    ... okay on input line 80.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 80.
+LaTeX Font Info:    ... okay on input line 80.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 80.
+LaTeX Font Info:    ... okay on input line 80.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 80.
+LaTeX Font Info:    ... okay on input line 80.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 80.
+LaTeX Font Info:    ... okay on input line 80.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 80.
+LaTeX Font Info:    ... okay on input line 80.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 80.
+LaTeX Font Info:    ... okay on input line 80.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+*geometry* verbose mode - [ preamble ] result:
+* driver: luatex
+* paper: custom
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: includehead includefoot 
+* h-part:(L,W,R)=(12.65646pt, 429.93115pt, 12.65646pt)
+* v-part:(T,H,B)=(0.0pt, 256.0748pt, 0.0pt)
+* \paperwidth=455.24408pt
+* \paperheight=256.0748pt
+* \textwidth=429.93115pt
+* \textheight=227.62207pt
+* \oddsidemargin=-59.61353pt
+* \evensidemargin=-59.61353pt
+* \topmargin=-72.26999pt
+* \headheight=14.22636pt
+* \headsep=0.0pt
+* \topskip=10.0pt
+* \footskip=14.22636pt
+* \marginparwidth=3.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(D:/MikTex/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count634
+\scratchdimen=\dimen485
+\scratchbox=\box186
+\nofMPsegments=\count635
+\nofMParguments=\count636
+\everyMPshowfont=\toks56
+\MPscratchCnt=\count637
+\MPscratchDim=\dimen486
+\MPnumerator=\count638
+\makeMPintoPDFobject=\count639
+\everyMPtoPDFconversion=\toks57
+) (D:/MikTex/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(D:/MikTex/tex/latex/00miktex/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+Package hyperref Info: Link coloring OFF on input line 80.
+ (./slide_chu_de_7.out)
+(./slide_chu_de_7.out)
+\@outlinefile=\write6
+
+\openout6 = slide_chu_de_7.out
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 80.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 80.
+\symnumbers=\mathgroup6
+\sympureletters=\mathgroup7
+LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
+(Font)                  OT1/cmss/m/n --> TU/Lato(0)/m/n on input line 80.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> TU/Lato(0)/b/n on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> TU/Lato(0)/b/n on input line 80.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> TU/Lato(0)/m/n on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> TU/Lato(0)/m/n on input line 80.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> TU/Lato(0)/m/it on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> TU/Lato(0)/m/it on input line 80.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 80.
+LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
+(Font)                  TU/Lato(0)/m/n --> TU/Lato(0)/b/n on input line 80.
+LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
+(Font)                  TU/Lato(0)/m/it --> TU/Lato(0)/b/it on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
+(Font)                  OT1/cmss/b/n --> TU/Lato(0)/b/n on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  TU/Lato(0)/b/n --> TU/Lato(0)/b/n on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  TU/Lato(0)/m/n --> TU/Lato(0)/b/n on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  TU/Lato(0)/m/it --> TU/Lato(0)/b/it on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  TU/lmtt/m/n --> TU/lmtt/b/n on input line 80.
+
+(D:/MikTex/tex/latex/translator/translator-basic-dictionary-English.dict
+Dictionary: translator-basic-dictionary, Language: English 
+)
+(D:/MikTex/tex/latex/translator/translator-bibliography-dictionary-English.dict
+Dictionary: translator-bibliography-dictionary, Language: English 
+)
+(D:/MikTex/tex/latex/translator/translator-environment-dictionary-English.dict
+Dictionary: translator-environment-dictionary, Language: English 
+) (D:/MikTex/tex/latex/translator/translator-months-dictionary-English.dict
+Dictionary: translator-months-dictionary, Language: English 
+)
+(D:/MikTex/tex/latex/translator/translator-numbers-dictionary-English.dict
+Dictionary: translator-numbers-dictionary, Language: English 
+)
+(D:/MikTex/tex/latex/translator/translator-theorem-dictionary-English.dict
+Dictionary: translator-theorem-dictionary, Language: English 
+)
+
+Package fontspec Info: 
+(fontspec)             Adjusting the maths setup (use [no-math] to avoid
+(fontspec)             this).
+
+\symlegacymaths=\mathgroup8
+LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 80.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 80.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 80.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 80.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 80.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 80.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 80.
+LaTeX Font Info:    Redeclaring math accent \check on input line 80.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 80.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 80.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 80.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 80.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `normal' on input line 80.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmss/m/n --> TU/Lato(0)/m/n on input line 80.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `bold' on input line 80.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmss/b/n --> TU/Lato(0)/m/n on input line 80.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  TU/Lato(0)/m/n --> TU/Lato(0)/m/n on input line 80.
+LaTeX Font Info:    Redeclaring math alphabet \mathrm on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  TU/Lato(0)/m/it --> TU/Lato(0)/m/it on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  TU/Lato(0)/b/n --> TU/Lato(0)/b/n on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  TU/Lato(0)/m/n --> TU/Lato(0)/m/n on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  TU/lmtt/m/n --> TU/lmtt/m/n on input line 80.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  TU/Lato(0)/m/n --> TU/Lato(0)/b/n on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  TU/Lato(0)/b/it --> TU/Lato(0)/b/it on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  TU/Lato(0)/b/n --> TU/Lato(0)/b/n on input line 80.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  TU/lmtt/b/n --> TU/lmtt/b/n on input line 80.
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: listings package is loaded.
+Package caption Info: End \AtBeginDocument code.
+\c__nicematrix_shift_Ldots_last_row_dim=\dimen487
+\c__nicematrix_innersep_middle_dim=\dimen488
+
+(D:/MikTex/tex/latex/translations/dicts/translations-basic-dictionary-english.t
+rsl
+File: translations-basic-dictionary-english.trsl (english translation file `tra
+nslations-basic-dictionary')
+)
+Package translations Info: loading dictionary `translations-basic-dictionary' f
+or `english'. on input line 80.
+\c@lstlisting=\count640
+Package biblatex Info: Trying to load language 'english'...
+Package biblatex Info: ... file 'english.lbx' found.
+ (D:/MikTex/tex/latex/biblatex/lbx/english.lbx
+File: english.lbx 2026/09/24 v3.22a biblatex localization (PK/MW)
+)
+Package biblatex Info: LuaTeX detected.
+(biblatex)             Assuming input encoding 'utf8'.
+Package biblatex Info: Automatic encoding selection.
+(biblatex)             Assuming data encoding 'utf8'.
+
+\openout5 = slide_chu_de_7.bcf
+Package biblatex Info: Trying to load bibliographic data...
+Package biblatex Info: ... file 'slide_chu_de_7.bbl' found.
+ (./slide_chu_de_7.bbl)
+Package biblatex Info: Reference section=0 on input line 80.
+Package biblatex Info: Reference segment=0 on input line 80.
+
+(./slide_chu_de_7.nav)
+<assets/footer-mark.png, id=40, 50.3481pt x 75.6426pt>
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 80.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+<assets/bg-diag-blue.png, id=42, 922.94812pt x 1008.76875pt>
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 80.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 86.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 86.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+<assets/hust-shield.png, id=44, 115.1502pt x 172.4844pt>
+File: assets/hust-shield.png Graphic file (type png)
+<use assets/hust-shield.png>
+Package luatex.def Info: assets/hust-shield.png  used on input line 86.
+(luatex.def)             Requested size: 18.99193pt x 28.4497pt.
+<assets/bg-cover-blue-169.png, id=45, 1927.2pt x 1084.05pt>
+File: assets/bg-cover-blue-169.png Graphic file (type png)
+<use assets/bg-cover-blue-169.png>
+Package luatex.def Info: assets/bg-cover-blue-169.png  used on input line 86.
+(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
+ [1
+
+{C:/Users/ThinkPad/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./assets/bg
+-cover-blue-169.png><./assets/hust-shield.png>]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 90.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 90.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+
+(./slide_chu_de_7.toc) (./slide_chu_de_7.toc)
+LaTeX Font Info:    Trying to load font information for U+msa on input line 90.
+
+
+(D:/MikTex/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 90.
+
+ (D:/MikTex/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+Overfull \vbox (7.25508pt too high) detected at line 90
+ []
+
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 90.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 90.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+[2
+
+<./assets/bg-diag-blue.png><./assets/footer-mark.png>]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 93.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 93.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+<assets/bg-panel-blue-169.png, id=99, 1927.2pt x 1084.05pt>
+File: assets/bg-panel-blue-169.png Graphic file (type png)
+<use assets/bg-panel-blue-169.png>
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 93.
+(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 93.
+(luatex.def)             Requested size: 65.59877pt x 71.70062pt.
+ (./slide_chu_de_7.toc) [3
+
+<./assets/bg-panel-blue-169.png>]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 125.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 125.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 125.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 125.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [4
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 128.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 128.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-panel-blue-169.png Graphic file (type png)
+<use assets/bg-panel-blue-169.png>
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 128.
+(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 128.
+(luatex.def)             Requested size: 65.59877pt x 71.70062pt.
+ (./slide_chu_de_7.toc) [5
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 130.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 130.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+
+\openout4 = slide_chu_de_7.vrb
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 170.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 170.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+
+(./slide_chu_de_7.vrb (D:/MikTex/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+(D:/MikTex/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+(D:/MikTex/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <7> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 24.
+)
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <9> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 170.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 170.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 170.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [6
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 207.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 207.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 207.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 207.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [7
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 210.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 210.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-panel-blue-169.png Graphic file (type png)
+<use assets/bg-panel-blue-169.png>
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 210.
+(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 210.
+(luatex.def)             Requested size: 65.59877pt x 71.70062pt.
+ (./slide_chu_de_7.toc)
+[8
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 238.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 238.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 238.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 238.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [9
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 268.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 268.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+
+Overfull \hbox (2.27074pt too wide) detected at line 268
+\TU/Lato(0)/m/it/9 W\OT1/cmr/m/n/9 (\TU/Lato(0)/m/it/9 C\OT1/cmr/m/n/9 ) \OMS/c
+msy/m/n/9  \OT1/cmr/m/n/9 (\TU/Lato(0)/m/it/9 N \OMS/cmsy/m/n/9 ^^@ \TU/Lato(0
+)/m/it/9 M \OT1/cmr/m/n/9 + 1) + \TU/Lato(0)/m/it/9 K\OT1/cmr/m/n/9 (\TU/Lato(0
+)/m/it/9 M \OMS/cmsy/m/n/9 ^^@ \OT1/cmr/m/n/9 1)  \OMS/cmsy/m/n/9 )  []  []
+ []
+
+
+Overfull \vbox (7.47176pt too high) detected at line 268
+ []
+
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 268.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 268.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+[10
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 312.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 312.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 312.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 312.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [11
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 328.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 328.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 328.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 328.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [12
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 331.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 331.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-panel-blue-169.png Graphic file (type png)
+<use assets/bg-panel-blue-169.png>
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 331.
+(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 331.
+(luatex.def)             Requested size: 65.59877pt x 71.70062pt.
+ (./slide_chu_de_7.toc) [13
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 333.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 333.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+
+\openout4 = slide_chu_de_7.vrb
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 370.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 370.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+ (./slide_chu_de_7.vrb)
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 370.
+
+Overfull \vbox (4.812pt too high) detected at line 370
+ []
+
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 370.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 370.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+[14
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 401.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 401.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 401.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 401.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [15
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 433.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 433.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 433.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 433.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [16
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 462.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 462.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 462.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 462.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [17
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 465.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 465.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-panel-blue-169.png Graphic file (type png)
+<use assets/bg-panel-blue-169.png>
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 465.
+(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 465.
+(luatex.def)             Requested size: 65.59877pt x 71.70062pt.
+ (./slide_chu_de_7.toc) [18
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 502.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 502.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 502.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 502.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [19
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 505.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 505.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-panel-blue-169.png Graphic file (type png)
+<use assets/bg-panel-blue-169.png>
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 505.
+(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 505.
+(luatex.def)             Requested size: 65.59877pt x 71.70062pt.
+ (./slide_chu_de_7.toc)
+[20
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 534.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 534.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 534.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 534.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [21
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 553.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 553.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 553.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 553.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [22
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 581.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 581.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 581.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 581.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [23
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 598.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 598.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 598.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 598.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [24
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 611.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 611.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 611.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 611.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [25
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 621.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 621.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 621.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 621.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [26
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 624.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 624.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-panel-blue-169.png Graphic file (type png)
+<use assets/bg-panel-blue-169.png>
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 624.
+(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 624.
+(luatex.def)             Requested size: 65.59877pt x 71.70062pt.
+ (./slide_chu_de_7.toc) [27
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 653.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 653.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 653.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 653.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [28
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 680.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 680.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 680.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 680.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [29
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 683.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 683.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 683.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 683.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+
+[30
+
+]
+<assets/bg-dark-blue-169.png, id=1026, 1927.2pt x 1084.05pt>
+File: assets/bg-dark-blue-169.png Graphic file (type png)
+<use assets/bg-dark-blue-169.png>
+Package luatex.def Info: assets/bg-dark-blue-169.png  used on input line 691.
+(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
+ [31
+
+<./assets/bg-dark-blue-169.png>]
+\tf@nav=\write7
+
+\openout7 = slide_chu_de_7.nav
+\tf@toc=\write8
+
+\openout8 = slide_chu_de_7.toc
+\tf@snm=\write9
+
+\openout9 = slide_chu_de_7.snm
+ (./slide_chu_de_7.aux)
+ ***********
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-09-09>
+ ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+Package rerunfilecheck Info: File `slide_chu_de_7.out' has not changed.
+(rerunfilecheck)             Checksum: 2D62DB63AF047C11B252B25AF4C6B2EC;1459.
+Package logreq Info: Writing requests to 'slide_chu_de_7.run.xml'.
+
+\openout1 = slide_chu_de_7.run.xml
+)
+
+Here is how much of LuaTeX's memory you used:
+ 55123 strings out of 475522
+ 477542,2373549 words of node,token memory allocated
+ 14941 words of node memory still in use:
+   174 hlist, 13 vlist, 18 rule, 35 disc, 11 local_par, 30 dir, 335 glue, 135 ke
+rn, 45 penalty, 597 glyph, 762 attribute, 101 glue_spec, 762 attribute_list, 5 w
+rite, 1 save_pos, 281 pdf_literal, 14 pdf_start_link, 14 pdf_end_link, 16 pdf_ac
+tion, 102 pdf_colorstack, 1 pdf_setmatrix, 1 pdf_save, 1 pdf_restore nodes
+   avail lists: 1:3,2:4776,3:2982,4:11017,5:9011,6:133,7:12330,8:43,9:22629,10:3
+2,11:826
+ 76483 multiletter control sequences out of 65536+600000
+ 112 fonts using 24247807 bytes
+ 128i,18n,135p,1245b,1728s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<D:/MikTex/fonts/opentype/public/lm/lmmono10-regular.otf><D:/MikTex/fonts/openty
+pe/public/lm/lmmono10-italic.otf><d:/miktex/fonts/opentype/public/lm/lmmono8-reg
+ular.otf><d:/miktex/fonts/opentype/public/lm/lmmonolt10-bold.otf><./fonts/Lato-I
+talic.ttf><D:/MikTex/fonts/opentype/public/lm/lmmono9-regular.otf><./fonts/Lato-
+Bold.ttf><./fonts/Lato-BoldItalic.ttf><./fonts/Lato-Regular.ttf><D:/MikTex/fonts
+/opentype/public/tex-gyre/texgyreadventor-regular.otf><D:/MikTex/fonts/opentype/
+public/tex-gyre/texgyreadventor-bold.otf><D:/MikTex/fonts/type1/public/amsfonts/
+cm/cmex10.pfb><D:/MikTex/fonts/type1/public/amsfonts/cmextra/cmex9.pfb><D:/MikTe
+x/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/MikTex/fonts/type1/public/amsfon
+ts/cm/cmmi7.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmmi9.pfb><D:/MikTex/f
+onts/type1/public/amsfonts/cm/cmr10.pfb><D:/MikTex/fonts/type1/public/amsfonts/c
+m/cmr5.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmr6.pfb><D:/MikTex/fonts/t
+ype1/public/amsfonts/cm/cmr7.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmr8.
+pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmr9.pfb><D:/MikTex/fonts/type1/pu
+blic/amsfonts/cm/cmsy10.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmsy5.pfb>
+<D:/MikTex/fonts/type1/public/amsfonts/cm/cmsy6.pfb><D:/MikTex/fonts/type1/publi
+c/amsfonts/cm/cmsy7.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmsy8.pfb><D:/
+MikTex/fonts/type1/public/amsfonts/cm/cmsy9.pfb><D:/MikTex/fonts/type1/public/am
+sfonts/symbols/msam10.pfb>
+Output written on slide_chu_de_7.pdf (31 pages, 1399277 bytes).
+
+PDF statistics: 1180 PDF objects out of 1200 (max. 8388607)
+ 76 named destinations out of 1000 (max. 1048576)
+ 102 words of extra memory for PDF output out of 10000 (max. 100000000)
+

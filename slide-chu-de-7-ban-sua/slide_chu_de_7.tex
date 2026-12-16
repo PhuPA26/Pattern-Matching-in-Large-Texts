@@ -1,0 +1,693 @@
+% !TEX program = lualatex
+% !TeX TS-program = lualatex
+% !BIB program = biber
+%% =============================================================================
+%% slide_chu_de_7.tex -- Chủ đề 7: Tìm kiếm mẫu trong văn bản lớn (KMP + OpenMP)
+%% Môn: Lập trình tính toán song song -- Đại học Bách khoa Hà Nội
+%%
+%% Biên dịch (TeX Live hoặc MiKTeX; KHÔNG cần Python, KHÔNG cần -shell-escape):
+%%   lualatex slide_chu_de_7.tex
+%%   biber slide_chu_de_7
+%%   lualatex slide_chu_de_7.tex  (chạy 2 lần)
+%%
+%% Số liệu thực nghiệm: điền trong so_lieu.tex (ô chưa điền hiện khung đỏ).
+%% Biểu đồ: chép results/charts/*.png của repo vào thư mục charts/ cạnh tệp này
+%% (hoặc đặt thư mục slide ở docs/slide/ trong repo: slide tự tìm ../../results/charts/).
+%% =============================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usetheme[
+  color=blue,
+  font=lato,
+  titlefont=avantgarde,
+  footerlogo=mark,
+  bar=thin,
+  titlepage=cover,
+  sectionpage=panel,
+  numbering=fraction,
+  progressbar=on,
+  dateaddress=on,
+  address={Hà Nội},
+  logolayout=1,
+  framebg=on,
+  footermeta=on
+]{HUST}
+
+\input{hust-setup}
+\usetikzlibrary{decorations.pathreplacing}
+
+\usepackage[backend=biber,style=numeric,sorting=none,maxcitenames=2,mincitenames=1]{biblatex}
+\addbibresource{tai_lieu.bib}
+
+%% ---------------------------------------------------------------- Tiện ích riêng của slide
+%% Ô cần điền: khung đỏ để không ai quên thay bằng số đo thật.
+\NewDocumentCommand{\fillin}{O{điền}}{%
+  \fcolorbox{HUSTRed}{HUSTRed!6}{\scriptsize\color{HUSTRed}\textit{#1}}}
+
+%% Biểu đồ: dùng ảnh thật nếu có, nếu chưa có thì vẽ khung giữ chỗ ghi rõ tên tệp cần tạo.
+% GIỮ assets/ của theme (logo, nền, footer) + thư mục biểu đồ
+\graphicspath{{assets/}{./assets/}{charts/}{../../results/charts/}{../results/charts/}}
+\newcommand{\chart}[3][0.92\linewidth]{%
+  \edef\hustchartfile{#2}%
+  \IfFileExists{charts/\hustchartfile}{\includegraphics[width=#1,height=#3,keepaspectratio]{\hustchartfile}}{%
+  \IfFileExists{../../results/charts/\hustchartfile}{\includegraphics[width=#1,height=#3,keepaspectratio]{\hustchartfile}}{%
+  \IfFileExists{../results/charts/\hustchartfile}{\includegraphics[width=#1,height=#3,keepaspectratio]{\hustchartfile}}{%
+    \begin{tikzpicture}
+      \node[draw=HUSTRed, dashed, line width=0.8pt, fill=HUSTRed!4, rounded corners=2pt,
+            minimum width=#1, minimum height=#3, align=center, font=\scriptsize, text=HUSTRed]
+        {Chưa có biểu đồ\\[2pt]\texttt{\expandafter\detokenize\expandafter{\hustchartfile}}\\[2pt]
+         Chạy \texttt{scripts/plot\_results.py} rồi chép ảnh vào \texttt{charts/}};
+    \end{tikzpicture}}}}}
+
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\hl}[1]{\textcolor{hustmain}{\bfseries #1}}
+
+\renewcommand{\arraystretch}{1.1}
+\setlength{\extrarowheight}{1.5pt}
+\input{so_lieu}
+
+\title[Chủ đề 7 -- Tìm kiếm mẫu song song]{\texorpdfstring{%
+  {\normalsize LẬP TRÌNH TÍNH TOÁN SONG SONG -- ĐỒ ÁN NHÓM}\\[5pt]
+  {\bfseries Tìm kiếm mẫu trong văn bản lớn}}{Tìm kiếm mẫu trong văn bản lớn}}
+\subtitle{KMP tuần tự, KMP song song OpenMP trên RAM và theo khối đọc tệp; bài chung A1: tích vô hướng}
+\author[Nhóm chủ đề 7]{\texorpdfstring{\TenTVa \quad \TenTVb \quad \TenTVc\\[2pt] GVHD: \TenGVHD}{Nhóm chủ đề 7}}
+\hypersetup{pdftitle={Tìm kiếm mẫu trong văn bản lớn},pdfauthor={Nhóm chủ đề 7}}
+\institute{Đại học Bách khoa Hà Nội}
+\date{\today}
+
+\begin{document}
+
+%% =============================================================================
+\hustsetup{slogantext={}}
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}[noprogressbar]{\husttoctitle}{\husttocsubtitle}
+  \tableofcontents[split=3,hideallsubsections]
+\end{frame}
+
+%% =============================================================================
+\section[Bài toán]{Bài toán và yêu cầu}
+
+\begin{frame}{Bài toán: tìm tất cả vị trí xuất hiện của mẫu}{Yêu cầu chủ đề 7 và quy ước đầu ra của nhóm}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Yêu cầu đề bài (chủ đề 7)}
+      \begin{hustsqlist}
+        \item Tìm \hl{mọi} vị trí của một hoặc nhiều mẫu trong tệp lớn.
+        \item Thuật toán phù hợp: \hl{KMP theo khối}\cite{kmp1977} (Rabin--Karp\cite{karp1987}, Aho--Corasick\cite{aho1975} là phương án khác).
+        \item \hl{Xử lý mẫu cắt qua ranh giới khối.}
+        \item \hl{Kiểm chứng vị trí} chính xác.
+        \item So sánh \hl{đọc toàn bộ} với \hl{đọc theo khối}.
+      \end{hustsqlist}
+      \vskip 2pt
+      \textbf{Bài chung A1:} tích vô hướng hai vector.
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Quy ước đầu ra (thống nhất trong header)}
+        \small
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item So khớp theo \textbf{byte}, phân biệt hoa/thường.
+          \item Vị trí tính từ 0, \textbf{tăng dần}.
+          \item Có cả khớp \textbf{chồng lấn}:\\ \code{"ABA"} trong \code{"ABABABA"} $\to$ 0, 2, 4.
+          \item Mẫu rỗng, $p<1$, $C<1$ $\to$ \code{invalid\_argument}.
+        \end{itemize}
+      \end{block}
+      \begin{exampleblock}{Ba phiên bản cùng một giao diện}
+        \small
+        \code{searchKMP} (tuần tự) $\cdot$ \code{searchKMPParallel} (RAM) $\cdot$ \code{searchKMPStreaming} (theo khối)
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%% =============================================================================
+\section[Tuần tự]{Thuật toán KMP tuần tự}
+
+\begin{frame}[fragile]{KMP tuần tự: $O(N+M)$, con trỏ văn bản không lùi}{Bảng LPS và vòng quét dùng chung \code{kmpScan} (\code{include/search/KMPCore.h})}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \textbf{Bảng LPS} -- $\mathrm{lps}[i]$ = độ dài tiền tố thực sự dài nhất của $P[0..i]$ đồng thời là hậu tố.
+      \vskip 4pt
+      \centering\small
+      \begin{tabular}{l*{9}{c}}
+        \toprule
+        $i$ & 0&1&2&3&4&5&6&7&8\\
+        $P$ & A&B&A&B&C&A&B&A&B\\
+        lps & 0&0&1&2&0&1&2&3&4\\
+        \bottomrule
+      \end{tabular}
+      \vskip 6pt
+      \raggedright
+      \begin{itemize}\setlength{\itemsep}{2pt}\small
+        \item Xây LPS: $O(M)$; quét: $O(N)$, tối đa $2N$ phép so sánh.
+        \item Sau khi khớp đủ: $j \gets \mathrm{lps}[M-1]$ (không về 0) $\Rightarrow$ bắt được khớp chồng lấn.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}[style=hustcode, language=C++]
+size_t j = 0;
+for (size_t i = begin; i < end; ++i) {
+  if (i - j >= ownEnd) break;  // dung som
+  while (j > 0 && text[i] != pattern[j])
+    j = lps[j - 1];
+  if (text[i] == pattern[j]) ++j;
+  if (j == m) {                // du m ky tu
+    size_t start = i + 1 - m;
+    if (start < ownEnd)
+      out.push_back(base + start);
+    j = lps[j - 1];            // chong lan
+  }
+}
+\end{lstlisting}
+      \vskip -4pt
+      \hustcaption[Listing][1]{\code{kmpScan}: bản tuần tự gọi với \code{ownEnd = N}, \code{base = 0}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Vì sao KMP khó song song hóa?}{Trạng thái $j$ phụ thuộc toàn bộ phần văn bản đứng trước}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{alertblock}{Chuỗi phụ thuộc tuần tự}
+        Tại vị trí $i$, $j$ = độ dài tiền tố của $P$ đang khớp dở, tính từ $T[0..i)$.
+        Chia văn bản thành đoạn rồi quét độc lập với $j=0$ sẽ \textbf{bỏ sót} các lần khớp nằm vắt qua ranh giới.
+      \end{alertblock}
+      \begin{block}{Ý tưởng của nhóm}
+        Mỗi khối \textbf{khởi động lại} KMP với $j=0$ và quét thêm \textbf{vùng chồng lấn $M-1$ byte};
+        mỗi khối chỉ \textbf{sở hữu} một dải vị trí bắt đầu, nên không đếm trùng.
+      \end{block}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize]
+        %% văn bản "xyABCzw", mẫu "ABC" tại vị trí 2..4, ranh giới sau vị trí 3
+        \foreach \c [count=\k from 0] in {x,y,A,B,C,z,w}{
+          \draw[HUSTGray!70] (\k,0) rectangle +(1,1);
+          \node at (\k+0.5,0.5) {\texttt{\c}};
+          \node[HUSTGray, font=\tiny] at (\k+0.5,-0.35) {\k};}
+        \fill[HUSTOrange!25] (2,0) rectangle (5,1);
+        \foreach \c [count=\k from 2] in {A,B,C}{\node at (\k+0.5,0.5) {\texttt{\c}};}
+        \draw[HUSTRed, very thick] (4,-0.8) -- (4,2.0) node[above] {ranh giới};
+        %% khối trái / phải khi KHÔNG có overlap
+        \draw[hustmain, thick, |-|] (0,1.4) -- (3.95,1.4) node[midway, above] {khối 0};
+        \draw[hustmain, thick, |-|] (4.05,1.4) -- (7,1.4) node[midway, above] {khối 1};
+        \node[align=left, anchor=north west] at (-0.2,-1.0)
+          {Không overlap: khối 0 dừng ở \texttt{AB} ($j=2$),\\khối 1 bắt đầu lại từ \texttt{C} $\Rightarrow$ \textcolor{HUSTRed}{\textbf{mất khớp tại 2}}};
+        %% có overlap M-1 = 2
+        \draw[green!45!black, thick, ->] (0,-3.2) -- (6,-3.2);
+        \node[green!45!black, align=left, anchor=north west] at (-0.2,-3.35)
+          {Khối 0 quét thêm $M-1=2$ byte (\texttt{C}, \texttt{z})\\$\Rightarrow$ thấy \texttt{ABC} tại 2, giữ vì $2<R=4$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%% =============================================================================
+\section[PCAM]{Thiết kế song song theo PCAM và xử lý ranh giới khối}
+
+\begin{frame}{PCAM\cite{foster1995}: Partitioning và Communication}{Phân rã miền dữ liệu theo {vị trí bắt đầu khớp}}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{P -- Phân hoạch}
+        \small
+        Tác vụ nhỏ nhất $\tau_q$: ``có lần khớp bắt đầu tại $q$?'', $q = 0..N-M$
+        $\Rightarrow N-M+1$ tác vụ \textbf{độc lập}, chỉ \textbf{đọc} $T[q..q+M)$.
+        \vskip 3pt
+        Chia theo vị trí bắt đầu (không chia theo byte): mỗi lần khớp có \textbf{đúng một chủ sở hữu}.
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{C -- Giao tiếp}
+        \small
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Cục bộ (halo):} $\tau_q$ đọc thêm $M-1$ byte phía sau; trên bộ nhớ chia sẻ chỉ là \textbf{đọc chung}, không cần khóa. Bản theo khối: đọc lại $M-1$ byte từ tệp.
+          \item \textbf{Toàn cục:} một lần \textbf{gom kết quả} (gather) ở cuối.
+          \item Tĩnh, có cấu trúc; chỉ \textbf{một barrier} cuối vùng song song.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vskip 4pt
+  \begin{exampleblock}{Ký hiệu}
+    \small $N$: độ dài văn bản $\cdot$ $M$: độ dài mẫu $\cdot$ $p$: số luồng $\cdot$ $C$: \code{chunkSize} (số vị trí bắt đầu mỗi khối) $\cdot$ $K=\lceil (N-M+1)/C \rceil$ số khối $\cdot$ $R$: số lần khớp
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{PCAM: Agglomeration và Mapping}{Gộp $C$ vị trí thành một khối; \code{schedule(static)} giữ thứ tự kết quả}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{A -- Gộp nhóm}
+        \small
+        Khối $c$ sở hữu $[L,R)$, $L=cC$, $R=\min(L+C,\,N-M+1)$; quét $T[L..E)$ với $E=\min(N,\,R+M-1)$.
+        \[ W(C) \le (N-M+1) + K(M-1) \quad\Rightarrow\quad \text{việc thừa} \le \tfrac{M-1}{C} \]
+        Ví dụ $C = 1$\,MiB, $M = 20$: thừa $< 0{,}002\%$. \textbf{Dừng sớm} còn cắt bớt phần overlap.
+        \vskip 2pt
+        $C$ nhỏ: cân bằng tải tốt, tốn chi phí khởi động; $C$ lớn: nếu $K<p$ có luồng rảnh.
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{M -- Ánh xạ}
+        \small
+        \code{\#pragma omp for schedule(static)}\cite{openmp52}: $K$ khối $\to$ $p$ dải \textbf{liên tiếp} theo thứ tự số hiệu luồng.
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Tải gần đều (chi phí KMP/byte gần hằng).
+          \item Nối \code{parts[0], parts[1], \dots} là được dãy \textbf{tăng dần}, không cần sắp xếp $O(R\log R)$.
+          \item Truy cập bộ nhớ liền mạch, hợp prefetch.
+          \item Số luồng thực dùng $=\min(p,K)$.
+        \end{itemize}
+      \end{block}
+      \begin{alertblock}{Hạn chế}
+        \small CPU lai 4P + 4E: chia đều $\Rightarrow$ luồng trên E-core về đích muộn.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+\begin{frame}{Khối sở hữu $[L,R)$, quét $[L,\,R+M-1)$}{Ví dụ $N=20$, $M=3$, $C=5$: 18 vị trí bắt đầu, $K=4$ khối, $p=2$}
+  \centering
+  \begin{tikzpicture}[x=0.58cm,y=0.55cm,font=\scriptsize]
+    %% trục văn bản
+    \foreach \i in {0,...,19}{
+      \draw[HUSTGray!60] (\i,0) rectangle +(1,0.8);
+      \node[HUSTGray] at (\i+0.5,0.4) {\i};}
+    \node[left] at (-0.2,0.4) {văn bản $T$};
+    %% khối: sở hữu (đậm) + overlap (nhạt)
+    \foreach \L/\R/\E/\y/\t/\col in {0/5/7/1.3/0/hustmain, 5/10/12/2.3/0/hustmain, 10/15/17/1.3/1/HUSTOrange, 15/18/20/2.3/1/HUSTOrange}{
+      \fill[\col!70] (\L,\y) rectangle (\R,\y+0.7);
+      \fill[\col!20] (\R,\y) rectangle (\E,\y+0.7);
+      \draw[\col] (\L,\y) rectangle (\E,\y+0.7);
+      \node[white, font=\scriptsize\bfseries] at ({(\L+\R)/2},\y+0.35) {$[\L,\R)$};
+      \node[\col, font=\tiny] at ({(\R+\E)/2},\y+0.35) {overlap};
+    }
+    \node[left, align=right, font=\scriptsize] at (-0.2,2.0) {\textcolor{hustmain}{\bfseries luồng 0}: khối 0, 1\\\textcolor{HUSTOrange}{\bfseries luồng 1}: khối 2, 3};
+    \draw[HUSTRed, thick, dashed] (18,-0.3) -- (18,3.3) node[above, font=\tiny] {$N-M+1$};
+  \end{tikzpicture}
+  \vskip 6pt
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{tabular}{cccc}
+        \toprule
+        Khối & Sở hữu $[L,R)$ & Quét $[L,E)$ & Luồng\\
+        \midrule
+        0 & $[0,5)$ & $[0,7)$ & 0\\
+        1 & $[5,10)$ & $[5,12)$ & 0\\
+        2 & $[10,15)$ & $[10,17)$ & 1\\
+        3 & $[15,18)$ & $[15,20)$ & 1\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      Đậm: phần \textbf{sở hữu} (chỉ giữ khớp bắt đầu $< R$).\\
+      Nhạt: \textbf{overlap} $M-1$ byte, chỉ đọc để hoàn thành khớp vắt ranh giới.\\[3pt]
+      Đúng với \textbf{mọi} $C\ge1$, kể cả $C<M$.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Chứng minh tính đúng: ba bổ đề}{Kết quả song song {bằng đúng} kết quả KMP tuần tự với mọi $C\ge1$, $p\ge1$}
+  \small
+  \begin{lemma}[Không bỏ sót]
+    Nếu có khớp tại $q\in[L,R)$ thì $q+M \le (R-1)+M < R+M-1$ và $q+M\le N$, nên $T[q..q+M)\subseteq T[L..E)$; KMP khởi động tại $L$ tìm thấy nó.
+  \end{lemma}
+  \begin{lemma}[Không đếm trùng]
+    Các dải $[L,R)$ rời nhau và phủ $[0,N-M+1)$; mỗi khối chỉ ghi khớp có vị trí bắt đầu trong dải của mình.
+  \end{lemma}
+  \begin{lemma}[Dừng sớm an toàn: \code{if (i - j >= ownEnd) break;}]
+    Bất biến KMP: $j$ là tiền tố dài nhất của $P$ đồng thời là hậu tố của $T[L..i)$. Mọi khớp tìm được về sau bắt đầu tại $q\ge i-j$.
+    Khi $i-j\ge R$ thì không khớp nào sau đó thuộc khối $\Rightarrow$ dừng.
+  \end{lemma}
+  \vskip -2pt
+  \textbf{Thứ tự:} \code{schedule(static)} giao dải liên tiếp theo số hiệu luồng $\Rightarrow$ nối các \code{parts} là tăng dần.
+\end{frame}
+
+%% =============================================================================
+\section[Cài đặt]{Cài đặt và kiểm chứng}
+
+\begin{frame}[fragile]{KMP song song trên RAM (\code{searchKMPParallel})}{Mỗi luồng ghi vào vector riêng, nối theo thứ tự luồng sau barrier}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+\begin{lstlisting}[style=hustcode, language=C++]
+const size_t totalPos  = n - m + 1;
+const size_t numChunks = (totalPos + C - 1) / C;
+const int threads = min(numThreads, numChunks);
+vector<vector<size_t>> parts(threads);
+
+#pragma omp parallel num_threads(threads)
+{
+  auto& local = parts[omp_get_thread_num()];
+  #pragma omp for schedule(static)
+  for (size_t c = 0; c < numChunks; ++c) {
+    size_t start = c * C;
+    size_t end   = start + min(C, totalPos - start);
+    size_t scanEnd = min(end + m - 1, n); // +M-1
+    kmpScan(text, start, scanEnd, end, 0,
+            pattern, lps, local);
+  }
+}  // barrier ngam
+for (auto& p : parts)  // noi theo thu tu luong
+  result.insert(result.end(), p.begin(), p.end());
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Điểm chính}
+        \small
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \code{text}, \code{pattern}, \code{lps}: \textbf{chỉ đọc}, dùng chung.
+          \item Kết quả: \code{parts[tid]} riêng từng luồng $\Rightarrow$ không race, không cần \code{critical}.
+          \item Đo riêng: \code{preprocess} (LPS), \code{search}, \code{merge}.
+          \item Độ phức tạp: $O\!\left(M + \frac{N + K(M-1)}{p} + R\right)$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Đọc toàn bộ vs đọc theo khối (\code{searchKMPStreaming})}{Cùng phân hoạch và overlap; khác ở chỗ {khi nào} và {ai} đọc tệp}
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      \textbf{Bản theo khối}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{1pt}
+        \item Mỗi luồng mở \code{FileRangeReader} \textbf{riêng} (handle riêng, offset 64-bit).
+        \item Mỗi khối: \code{readAt(L, E-L, buffer)} rồi \code{kmpScan(\dots, base = L)}.
+        \item Bộ đệm dùng lại; RAM mỗi luồng $\approx C+M-1$.
+        \item Exception không được thoát vùng OpenMP: bắt trong luồng, ghi lỗi đầu tiên trong \code{critical}, ném lại sau vùng song song.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \footnotesize
+      \begin{tabularx}{\linewidth}{>{\bfseries}l L L}
+        \toprule
+        & RAM (\code{par}) & Theo khối (\code{stream})\\
+        \midrule
+        Bộ nhớ & $N$ byte & $p\,(C+M-1)$ byte\\
+        Đọc tệp & \code{readAllFile} \textbf{tuần tự} trước khi tìm & \textbf{Song song}, xen kẽ với tìm trong từng luồng\\
+        Việc thừa & Quét overlap & Quét \textbf{và đọc lại} overlap; 1 \code{seek}+\code{read}/khối\\
+        $C$ quá nhỏ & Chi phí chia việc & Rất nhiều lời gọi đọc nhỏ\\
+        \bottomrule
+      \end{tabularx}
+      \vskip 4pt
+      \begin{alertblock}{Amdahl}
+        Với \code{par}, phần đọc tệp tuần tự chiếm tỉ lệ $f$ thì speedup tổng $\le 1/f$.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{An toàn luồng và race condition}{Không biến nào bị nhiều luồng ghi mà không đồng bộ}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{tabularx}{\linewidth}{l L}
+        \toprule
+        \textbf{Dữ liệu} & \textbf{Cách bảo vệ}\\
+        \midrule
+        \code{text}, \code{pattern}, \code{lps} & Chỉ đọc\\
+        \code{parts[tid]} & Mỗi luồng một vector\\
+        \code{buffer}, \code{reader} (stream) & Khai báo trong vùng song song\\
+        Cờ lỗi stream & \code{\#pragma omp critical}\\
+        \code{sum} (tích vô hướng) & \code{reduction(+:sum)}\\
+        \bottomrule
+      \end{tabularx}
+      \vskip 4pt
+      \textit{Lưu ý hiệu năng:} các header vector trong \code{parts} nằm sát nhau $\Rightarrow$ có thể \textbf{false sharing} khi $R$ rất lớn (đúng, chỉ chậm hơn).
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Kiểm chứng race (\code{test\_race\_condition})}
+        \small
+        Chạy lặp tới \textbf{64 luồng} (nhiều hơn số lõi), dữ liệu khớp dày đặc (\code{"a"} trong toàn \code{a}), so sánh \textbf{chính xác} với bản tuần tự.
+      \end{block}
+      \begin{exampleblock}{Cố ý cài lỗi (\code{run\_race\_mutants.ps1})}
+        \small
+        M1 chung một vector $\cdot$ M2 \code{schedule(dynamic)} $\cdot$ M3 bộ đệm \code{static} $\cdot$ M4 bỏ \code{reduction}.\\
+        Kết quả trên máy nhóm: \fillin[số đột biến bị phát hiện]/4.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+\begin{frame}{Kiểm chứng: ba lớp đối chiếu}{Mọi phiên bản phải trả đúng cùng một dãy vị trí}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \small
+      \begin{tabularx}{\linewidth}{>{\bfseries}l L}
+        \toprule
+        Test & Nội dung\\
+        \midrule
+        Ca viết tay & Chồng lấn, mẫu dài hơn văn bản, byte \code{0}, \code{CRLF}; $C\in\{1,\dots,7,64,1\text{M}\}$, 1--4 luồng\\
+        \code{cases.json} & Bộ ca cố định có đáp án\\
+        Ngẫu nhiên & 600 chuỗi, bảng chữ 1--4 ký hiệu; $C\in\{1,M{-}1,M,M{+}1,M{+}3,37\}$ ép mẫu \textbf{cắt qua ranh giới}; 1--8 luồng; so với tìm vét cạn\\
+        Tích vô hướng & Số nguyên nhỏ: so \code{==}; số thực: sai số tương đối $\le10^{-9}$\\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \begin{block}{Trong benchmark}
+        \small
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Lượt đầu: đối chiếu với \textbf{đáp án độc lập} \code{data/ground\_truth} (15 mẫu/corpus; \code{english200}: 3\,036\,819 vị trí).
+          \item Các lượt sau: so \textbf{hash FNV-1a} với lượt đầu.
+          \item Sai $\Rightarrow$ dừng với mã 2; \code{plot\_results.py} cảnh báo.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%% =============================================================================
+\section[Bài chung A1]{Bài chung A1: tích vô hướng}
+
+\begin{frame}{Tích vô hướng $S=\sum_i A_i B_i$}{PCAM ngắn gọn, giới hạn băng thông và sai số dấu phẩy động}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{PCAM}
+        \small
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item \textbf{P:} $n$ tích $A_iB_i$ độc lập.
+          \item \textbf{C:} một phép \textbf{reduction} toàn cục.
+          \item \textbf{A:} mỗi luồng $n/p$ phần tử liên tiếp, tổng riêng.
+          \item \textbf{M:} \code{parallel for schedule(static) reduction(+:sum)}.
+        \end{itemize}
+      \end{block}
+      \begin{exampleblock}{Sai số}
+        \small Thứ tự cộng khác $\Rightarrow$ lệch vài bit cuối. Benchmark so với tổng tham chiếu \code{long double} + Kahan.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{Bị chặn bởi băng thông bộ nhớ}
+        \small
+        Mỗi phần tử: đọc 16 byte, làm 2 phép tính
+        \[ I = \frac{2}{16} = 0{,}125 \ \text{FLOP/byte} \]
+        $\Rightarrow T \gtrsim 16n / B_{\text{mem}}$: speedup \textbf{bão hòa sớm} khi vài luồng đã dùng hết băng thông.
+      \end{alertblock}
+      \small
+      \centering
+      \begin{tabular}{lcccc}
+        \toprule
+        $n=\DotN$ & 1 & 2 & 4 & 8\\
+        \midrule
+        Speedup & 1 & \DotSpTwo & \DotSpFour & \DotSpEight\\
+        \bottomrule
+      \end{tabular}\\[2pt]
+      \scriptsize $T_{\text{seq}}=\DotSeq$\,s;\ \ \code{rel\_err} lớn nhất: \DotRelErr
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%% =============================================================================
+\section[Thực nghiệm]{Phương pháp đo và kết quả}
+
+\begin{frame}{Phương pháp đo}{Theo yêu cầu: $\ge3$ kích thước, $\ge5$ lần/cấu hình, median và độ phân tán}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \small
+      \textbf{Dữ liệu}\cite{pizzachili}
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item 200\,MiB: \code{english}, \code{dna}, \code{sources}, \code{dblp}, \code{proteins}; \code{enwik9} 1\,GB; tiếng Việt 134\,MB.
+        \item Kích thước: bản cắt đầu 1\,MiB, 10\,MiB, 50\,MiB và toàn bộ.
+        \item Mẫu: \code{data/patterns/*.hex.txt}; 1 và 10 mẫu.
+      \end{itemize}
+      \textbf{Cấu hình}
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item Chế độ \code{seq}, \code{par}, \code{stream}; $p\in\{1,2,4,8\}$; $C\in\{64\text{K},1\text{M},4\text{M}\}$.
+        \item Mỗi cấu hình một tiến trình: 1 lượt khởi động + 5 lượt đo.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \small
+      \textbf{Phạm vi thời gian}: \code{io\_s} (đọc tệp), \code{search\_s}, \code{total\_s}; thêm \code{preprocess}, \code{merge} do hàm tự báo.
+      \[ S_p = \frac{\operatorname{median} T_{\text{seq}}}{\operatorname{median} T_p},\qquad E_p=\frac{S_p}{p} \]
+      So \textbf{cùng phạm vi} (search với search, total với total). Thống kê: median, min--max, Q1/Q3, IQR, độ lệch chuẩn.
+      \vskip 3pt
+      \begin{alertblock}{Lưu ý}
+        \scriptsize Các lượt lặp đọc từ \textbf{page cache} (cache nóng), không phải đọc đĩa lạnh.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Môi trường thực nghiệm}{Theo \code{results/environment.md} (\code{scripts/collect\_env.ps1})}
+  \centering
+  \small
+  \begin{tabularx}{0.86\textwidth}{>{\bfseries}l L}
+    \toprule
+    CPU & Intel Core i5-12450HX: 8 lõi (4 P-core + 4 E-core), 12 luồng logic\\
+    Cache & L2 7\,MiB, L3 12\,MiB\\
+    RAM & 11{,}7\,GiB, 1 thanh DDR5-4800\\
+    Hệ điều hành & Windows 11 Home 64-bit (build 26300), chế độ nguồn Balanced\\
+    Ổ đĩa & SSD NVMe Micron 512\,GB\\
+    Compiler & \fillin[GCC đúng phiên bản đã build, ví dụ MinGW-w64 GCC 12.1 / 13.2]\\
+    Cờ & \code{-O3 -DNDEBUG -march=native -fopenmp} (OpenMP 4.5), CMake 3.29\\
+    Python & 3.12, numpy 2.5, matplotlib 3.11 (vẽ biểu đồ)\\
+    \bottomrule
+  \end{tabularx}
+  \vskip 4pt
+  \scriptsize Ghi thêm: cắm sạc hay chạy pin; đã tắt ứng dụng nặng chưa.
+\end{frame}
+
+\begin{frame}{KMP: speedup và efficiency theo số luồng}{Tệp lớn nhất của \code{\DS}, $C=\KhoiC$, \NP{} mẫu}
+  \begin{columns}[c]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \chart{speedup_vs_threads_\DS_p\NP.png}{0.62\textheight}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \scriptsize
+      \begin{tabular}{c|ccc|cc}
+        \toprule
+        $p$ & \multicolumn{3}{c|}{\code{par}: chỉ tìm kiếm} & \multicolumn{2}{c}{\code{stream}: tổng}\\
+            & $T$ (s) & $S_p$ & $E_p$ & $T$ (s) & $S_p$\\
+        \midrule
+        1 (seq) & \SeqSearch & 1 & 1 & \SeqTotal & 1\\
+        2  & \ParSearchTwo    & \SpSearchTwo    & \EfSearchTwo    & \StrTotalTwo    & \SpStrTwo\\
+        4  & \ParSearchFour   & \SpSearchFour   & \EfSearchFour   & \StrTotalFour   & \SpStrFour\\
+        8  & \ParSearchEight  & \SpSearchEight  & \EfSearchEight  & \StrTotalEight  & \SpStrEight\\
+        12 & \ParSearchTwelve & \SpSearchTwelve & \EfSearchTwelve & \StrTotalTwelve & \SpStrTwelve\\
+        \bottomrule
+      \end{tabular}
+      \vskip 4pt
+      \raggedright
+      Kích thước tệp: \TepMB\,MiB. Độ phân tán (IQR/std) cấu hình tốt nhất: \DoPhanTan\,s.\\[2pt]
+      Câu hỏi cần trả lời: tuyến tính tới mấy luồng? Sau 4 luồng (hết P-core) chậm lại bao nhiêu?
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Đọc toàn bộ vs đọc theo khối; ảnh hưởng kích thước khối}{Cùng tệp lớn nhất, cùng số luồng}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \chart{read_all_vs_stream_\DS_p\NP.png}{0.55\textheight}
+      \vskip 2pt
+      \scriptsize Cột trái: đọc tệp (tuần tự) + tìm kiếm; cột phải: tổng theo khối.
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \chart{time_vs_chunk_\DS_p\NP.png}{0.55\textheight}
+      \vskip 2pt
+      \scriptsize $C\in\{64\text{K},1\text{M},4\text{M}\}$; $C$ tốt nhất: \KetLuanChunk.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Thời gian theo kích thước dữ liệu; tích vô hướng}{Từ 1\,MiB tới toàn bộ corpus}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \chart{time_vs_size_\DS_p\NP.png}{0.58\textheight}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \chart{dot_speedup_vs_threads.png}{0.58\textheight}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phân tích kết quả}{Các yếu tố giới hạn speedup cần giải thích bằng số liệu}
+  \begin{hustsqlist}
+    \item \textbf{Amdahl -- đọc tệp tuần tự:} $\text{speedup}_{\text{total}}$ của \code{par} thấp hơn $\text{speedup}_{\text{search}}$; tỉ lệ $f = T_{\text{io}}/T_{\text{total}}$ đo được: \fillin.
+    \item \textbf{CPU lai P/E-core:} \code{schedule(static)} chia đều, luồng trên E-core quyết định thời gian; thử \code{schedule(dynamic)} kèm kết quả theo khối là hướng cải thiện.
+    \item \textbf{Kích thước khối:} $K\ge p$ mới dùng hết luồng (tệp 1\,MiB với $C=4$\,MiB chỉ có 1 khối $\Rightarrow$ 1 luồng); $C$ nhỏ làm \code{stream} tốn nhiều lời gọi đọc.
+    \item \textbf{Số lần khớp $R$ lớn:} ghi kết quả và bước nối $O(R)$ tuần tự đáng kể (ví dụ DNA, mẫu ngắn).
+    \item \textbf{Băng thông bộ nhớ:} tích vô hướng ($0{,}125$ FLOP/byte) bão hòa sớm; KMP cũng chạm trần băng thông khi nhiều luồng.
+  \end{hustsqlist}
+\end{frame}
+
+%% =============================================================================
+\section[Kết luận]{Sản phẩm và kết luận}
+
+\begin{frame}{Sản phẩm và phân công}{Đáp ứng mục B.1 của đề}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{tabularx}{\linewidth}{>{\bfseries}l L}
+        \toprule
+        Mã nguồn & \code{src/search} (3 bản KMP), \code{src/vector} (A1), \code{src/io}, \code{src/benchmark}\\
+        Build/chạy & CMake; \code{build.ps1}, \code{run\_tests.ps1}, \code{run\_benchmark.ps1}, \code{run\_dot\_benchmark.ps1}\\
+        Kiểm thử & 4 chương trình test + \code{data/fixtures}\\
+        Dữ liệu & Script tải + SHA-256 (\code{data/README.md}, \code{SOURCES.md})\\
+        Kết quả & \code{results/raw/*.csv}, \code{plot\_results.py}\\
+        Tài liệu & \code{README.md}, \code{docs/}, \code{AI\_USAGE.md}, \code{CONTRIBUTIONS.md}\\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \small
+      \begin{block}{Phân công}
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item \textbf{TV1:} KMP tuần tự, LPS, tích vô hướng tuần tự.
+          \item \textbf{TV2:} KMP song song RAM và theo khối, tích vô hướng song song, PCAM, race condition.
+          \item \textbf{TV3:} đọc tệp, kiểm thử, benchmark, script, dữ liệu.
+        \end{itemize}
+      \end{block}
+      \scriptsize Kho Git: \LinkRepo\ (lịch sử commit của từng thành viên).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Kết luận và hướng phát triển}{}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Kết luận}
+        \small
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Phân hoạch theo \textbf{vị trí bắt đầu} + overlap $M-1$ + dừng sớm: đúng với mọi $C\ge1$, có chứng minh và kiểm thử ép ranh giới.
+          \item \code{schedule(static)} + vector riêng: không race, kết quả tăng dần không cần sắp xếp.
+          \item Bản theo khối: RAM $O(p(C+M))$, song song hóa cả phần đọc tệp.
+          \item Speedup tốt nhất đo được: \KetLuanSpeedup.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{exampleblock}{Hướng phát triển}
+        \small
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Nhiều mẫu}: Aho--Corasick\cite{aho1975} quét một lần thay vì $k$ lần KMP.
+          \item \code{schedule(dynamic)} + kết quả theo khối cho CPU lai.
+          \item Nối kết quả song song (prefix sum số lượng khớp).
+          \item Ánh xạ tệp vào bộ nhớ (\code{mmap}) để bỏ bước sao chép.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{hustreferencesframe}
+\end{hustreferencesframe}
+
+\begin{hustdarkframe}
+  \centering
+  \vspace*{0.2\paperheight}
+  {\Huge\bfseries\color{white} CẢM ƠN THẦY CÔ\\VÀ CÁC BẠN ĐÃ LẮNG NGHE!\par}
+  \vspace{1.5em}
+  {\large\color{white!85} Hỏi \& đáp\par}
+\end{hustdarkframe}
+
+\end{document}

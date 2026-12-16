@@ -1,0 +1,50 @@
+%% =============================================================================
+%% so_lieu.tex  --  SỐ LIỆU THỰC NGHIỆM CỦA NHÓM (điền một chỗ, slide tự cập nhật)
+%%
+%% Mọi số ở đây phải lấy từ results/summary_search.csv và results/summary_dot.csv
+%% (do scripts/plot_results.py tạo từ results/raw/*.csv chạy trên máy ghi trong
+%% results/environment.md). Ô nào chưa điền sẽ hiện khung đỏ "điền" trên slide.
+%%
+%% Cách điền: thay \fillin bằng số, ví dụ  \newcommand{\ParSearchFour}{0.412}
+%% =============================================================================
+
+%% ---------------------------------------------------------------- Thông tin nhóm
+\newcommand{\TenTVa}{\fillin[Họ tên TV1 -- MSSV]}
+\newcommand{\TenTVb}{\fillin[Họ tên TV2 -- MSSV]}
+\newcommand{\TenTVc}{\fillin[Họ tên TV3 -- MSSV]}
+\newcommand{\TenGVHD}{\fillin[Họ tên giảng viên]}
+\newcommand{\MaLop}{\fillin[Mã lớp]}
+\newcommand{\LinkRepo}{\fillin[link kho Git]}
+
+%% ---------------------------------------------------------------- Cấu hình biểu đồ
+%% Tên tệp biểu đồ do plot_results.py sinh: <loai>_<dataset>_p<so mau>.png
+\newcommand{\DS}{english200}   % dataset dùng cho slide kết quả
+\newcommand{\NP}{1}            % số mẫu (--num-patterns)
+\newcommand{\TepMB}{\fillin}   % kích thước tệp lớn nhất đã đo (MiB)
+\newcommand{\KhoiC}{1 MiB}     % chunkSize dùng cho biểu đồ theo số luồng
+
+%% ---------------------------------------------------------------- KMP: thời gian (median, giây)
+%% search_s = chỉ phần tìm kiếm; total_s = đọc tệp + tìm kiếm (stream: tổng)
+\newcommand{\SeqIO}{\fillin}          \newcommand{\SeqSearch}{\fillin}      \newcommand{\SeqTotal}{\fillin}
+\newcommand{\ParSearchTwo}{\fillin}   \newcommand{\ParTotalTwo}{\fillin}    \newcommand{\StrTotalTwo}{\fillin}
+\newcommand{\ParSearchFour}{\fillin}  \newcommand{\ParTotalFour}{\fillin}   \newcommand{\StrTotalFour}{\fillin}
+\newcommand{\ParSearchEight}{\fillin} \newcommand{\ParTotalEight}{\fillin}  \newcommand{\StrTotalEight}{\fillin}
+\newcommand{\ParSearchTwelve}{\fillin}\newcommand{\ParTotalTwelve}{\fillin} \newcommand{\StrTotalTwelve}{\fillin}
+
+%% ---------------------------------------------------------------- KMP: speedup / efficiency (cột trong summary_search.csv)
+\newcommand{\SpSearchTwo}{\fillin}    \newcommand{\EfSearchTwo}{\fillin}    \newcommand{\SpStrTwo}{\fillin}
+\newcommand{\SpSearchFour}{\fillin}   \newcommand{\EfSearchFour}{\fillin}   \newcommand{\SpStrFour}{\fillin}
+\newcommand{\SpSearchEight}{\fillin}  \newcommand{\EfSearchEight}{\fillin}  \newcommand{\SpStrEight}{\fillin}
+\newcommand{\SpSearchTwelve}{\fillin} \newcommand{\EfSearchTwelve}{\fillin} \newcommand{\SpStrTwelve}{\fillin}
+%% Độ phân tán của cấu hình tốt nhất (IQR hoặc std, giây)
+\newcommand{\DoPhanTan}{\fillin}
+
+%% ---------------------------------------------------------------- Tích vô hướng (A1), n lớn nhất
+\newcommand{\DotN}{\fillin}
+\newcommand{\DotSeq}{\fillin}
+\newcommand{\DotSpTwo}{\fillin}  \newcommand{\DotSpFour}{\fillin}  \newcommand{\DotSpEight}{\fillin}
+\newcommand{\DotRelErr}{\fillin}
+
+%% ---------------------------------------------------------------- Kết luận định lượng
+\newcommand{\KetLuanSpeedup}{\fillin[speedup tốt nhất, số luồng]}
+\newcommand{\KetLuanChunk}{\fillin[C tốt nhất]}
