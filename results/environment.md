@@ -1,6 +1,6 @@
 ﻿# Môi trường thực nghiệm
 
-Thu thập lúc: 2026-12-16 23:30:10 bằng scripts/collect_env.ps1
+Thu thập lúc: 2026-12-16 23:41:40 bằng scripts/collect_env.ps1
 
 | Mục | Giá trị |
 |---|---|
@@ -17,6 +17,21 @@ Thu thập lúc: 2026-12-16 23:30:10 bằng scripts/collect_env.ps1
 | CMake | cmake version 3.29.2 |
 | Python | Python 3.13.12 |
 | matplotlib / numpy | 3.11.2 2.4.4 |
+
+## Thông tin build (pts_bench --build-info)
+
+```text
+compiler=GCC 13.2.0
+flags=Release | -O3 -DNDEBUG -march=native:ON OpenMP:4.5
+openmp=201511
+omp_max_threads=16
+omp_num_procs=16
+impl.KMPSequential=real
+impl.KMPParallel=real
+impl.KMPStreaming=real
+impl.DotProductSequential=real
+impl.DotProductParallel=real
+```
 
 ## Ghi chú cần điền tay khi chạy thực nghiệm
 
