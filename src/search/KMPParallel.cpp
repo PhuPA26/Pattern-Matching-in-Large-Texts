@@ -15,7 +15,7 @@
 // =============================================================================
 
 #include "search/KMPParallel.h"
-
+#include <utility>
 #include <omp.h>
 
 #include <algorithm>  // std::min
@@ -58,7 +58,7 @@ std::vector<size_t> searchKMPParallel(const std::vector<char>& text, const std::
 
     t.reset();
     const size_t totalPositions = n - m + 1;                             // số vị trí bắt đầu có thể
-    const size_t numChunks = (totalPositions + chunkSize - 1) / chunkSize;  // chia làm tròn lên
+    const size_t numChunks = totalPositions / chunkSize + (totalPositions % chunkSize != 0 ? 1 : 0);  // chia làm tròn lên
     // Không tạo nhiều luồng hơn số khối
     const int threads = static_cast<int>(std::min<size_t>(static_cast<size_t>(numThreads), numChunks));
     std::vector<std::vector<size_t>> parts(static_cast<size_t>(threads));  // kết quả riêng của từng luồng
