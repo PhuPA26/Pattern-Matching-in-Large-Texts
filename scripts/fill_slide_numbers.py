@@ -1,0 +1,150 @@
+"""Điền số liệu thực nghiệm vào slide-chu-de-7-ban-sua/so_lieu.tex từ results/summary_*.csv.
+
+    python scripts/fill_slide_numbers.py [--dataset english200] [--chunk 1M] [--patterns 1]
+
+Chỉ thay các macro số liệu (không đụng tới tên thành viên, GVHD, mã lớp, link repo).
+Mọi số lấy từ summary_*.csv do plot_results.py sinh từ results/raw/*.csv.
+Chép kèm các biểu đồ results/charts/*.png vào slide-chu-de-7-ban-sua/charts/.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SLIDE = ROOT / "slide-chu-de-7-ban-sua"
+UNITS = {"K": 1024, "M": 1024 ** 2, "G": 1024 ** 3}
+
+
+def parse_size(s: str) -> int:
+    s = s.strip().upper().removesuffix("IB").removesuffix("B")
+    return int(float(s[:-1]) * UNITS[s[-1]]) if s[-1] in UNITS else int(s)
+
+
+def num(x: float, digits: int = 3) -> str:
+    """Số kiểu Việt Nam cho LaTeX: dấu phẩy thập phân trong ngoặc nhọn."""
+    return f"{x:.{digits}f}".replace(".", "{,}")
+
+
+def human_chunk(b: int) -> str:
+    for unit, k in (("M", 1024 ** 2), ("K", 1024)):
+        if b % k == 0:
+            return f"{b // k}\\,{unit}iB"
+    return str(b)
+
+
+def read(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", default="english200")
+    ap.add_argument("--chunk", default="1M")
+    ap.add_argument("--patterns", type=int, default=1)
+    args = ap.parse_args()
+    chunk = parse_size(args.chunk)
+
+    rows = [r for r in read(ROOT / "results/summary_search.csv")
+            if r["dataset"] == args.dataset and int(r["num_patterns"]) == args.patterns and r["impl"] == "real"]
+    if not rows:
+        raise SystemExit(f"Không có dòng nào cho {args.dataset}, {args.patterns} mẫu trong summary_search.csv")
+    bad = [r for r in rows if "fail" in r["verified"]]
+    if bad:
+        raise SystemExit(f"{len(bad)} cấu hình có kết quả SAI so với đáp án, không điền slide.")
+    size = max(int(r["file_bytes"]) for r in rows)
+    big = [r for r in rows if int(r["file_bytes"]) == size]
+
+    def get(mode: str, threads: int = 1, chk: int = 0) -> dict:
+        for r in big:
+            if r["mode"] == mode and int(r["threads"]) == threads and int(r["chunk_bytes"]) == chk:
+                return r
+        raise SystemExit(f"Thiếu cấu hình {mode} p={threads} C={chk} cho tệp {size} byte")
+
+    f = lambda r, k: float(r[k])  # noqa: E731
+    seq = get("seq")
+    vals: dict[str, str] = {
+        "TepMB": num(size / 1024 ** 2, 0),
+        "KhoiC": human_chunk(chunk),
+        "DS": args.dataset,
+        "NP": str(args.patterns),
+        "SeqIO": num(f(seq, "io_median_s")),
+        "SeqSearch": num(f(seq, "search_median_s")),
+        "SeqTotal": num(f(seq, "total_median_s")),
+    }
+    names = {2: "Two", 4: "Four", 8: "Eight", 12: "Twelve"}
+    best = None
+    for p, w in names.items():
+        par, st = get("par", p, chunk), get("stream", p, chunk)
+        vals[f"ParSearch{w}"] = num(f(par, "search_median_s"))
+        vals[f"ParTotal{w}"] = num(f(par, "total_median_s"))
+        vals[f"StrTotal{w}"] = num(f(st, "total_median_s"))
+        vals[f"SpSearch{w}"] = num(f(par, "speedup_search"), 2)
+        vals[f"EfSearch{w}"] = num(f(par, "efficiency_search"), 2)
+        vals[f"SpStr{w}"] = num(f(st, "speedup_total"), 2)
+        for r in (par, st):
+            if best is None or f(r, "total_median_s") < f(best, "total_median_s"):
+                best = r
+    vals["DoPhanTan"] = f"IQR {num(f(best, 'total_iqr_s'), 4)}, std {num(f(best, 'total_std_s'), 4)}"
+    vals["KetLuanSpeedup"] = (f"{num(f(best, 'speedup_total'), 2)}$\\times$ (\\code{{{best['mode']}}}, "
+                              f"{best['threads']} luồng, tổng thời gian)")
+
+    # Kích thước khối tốt nhất: stream, số luồng nhiều nhất, tệp lớn nhất.
+    pmax = max(int(r["threads"]) for r in big if r["mode"] == "stream")
+    cands = [r for r in big if r["mode"] == "stream" and int(r["threads"]) == pmax]
+    bc = min(cands, key=lambda r: f(r, "total_median_s"))
+    vals["KetLuanChunk"] = f"{human_chunk(int(bc['chunk_bytes']))} (\\code{{stream}}, {pmax} luồng)"
+    vals["AmdahlF"] = num(f(seq, "io_median_s") / f(seq, "total_median_s"), 2)
+
+    dots = read(ROOT / "results/summary_dot.csv")
+    nmax = max(int(r["n"]) for r in dots)
+    dbig = {(r["mode"], int(r["threads"])): r for r in dots if int(r["n"]) == nmax}
+    vals["DotN"] = f"{nmax / 1e6:g}" + "\\cdot 10^6"
+    vals["DotSeq"] = num(f(dbig[("seq", 1)], "compute_median_s"), 4)
+    for p, w in ((2, "Two"), (4, "Four"), (8, "Eight")):
+        vals[f"DotSp{w}"] = num(f(dbig[("par", p)], "speedup"), 2)
+    err = max(f(r, "max_rel_err") for r in dots)
+    mant, exp = f"{err:.1e}".split("e")
+    vals["DotRelErr"] = f"${mant.replace('.', '{,}')}\\cdot 10^{{{int(exp)}}}$"
+
+    tex = SLIDE / "so_lieu.tex"
+    with tex.open(encoding="utf-8", newline="") as fh:  # giữ nguyên kiểu xuống dòng của tệp
+        s = fh.read()
+    eol = "\r\n" if "\r\n" in s else "\n"
+    for name, v in vals.items():
+        lines = s.split(eol)
+        pat = re.compile(r"(\\newcommand\{\\" + name + r"\})\{(?:[^{}]|\{[^{}]*\})*\}")
+        hit = False
+        for i, line in enumerate(lines):
+            if line.lstrip().startswith("%"):  # bỏ qua dòng chú thích (có ví dụ \newcommand)
+                continue
+            if pat.search(line):
+                lines[i] = pat.sub(lambda m: m.group(1) + "{" + v + "}", line, count=1)
+                hit = True
+                break
+        s = eol.join(lines)
+        if not hit and name == "AmdahlF":
+            s += (f"{eol}%% Tỉ lệ đọc tệp tuần tự f = io/total của bản seq (định luật Amdahl){eol}"
+                  f"\\newcommand{{\\AmdahlF}}{{{v}}}{eol}")
+    with tex.open("w", encoding="utf-8", newline="") as fh:
+        fh.write(s)
+
+    (SLIDE / "charts").mkdir(exist_ok=True)
+    n = 0
+    for png in (ROOT / "results/charts").glob("*.png"):
+        shutil.copy2(png, SLIDE / "charts" / png.name)
+        n += 1
+    for k, v in vals.items():
+        print(f"{k:16s} {v}")
+    print(f"Đã chép {n} biểu đồ vào {SLIDE / 'charts'}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
