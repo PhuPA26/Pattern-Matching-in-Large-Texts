@@ -4,21 +4,32 @@
 nhiều mẫu trong tệp lớn bằng KMP: bản tuần tự, bản song song OpenMP trên RAM và bản
 song song đọc theo khối. Kèm bài chung A1: tích vô hướng hai vector.
 
-> Trạng thái: khung project, module đọc tệp, kiểm thử, benchmark và script đã xong (TV3).
-> KMP và tích vô hướng đang là **stub** cho tới khi TV1/TV2 thêm code thật — xem mục 4.
+> Trạng thái: đủ code thật của cả ba thành viên (`pts_bench --build-info` báo `real` cho cả 5 module),
+> 4/4 bộ kiểm thử qua, số liệu thực nghiệm trong `results/`, báo cáo thực nghiệm ở
+> [docs/bao_cao_TV3_thuc_nghiem.md](docs/bao_cao_TV3_thuc_nghiem.md).
 
 ## 1. Yêu cầu
 
-- Windows 10/11, **g++ ≥ 9 có OpenMP** (đã thử MinGW-w64 GCC 12.1), CMake ≥ 3.20, Ninja hoặc MinGW Make.
+- Windows 10/11, **MinGW-w64 g++ ≥ 13 có OpenMP** (đã dùng GCC 13.2 ucrt, bản WinLibs kèm Strawberry Perl),
+  CMake ≥ 3.20, Ninja hoặc MinGW Make.
+- **Không dùng MinGW-w64 GCC 12.1 msvcrt** (bản Brecht Sanders): libgomp của bản này crash
+  `0xc0000374` mỗi khi chương trình giảm số luồng OpenMP giữa hai vùng song song. Lỗi tái hiện được
+  bằng chương trình 5 dòng không dính code đồ án. `build.ps1` tự chạy `test_dot_product` sau khi build
+  để phát hiện lỗi này.
 - Python 3.10+ với `numpy`, `matplotlib` (chỉ để vẽ biểu đồ).
 - Dữ liệu trong `data/` — cách tải và kiểm chứng xem [data/README.md](data/README.md).
 
 ## 2. Build và kiểm thử
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/build.ps1
+powershell -ExecutionPolicy Bypass -File scripts/build.ps1 -Cxx D:\strawbery\c\bin\g++.exe
 powershell -ExecutionPolicy Bypass -File scripts/run_tests.ps1
 ```
+
+`-Cxx` (hoặc biến môi trường `PTS_CXX`) chọn compiler; bỏ trống thì dùng `g++` đầu tiên trong PATH.
+Đổi compiler thì `build/` được tạo lại. CMake chép DLL runtime (libgomp, libstdc++…) của **đúng**
+compiler đó vào cạnh các `.exe`, nên chương trình không nạp nhầm DLL của bộ GCC khác có trong PATH
+(Git, Strawberry Perl, MSYS…).
 
 `build.ps1` luôn chạy lại bước configure để CMake nhận file mới trong `src/search/`,
 `src/vector/`, rồi in `pts_bench --build-info` (compiler, cờ tối ưu, phần nào còn là stub).
@@ -30,6 +41,7 @@ Các bài kiểm thử:
 | `test_file_reader` | Đọc toàn bộ / theo vùng, cắt ở cuối tệp, giữ nguyên CRLF và byte 0, nhiều luồng đọc song song, tên tệp tiếng Việt, đọc mẫu hex và đáp án `.u64` |
 | `test_search_correctness` | 3 phiên bản KMP so với: ca viết tay, `data/fixtures/cases.json`, 600 chuỗi ngẫu nhiên × chunkSize 1..M+3 × 1–8 luồng (ép mẫu cắt qua ranh giới khối), đối chiếu với tìm vét cạn |
 | `test_dot_product` | Kết quả chính xác với số nguyên, sai số tương đối ≤ 1e-9 với số thực, 1–12 luồng, lỗi khác kích thước |
+| `test_race_condition` | (TV2) Chạy lặp nhiều lần với nhiều số luồng, kết quả phải giống hệt bản tuần tự; `scripts/run_race_mutants.ps1` cài 4 đột biến gây race và kiểm tra test bắt được |
 
 ## 3. Chạy chương trình
 
@@ -123,6 +135,8 @@ Phương pháp đo:
 ## 6. Tài liệu nộp kèm
 
 - [AI_USAGE.md](AI_USAGE.md): khai báo sử dụng AI.
-- `CONTRIBUTIONS.md`: đóng góp từng thành viên.
-- `docs/`: báo cáo và slide.
+- [CONTRIBUTIONS.md](CONTRIBUTIONS.md): đóng góp từng thành viên.
+- `docs/`: báo cáo PCAM/OpenMP (TV2), báo cáo thực nghiệm (TV3).
+- `slide-chu-de-7-ban-sua/`: slide LaTeX (Beamer, LuaLaTeX + Biber), xem `HUONG_DAN.md` trong thư mục.
+- `results/raw/*.csv` (số liệu thô), `results/summary_*.csv`, `results/charts/*.png`, `results/environment.md`.
 - Nguồn và giấy phép dữ liệu: [data/SOURCES.md](data/SOURCES.md).

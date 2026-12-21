@@ -454,13 +454,13 @@ for (auto& p : parts)  // noi theo thu tu luong
       \small
       \textbf{Dữ liệu}\cite{pizzachili}
       \begin{itemize}\setlength{\itemsep}{1pt}
-        \item 200\,MiB: \code{english}, \code{dna}, \code{sources}, \code{dblp}, \code{proteins}; \code{enwik9} 1\,GB; tiếng Việt 134\,MB.
-        \item Kích thước: bản cắt đầu 1\,MiB, 10\,MiB, 50\,MiB và toàn bộ.
-        \item Mẫu: \code{data/patterns/*.hex.txt}; 1 và 10 mẫu.
+        \item 200\,MiB: \code{english} (ma trận đầy đủ), \code{dna}, \code{sources}; \code{enwik9} 954\,MiB. Tổng 218 cấu hình.
+        \item Kích thước (\code{english}): bản cắt đầu 1\,MiB, 10\,MiB, 50\,MiB và toàn bộ.
+        \item Mẫu: \code{data/patterns/*.hex.txt}; 1 mẫu, thêm 10 mẫu trên \code{english}.
       \end{itemize}
       \textbf{Cấu hình}
       \begin{itemize}\setlength{\itemsep}{1pt}
-        \item Chế độ \code{seq}, \code{par}, \code{stream}; $p\in\{1,2,4,8\}$; $C\in\{64\text{K},1\text{M},4\text{M}\}$.
+        \item Chế độ \code{seq}, \code{par}, \code{stream}; $p\in\{1,2,4,8,12\}$; $C\in\{64\text{K},256\text{K},1\text{M},4\text{M}\}$.
         \item Mỗi cấu hình một tiến trình: 1 lượt khởi động + 5 lượt đo.
       \end{itemize}
     \end{column}
@@ -487,7 +487,7 @@ for (auto& p : parts)  // noi theo thu tu luong
     RAM & 11{,}7\,GiB, 1 thanh DDR5-4800\\
     Hệ điều hành & Windows 11 Home 64-bit (build 26300), chế độ nguồn Balanced\\
     Ổ đĩa & SSD NVMe Micron 512\,GB\\
-    Compiler & \fillin[GCC đúng phiên bản đã build, ví dụ MinGW-w64 GCC 12.1 / 13.2]\\
+    Compiler & MinGW-w64 GCC 13.2.0 (ucrt)\\
     Cờ & \code{-O3 -DNDEBUG -march=native -fopenmp} (OpenMP 4.5), CMake 3.29\\
     Python & 3.12, numpy 2.5, matplotlib 3.11 (vẽ biểu đồ)\\
     \bottomrule
@@ -536,12 +536,12 @@ for (auto& p : parts)  // noi theo thu tu luong
       \centering
       \chart{time_vs_chunk_\DS_p\NP.png}{0.55\textheight}
       \vskip 2pt
-      \scriptsize $C\in\{64\text{K},1\text{M},4\text{M}\}$; $C$ tốt nhất: \KetLuanChunk.
+      \scriptsize $C\in\{64\text{K},256\text{K},1\text{M},4\text{M}\}$; $C$ tốt nhất: \KetLuanChunk.
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}{Thời gian theo kích thước dữ liệu; tích vô hướng}{Từ 1\,MiB tới toàn bộ corpus}
+\begin{frame}{Thời gian theo kích thước dữ liệu}{Từ 1\,MiB tới toàn bộ corpus}
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}
       \centering
@@ -556,7 +556,7 @@ for (auto& p : parts)  // noi theo thu tu luong
 
 \begin{frame}{Phân tích kết quả}{Các yếu tố giới hạn speedup cần giải thích bằng số liệu}
   \begin{hustsqlist}
-    \item \textbf{Amdahl -- đọc tệp tuần tự:} $\text{speedup}_{\text{total}}$ của \code{par} thấp hơn $\text{speedup}_{\text{search}}$; tỉ lệ $f = T_{\text{io}}/T_{\text{total}}$ đo được: \fillin.
+    \item \textbf{Amdahl -- đọc tệp tuần tự:} $\text{speedup}_{\text{total}}$ của \code{par} thấp hơn $\text{speedup}_{\text{search}}$; tỉ lệ $f = T_{\text{io}}/T_{\text{total}}$ đo được: \AmdahlF.
     \item \textbf{CPU lai P/E-core:} \code{schedule(static)} chia đều, luồng trên E-core quyết định thời gian; thử \code{schedule(dynamic)} kèm kết quả theo khối là hướng cải thiện.
     \item \textbf{Kích thước khối:} $K\ge p$ mới dùng hết luồng (tệp 1\,MiB với $C=4$\,MiB chỉ có 1 khối $\Rightarrow$ 1 luồng); $C$ nhỏ làm \code{stream} tốn nhiều lời gọi đọc.
     \item \textbf{Số lần khớp $R$ lớn:} ghi kết quả và bước nối $O(R)$ tuần tự đáng kể (ví dụ DNA, mẫu ngắn).
@@ -591,7 +591,6 @@ for (auto& p : parts)  // noi theo thu tu luong
           \item \textbf{TV3:} đọc tệp, kiểm thử, benchmark, script, dữ liệu.
         \end{itemize}
       \end{block}
-      \scriptsize Kho Git: \LinkRepo\ (lịch sử commit của từng thành viên).
     \end{column}
   \end{columns}
 \end{frame}

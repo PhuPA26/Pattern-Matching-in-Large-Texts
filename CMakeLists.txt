@@ -13,6 +13,20 @@ option(PTS_NATIVE "Tối ưu cho CPU đang build (-march=native)" ON)
 
 find_package(OpenMP REQUIRED)
 
+# MinGW: chép DLL runtime (libgomp, libstdc++, libgcc, winpthread) của ĐÚNG compiler đang
+# dùng vào cạnh các .exe. Windows tìm DLL trong thư mục của .exe trước PATH, nên chương
+# trình không nạp nhầm DLL của bộ GCC khác trong PATH (Git, Strawberry Perl, MSYS...).
+# Trộn DLL của hai bộ GCC (msvcrt vs ucrt) gây crash 0xc0000374 (heap corruption).
+# (Không liên kết -static được: libgomp.a của một số bản MinGW cần dlopen/libdl.)
+if(MINGW)
+    get_filename_component(PTS_CXX_BIN "${CMAKE_CXX_COMPILER}" DIRECTORY)
+    foreach(dll libgomp-1.dll libstdc++-6.dll libgcc_s_seh-1.dll libwinpthread-1.dll libdl.dll)
+        if(EXISTS "${PTS_CXX_BIN}/${dll}")
+            file(COPY "${PTS_CXX_BIN}/${dll}" DESTINATION "${CMAKE_BINARY_DIR}")
+        endif()
+    endforeach()
+endif()
+
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     add_compile_options(-Wall -Wextra)
     if(PTS_NATIVE)
