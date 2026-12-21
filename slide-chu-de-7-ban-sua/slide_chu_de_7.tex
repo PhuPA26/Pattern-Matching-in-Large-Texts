@@ -69,10 +69,10 @@
 \input{so_lieu}
 
 \title[Chủ đề 7 -- Tìm kiếm mẫu song song]{\texorpdfstring{%
-  {\normalsize LẬP TRÌNH TÍNH TOÁN SONG SONG -- ĐỒ ÁN NHÓM}\\[5pt]
+  {\normalsize TÍNH TOÁN SONG SONG }\\[5pt]
   {\bfseries Tìm kiếm mẫu trong văn bản lớn}}{Tìm kiếm mẫu trong văn bản lớn}}
 \subtitle{KMP tuần tự, KMP song song OpenMP trên RAM và theo khối đọc tệp; bài chung A1: tích vô hướng}
-\author[Nhóm chủ đề 7]{\texorpdfstring{\TenTVa \quad \TenTVb \quad \TenTVc\\[2pt] GVHD: \TenGVHD}{Nhóm chủ đề 7}}
+\author[Nhóm chủ đề 7]{\texorpdfstring{Bùi Tiến Đạt \quad Phạm Anh Phú \quad Trần Văn Quyết\\[2pt] GVHD: Vũ Thành Nam}{Nhóm chủ đề 7}}
 \hypersetup{pdftitle={Tìm kiếm mẫu trong văn bản lớn},pdfauthor={Nhóm chủ đề 7}}
 \institute{Đại học Bách khoa Hà Nội}
 \date{\today}
@@ -92,10 +92,10 @@
 %% =============================================================================
 \section[Bài toán]{Bài toán và yêu cầu}
 
-\begin{frame}{Bài toán: tìm tất cả vị trí xuất hiện của mẫu}{Yêu cầu chủ đề 7 và quy ước đầu ra của nhóm}
+\begin{frame}{Bài toán: tìm tất cả vị trí xuất hiện của mẫu}
   \begin{columns}[T]
     \begin{column}{0.52\textwidth}
-      \textbf{Yêu cầu đề bài (chủ đề 7)}
+      
       \begin{hustsqlist}
         \item Tìm \hl{mọi} vị trí của một hoặc nhiều mẫu trong tệp lớn.
         \item Thuật toán phù hợp: \hl{KMP theo khối}\cite{kmp1977} (Rabin--Karp\cite{karp1987}, Aho--Corasick\cite{aho1975} là phương án khác).
@@ -104,7 +104,7 @@
         \item So sánh \hl{đọc toàn bộ} với \hl{đọc theo khối}.
       \end{hustsqlist}
       \vskip 2pt
-      \textbf{Bài chung A1:} tích vô hướng hai vector.
+
     \end{column}
     \begin{column}{0.45\textwidth}
       \begin{block}{Quy ước đầu ra (thống nhất trong header)}
@@ -116,10 +116,7 @@
           \item Mẫu rỗng, $p<1$, $C<1$ $\to$ \code{invalid\_argument}.
         \end{itemize}
       \end{block}
-      \begin{exampleblock}{Ba phiên bản cùng một giao diện}
-        \small
-        \code{searchKMP} (tuần tự) $\cdot$ \code{searchKMPParallel} (RAM) $\cdot$ \code{searchKMPStreaming} (theo khối)
-      \end{exampleblock}
+      
     \end{column}
   \end{columns}
 \end{frame}
@@ -127,7 +124,7 @@
 %% =============================================================================
 \section[Tuần tự]{Thuật toán KMP tuần tự}
 
-\begin{frame}[fragile]{KMP tuần tự: $O(N+M)$, con trỏ văn bản không lùi}{Bảng LPS và vòng quét dùng chung \code{kmpScan} (\code{include/search/KMPCore.h})}
+\begin{frame}[fragile]{KMP tuần tự: $O(N+M)$, con trỏ văn bản không lùi}
   \begin{columns}[T]
     \begin{column}{0.44\textwidth}
       \textbf{Bảng LPS} -- $\mathrm{lps}[i]$ = độ dài tiền tố thực sự dài nhất của $P[0..i]$ đồng thời là hậu tố.
@@ -311,21 +308,7 @@ for (size_t i = begin; i < end; ++i) {
   \end{columns}
 \end{frame}
 
-\begin{frame}{Chứng minh tính đúng: ba bổ đề}{Kết quả song song {bằng đúng} kết quả KMP tuần tự với mọi $C\ge1$, $p\ge1$}
-  \small
-  \begin{lemma}[Không bỏ sót]
-    Nếu có khớp tại $q\in[L,R)$ thì $q+M \le (R-1)+M < R+M-1$ và $q+M\le N$, nên $T[q..q+M)\subseteq T[L..E)$; KMP khởi động tại $L$ tìm thấy nó.
-  \end{lemma}
-  \begin{lemma}[Không đếm trùng]
-    Các dải $[L,R)$ rời nhau và phủ $[0,N-M+1)$; mỗi khối chỉ ghi khớp có vị trí bắt đầu trong dải của mình.
-  \end{lemma}
-  \begin{lemma}[Dừng sớm an toàn: \code{if (i - j >= ownEnd) break;}]
-    Bất biến KMP: $j$ là tiền tố dài nhất của $P$ đồng thời là hậu tố của $T[L..i)$. Mọi khớp tìm được về sau bắt đầu tại $q\ge i-j$.
-    Khi $i-j\ge R$ thì không khớp nào sau đó thuộc khối $\Rightarrow$ dừng.
-  \end{lemma}
-  \vskip -2pt
-  \textbf{Thứ tự:} \code{schedule(static)} giao dải liên tiếp theo số hiệu luồng $\Rightarrow$ nối các \code{parts} là tăng dần.
-\end{frame}
+
 
 %% =============================================================================
 \section[Cài đặt]{Cài đặt và kiểm chứng}
@@ -412,7 +395,6 @@ for (auto& p : parts)  // noi theo thu tu luong
         \code{parts[tid]} & Mỗi luồng một vector\\
         \code{buffer}, \code{reader} (stream) & Khai báo trong vùng song song\\
         Cờ lỗi stream & \code{\#pragma omp critical}\\
-        \code{sum} (tích vô hướng) & \code{reduction(+:sum)}\\
         \bottomrule
       \end{tabularx}
       \vskip 4pt
@@ -462,49 +444,11 @@ for (auto& p : parts)  // noi theo thu tu luong
 \end{frame}
 
 %% =============================================================================
-\section[Bài chung A1]{Bài chung A1: tích vô hướng}
-
-\begin{frame}{Tích vô hướng $S=\sum_i A_i B_i$}{PCAM ngắn gọn, giới hạn băng thông và sai số dấu phẩy động}
-  \begin{columns}[T]
-    \begin{column}{0.50\textwidth}
-      \begin{block}{PCAM}
-        \small
-        \begin{itemize}\setlength{\itemsep}{1pt}
-          \item \textbf{P:} $n$ tích $A_iB_i$ độc lập.
-          \item \textbf{C:} một phép \textbf{reduction} toàn cục.
-          \item \textbf{A:} mỗi luồng $n/p$ phần tử liên tiếp, tổng riêng.
-          \item \textbf{M:} \code{parallel for schedule(static) reduction(+:sum)}.
-        \end{itemize}
-      \end{block}
-      \begin{exampleblock}{Sai số}
-        \small Thứ tự cộng khác $\Rightarrow$ lệch vài bit cuối. Benchmark so với tổng tham chiếu \code{long double} + Kahan.
-      \end{exampleblock}
-    \end{column}
-    \begin{column}{0.47\textwidth}
-      \begin{alertblock}{Bị chặn bởi băng thông bộ nhớ}
-        \small
-        Mỗi phần tử: đọc 16 byte, làm 2 phép tính
-        \[ I = \frac{2}{16} = 0{,}125 \ \text{FLOP/byte} \]
-        $\Rightarrow T \gtrsim 16n / B_{\text{mem}}$: speedup \textbf{bão hòa sớm} khi vài luồng đã dùng hết băng thông.
-      \end{alertblock}
-      \small
-      \centering
-      \begin{tabular}{lcccc}
-        \toprule
-        $n=\DotN$ & 1 & 2 & 4 & 8\\
-        \midrule
-        Speedup & 1 & \DotSpTwo & \DotSpFour & \DotSpEight\\
-        \bottomrule
-      \end{tabular}\\[2pt]
-      \scriptsize $T_{\text{seq}}=\DotSeq$\,s;\ \ \code{rel\_err} lớn nhất: \DotRelErr
-    \end{column}
-  \end{columns}
-\end{frame}
 
 %% =============================================================================
 \section[Thực nghiệm]{Phương pháp đo và kết quả}
 
-\begin{frame}{Phương pháp đo}{Theo yêu cầu: $\ge3$ kích thước, $\ge5$ lần/cấu hình, median và độ phân tán}
+\begin{frame}{Phương pháp đo}
   \begin{columns}[T]
     \begin{column}{0.50\textwidth}
       \small

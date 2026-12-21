@@ -1,8 +1,11 @@
-This is LuaHBTeX, Version 1.25.7 (MiKTeX 26.5) (format=lualatex 2026.11.22)  17 DEC 2026 00:04
+This is LuaHBTeX, Version 1.25.7 (MiKTeX 26.5) (format=lualatex 2026.11.22)  21 DEC 2026 15:49
  restricted system commands enabled.
  file:line:error style messages enabled.
-**"d:/Baigiang/Tính toán song song/slide-chu-de-7-ban-sua/slide_chu_de_7"
-("d:/Baigiang/Tính toán song song/slide-chu-de-7-ban-sua/slide_chu_de_7.tex"
+**"d:/Baigiang/Tính toán song song/project/Pattern-Matching-in-Large-Texts/sl
+ide-chu-de-7-ban-sua/slide_chu_de_7"
+
+("d:/Baigiang/Tính toán song song/project/Pattern-Matching-in-Large-Texts/sli
+de-chu-de-7-ban-sua/slide_chu_de_7.tex"
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
 Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
@@ -1992,12 +1995,12 @@ Package biblatex Info: Reference section=0 on input line 80.
 Package biblatex Info: Reference segment=0 on input line 80.
 
 (./slide_chu_de_7.nav)
-<assets/footer-mark.png, id=40, 50.3481pt x 75.6426pt>
+<assets/footer-mark.png, id=36, 50.3481pt x 75.6426pt>
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
 Package luatex.def Info: assets/footer-mark.png  used on input line 80.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
-<assets/bg-diag-blue.png, id=42, 922.94812pt x 1008.76875pt>
+<assets/bg-diag-blue.png, id=38, 922.94812pt x 1008.76875pt>
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
 Package luatex.def Info: assets/bg-diag-blue.png  used on input line 80.
@@ -2010,12 +2013,12 @@ File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
 Package luatex.def Info: assets/bg-diag-blue.png  used on input line 86.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-<assets/hust-shield.png, id=44, 115.1502pt x 172.4844pt>
+<assets/hust-shield.png, id=40, 115.1502pt x 172.4844pt>
 File: assets/hust-shield.png Graphic file (type png)
 <use assets/hust-shield.png>
 Package luatex.def Info: assets/hust-shield.png  used on input line 86.
 (luatex.def)             Requested size: 18.99193pt x 28.4497pt.
-<assets/bg-cover-blue-169.png, id=45, 1927.2pt x 1084.05pt>
+<assets/bg-cover-blue-169.png, id=41, 1927.2pt x 1084.05pt>
 File: assets/bg-cover-blue-169.png Graphic file (type png)
 <use assets/bg-cover-blue-169.png>
 Package luatex.def Info: assets/bg-cover-blue-169.png  used on input line 86.
@@ -2045,9 +2048,6 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 90.
  (D:/MikTex/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Overfull \vbox (7.25508pt too high) detected at line 90
- []
-
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
 Package luatex.def Info: assets/bg-diag-blue.png  used on input line 90.
@@ -2056,6 +2056,7 @@ File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
 Package luatex.def Info: assets/footer-mark.png  used on input line 90.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+
 [2
 
 <./assets/bg-diag-blue.png><./assets/footer-mark.png>]
@@ -2067,7 +2068,7 @@ File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
 Package luatex.def Info: assets/bg-diag-blue.png  used on input line 93.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-<assets/bg-panel-blue-169.png, id=99, 1927.2pt x 1084.05pt>
+<assets/bg-panel-blue-169.png, id=90, 1927.2pt x 1084.05pt>
 File: assets/bg-panel-blue-169.png Graphic file (type png)
 <use assets/bg-panel-blue-169.png>
 Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 93.
@@ -2081,59 +2082,59 @@ Package luatex.def Info: assets/bg-diag-blue.png  used on input line 93.
 <./assets/bg-panel-blue-169.png>]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 125.
+Package luatex.def Info: assets/footer-mark.png  used on input line 122.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 125.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 122.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 125.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 122.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 125.
+Package luatex.def Info: assets/footer-mark.png  used on input line 122.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
  [4
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 128.
+Package luatex.def Info: assets/footer-mark.png  used on input line 125.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 128.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 125.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-panel-blue-169.png Graphic file (type png)
 <use assets/bg-panel-blue-169.png>
-Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 128.
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 125.
 (luatex.def)             Requested size: 455.2446pt x 256.07509pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 128.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 125.
 (luatex.def)             Requested size: 65.59877pt x 71.70062pt.
  (./slide_chu_de_7.toc) [5
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 130.
+Package luatex.def Info: assets/footer-mark.png  used on input line 127.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 130.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 127.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 
 \openout4 = slide_chu_de_7.vrb
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 170.
+Package luatex.def Info: assets/footer-mark.png  used on input line 167.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 170.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 167.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 
 (./slide_chu_de_7.vrb (D:/MikTex/tex/latex/listings/lstlang1.sty
@@ -2148,53 +2149,51 @@ File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <7> not available
 (Font)              Font shape `TU/lmtt/b/n' tried instead on input line 24.
 )
-LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <9> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 170.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 170.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 167.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 170.
+Package luatex.def Info: assets/footer-mark.png  used on input line 167.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
  [6
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 207.
+Package luatex.def Info: assets/footer-mark.png  used on input line 204.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 207.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 204.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 207.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 204.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 207.
+Package luatex.def Info: assets/footer-mark.png  used on input line 204.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
  [7
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 210.
+Package luatex.def Info: assets/footer-mark.png  used on input line 207.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 210.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 207.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-panel-blue-169.png Graphic file (type png)
 <use assets/bg-panel-blue-169.png>
-Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 210.
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 207.
 (luatex.def)             Requested size: 455.2446pt x 256.07509pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 210.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 207.
 (luatex.def)             Requested size: 65.59877pt x 71.70062pt.
  (./slide_chu_de_7.toc)
 [8
@@ -2202,374 +2201,357 @@ Package luatex.def Info: assets/bg-diag-blue.png  used on input line 210.
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 238.
+Package luatex.def Info: assets/footer-mark.png  used on input line 235.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 238.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 235.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 238.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 235.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 238.
+Package luatex.def Info: assets/footer-mark.png  used on input line 235.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
  [9
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 268.
+Package luatex.def Info: assets/footer-mark.png  used on input line 265.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 268.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 265.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 
-Overfull \hbox (2.27074pt too wide) detected at line 268
+Overfull \hbox (2.27074pt too wide) detected at line 265
 \TU/Lato(0)/m/it/9 W\OT1/cmr/m/n/9 (\TU/Lato(0)/m/it/9 C\OT1/cmr/m/n/9 ) \OMS/c
 msy/m/n/9  \OT1/cmr/m/n/9 (\TU/Lato(0)/m/it/9 N \OMS/cmsy/m/n/9 ^^@ \TU/Lato(0
 )/m/it/9 M \OT1/cmr/m/n/9 + 1) + \TU/Lato(0)/m/it/9 K\OT1/cmr/m/n/9 (\TU/Lato(0
 )/m/it/9 M \OMS/cmsy/m/n/9 ^^@ \OT1/cmr/m/n/9 1)  \OMS/cmsy/m/n/9 )  []  []
  []
 
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <9> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 265.
 
-Overfull \vbox (7.47176pt too high) detected at line 268
+Overfull \vbox (7.47176pt too high) detected at line 265
  []
 
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 268.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 265.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 268.
+Package luatex.def Info: assets/footer-mark.png  used on input line 265.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 [10
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 312.
+Package luatex.def Info: assets/footer-mark.png  used on input line 309.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 312.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 309.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 312.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 309.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 312.
+Package luatex.def Info: assets/footer-mark.png  used on input line 309.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
  [11
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 328.
+Package luatex.def Info: assets/footer-mark.png  used on input line 314.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 328.
-(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/bg-diag-blue.png Graphic file (type png)
-<use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 328.
-(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/footer-mark.png Graphic file (type png)
-<use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 328.
-(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
- [12
-
-]
-File: assets/footer-mark.png Graphic file (type png)
-<use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 331.
-(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
-File: assets/bg-diag-blue.png Graphic file (type png)
-<use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 331.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 314.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-panel-blue-169.png Graphic file (type png)
 <use assets/bg-panel-blue-169.png>
-Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 331.
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 314.
 (luatex.def)             Requested size: 455.2446pt x 256.07509pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 331.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 314.
 (luatex.def)             Requested size: 65.59877pt x 71.70062pt.
- (./slide_chu_de_7.toc) [13
+ (./slide_chu_de_7.toc) [12
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 333.
+Package luatex.def Info: assets/footer-mark.png  used on input line 316.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 333.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 316.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 
 \openout4 = slide_chu_de_7.vrb
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 370.
+Package luatex.def Info: assets/footer-mark.png  used on input line 353.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 370.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 353.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
  (./slide_chu_de_7.vrb)
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 370.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 353.
 
-Overfull \vbox (4.812pt too high) detected at line 370
+Overfull \vbox (4.812pt too high) detected at line 353
  []
 
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 370.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 353.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 370.
+Package luatex.def Info: assets/footer-mark.png  used on input line 353.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
-[14
+[13
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 401.
+Package luatex.def Info: assets/footer-mark.png  used on input line 384.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 401.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 384.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 401.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 384.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 401.
+Package luatex.def Info: assets/footer-mark.png  used on input line 384.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [14
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 415.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 415.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 415.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 415.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
  [15
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 433.
+Package luatex.def Info: assets/footer-mark.png  used on input line 444.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 433.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 444.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 433.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 444.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 433.
+Package luatex.def Info: assets/footer-mark.png  used on input line 444.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
  [16
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 462.
+Package luatex.def Info: assets/footer-mark.png  used on input line 449.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 462.
-(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/bg-diag-blue.png Graphic file (type png)
-<use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 462.
-(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/footer-mark.png Graphic file (type png)
-<use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 462.
-(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
- [17
-
-]
-File: assets/footer-mark.png Graphic file (type png)
-<use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 465.
-(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
-File: assets/bg-diag-blue.png Graphic file (type png)
-<use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 465.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 449.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-panel-blue-169.png Graphic file (type png)
 <use assets/bg-panel-blue-169.png>
-Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 465.
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 449.
 (luatex.def)             Requested size: 455.2446pt x 256.07509pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 465.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 449.
 (luatex.def)             Requested size: 65.59877pt x 71.70062pt.
- (./slide_chu_de_7.toc) [18
+ (./slide_chu_de_7.toc) [17
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 502.
+Package luatex.def Info: assets/footer-mark.png  used on input line 478.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 502.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 478.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 502.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 478.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 502.
+Package luatex.def Info: assets/footer-mark.png  used on input line 478.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [18
+
+]
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 497.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 497.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-diag-blue.png Graphic file (type png)
+<use assets/bg-diag-blue.png>
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 497.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 497.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
  [19
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 505.
+Package luatex.def Info: assets/footer-mark.png  used on input line 525.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 505.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 525.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/bg-panel-blue-169.png Graphic file (type png)
-<use assets/bg-panel-blue-169.png>
-Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 505.
-(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 505.
-(luatex.def)             Requested size: 65.59877pt x 71.70062pt.
- (./slide_chu_de_7.toc)
-[20
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 525.
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 525.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [20
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 534.
+Package luatex.def Info: assets/footer-mark.png  used on input line 542.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 534.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 542.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 534.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 542.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 534.
+Package luatex.def Info: assets/footer-mark.png  used on input line 542.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
  [21
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 553.
+Package luatex.def Info: assets/footer-mark.png  used on input line 555.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 553.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 555.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 553.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 555.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 553.
+Package luatex.def Info: assets/footer-mark.png  used on input line 555.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
  [22
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 581.
+Package luatex.def Info: assets/footer-mark.png  used on input line 565.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 581.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 565.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 581.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 565.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 581.
+Package luatex.def Info: assets/footer-mark.png  used on input line 565.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
- [23
+
+[23
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 598.
+Package luatex.def Info: assets/footer-mark.png  used on input line 568.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 598.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 568.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/bg-panel-blue-169.png Graphic file (type png)
+<use assets/bg-panel-blue-169.png>
+Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 568.
+(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 598.
-(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/footer-mark.png Graphic file (type png)
-<use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 598.
-(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
- [24
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 568.
+(luatex.def)             Requested size: 65.59877pt x 71.70062pt.
+ (./slide_chu_de_7.toc) [24
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 611.
+Package luatex.def Info: assets/footer-mark.png  used on input line 597.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 611.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 597.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 611.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 597.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 611.
+Package luatex.def Info: assets/footer-mark.png  used on input line 597.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
  [25
-
-]
-File: assets/footer-mark.png Graphic file (type png)
-<use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 621.
-(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
-File: assets/bg-diag-blue.png Graphic file (type png)
-<use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 621.
-(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/bg-diag-blue.png Graphic file (type png)
-<use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 621.
-(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/footer-mark.png Graphic file (type png)
-<use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 621.
-(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
- [26
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
@@ -2580,81 +2562,42 @@ File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
 Package luatex.def Info: assets/bg-diag-blue.png  used on input line 624.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/bg-panel-blue-169.png Graphic file (type png)
-<use assets/bg-panel-blue-169.png>
-Package luatex.def Info: assets/bg-panel-blue-169.png  used on input line 624.
-(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
 Package luatex.def Info: assets/bg-diag-blue.png  used on input line 624.
-(luatex.def)             Requested size: 65.59877pt x 71.70062pt.
- (./slide_chu_de_7.toc) [27
+(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
+File: assets/footer-mark.png Graphic file (type png)
+<use assets/footer-mark.png>
+Package luatex.def Info: assets/footer-mark.png  used on input line 624.
+(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
+ [26
 
 ]
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 653.
+Package luatex.def Info: assets/footer-mark.png  used on input line 627.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 653.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 627.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/bg-diag-blue.png Graphic file (type png)
 <use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 653.
+Package luatex.def Info: assets/bg-diag-blue.png  used on input line 627.
 (luatex.def)             Requested size: 60.90912pt x 66.57803pt.
 File: assets/footer-mark.png Graphic file (type png)
 <use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 653.
+Package luatex.def Info: assets/footer-mark.png  used on input line 627.
 (luatex.def)             Requested size: 11.87846pt x 17.84526pt.
- [28
+ [27
 
 ]
-File: assets/footer-mark.png Graphic file (type png)
-<use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 680.
-(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
-File: assets/bg-diag-blue.png Graphic file (type png)
-<use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 680.
-(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/bg-diag-blue.png Graphic file (type png)
-<use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 680.
-(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/footer-mark.png Graphic file (type png)
-<use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 680.
-(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
- [29
-
-]
-File: assets/footer-mark.png Graphic file (type png)
-<use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 683.
-(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
-File: assets/bg-diag-blue.png Graphic file (type png)
-<use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 683.
-(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/bg-diag-blue.png Graphic file (type png)
-<use assets/bg-diag-blue.png>
-Package luatex.def Info: assets/bg-diag-blue.png  used on input line 683.
-(luatex.def)             Requested size: 60.90912pt x 66.57803pt.
-File: assets/footer-mark.png Graphic file (type png)
-<use assets/footer-mark.png>
-Package luatex.def Info: assets/footer-mark.png  used on input line 683.
-(luatex.def)             Requested size: 11.87846pt x 17.84526pt.
-
-[30
-
-]
-<assets/bg-dark-blue-169.png, id=1026, 1927.2pt x 1084.05pt>
+<assets/bg-dark-blue-169.png, id=836, 1927.2pt x 1084.05pt>
 File: assets/bg-dark-blue-169.png Graphic file (type png)
 <use assets/bg-dark-blue-169.png>
-Package luatex.def Info: assets/bg-dark-blue-169.png  used on input line 691.
+Package luatex.def Info: assets/bg-dark-blue-169.png  used on input line 635.
 (luatex.def)             Requested size: 455.2446pt x 256.07509pt.
- [31
+ [28
 
 <./assets/bg-dark-blue-169.png>]
 \tf@nav=\write7
@@ -2671,52 +2614,46 @@ Package luatex.def Info: assets/bg-dark-blue-169.png  used on input line 691.
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `slide_chu_de_7.out' has not changed.
-(rerunfilecheck)             Checksum: 2D62DB63AF047C11B252B25AF4C6B2EC;1459.
+(rerunfilecheck)             Checksum: 8AD611D9316D1DD8A1E1F0DD877F3447;1251.
 Package logreq Info: Writing requests to 'slide_chu_de_7.run.xml'.
 
 \openout1 = slide_chu_de_7.run.xml
 )
 
 Here is how much of LuaTeX's memory you used:
- 55123 strings out of 475522
- 477542,2373549 words of node,token memory allocated
- 14941 words of node memory still in use:
-   174 hlist, 13 vlist, 18 rule, 35 disc, 11 local_par, 30 dir, 335 glue, 135 ke
-rn, 45 penalty, 597 glyph, 762 attribute, 101 glue_spec, 762 attribute_list, 5 w
-rite, 1 save_pos, 281 pdf_literal, 14 pdf_start_link, 14 pdf_end_link, 16 pdf_ac
-tion, 102 pdf_colorstack, 1 pdf_setmatrix, 1 pdf_save, 1 pdf_restore nodes
-   avail lists: 1:3,2:4776,3:2982,4:11017,5:9011,6:133,7:12330,8:43,9:22629,10:3
-2,11:826
- 76483 multiletter control sequences out of 65536+600000
- 112 fonts using 24247807 bytes
- 128i,18n,135p,1245b,1728s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 55032 strings out of 475522
+ 477554,2373549 words of node,token memory allocated
+ 14008 words of node memory still in use:
+   156 hlist, 12 vlist, 18 rule, 35 disc, 10 local_par, 26 dir, 307 glue, 134 ke
+rn, 44 penalty, 587 glyph, 687 attribute, 101 glue_spec, 687 attribute_list, 5 w
+rite, 1 save_pos, 247 pdf_literal, 12 pdf_start_link, 12 pdf_end_link, 14 pdf_ac
+tion, 96 pdf_colorstack, 1 pdf_setmatrix, 1 pdf_save, 1 pdf_restore nodes
+   avail lists: 1:2,2:4630,3:2909,4:11005,5:9000,6:129,7:12254,8:43,9:22587,10:3
+1,11:826
+ 76440 multiletter control sequences out of 65536+600000
+ 111 fonts using 23762455 bytes
+ 128i,18n,135p,1285b,1728s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <D:/MikTex/fonts/opentype/public/lm/lmmono10-regular.otf><D:/MikTex/fonts/openty
-pe/public/lm/lmmono10-italic.otf><d:/miktex/fonts/opentype/public/lm/lmmono8-reg
-ular.otf><d:/miktex/fonts/opentype/public/lm/lmmonolt10-bold.otf><./fonts/Lato-I
+pe/public/lm/lmmono10-italic.otf><d:/miktex/fonts/opentype/public/lm/lmmonolt10-
+bold.otf><d:/miktex/fonts/opentype/public/lm/lmmono8-regular.otf><./fonts/Lato-I
 talic.ttf><D:/MikTex/fonts/opentype/public/lm/lmmono9-regular.otf><./fonts/Lato-
-Bold.ttf><./fonts/Lato-BoldItalic.ttf><./fonts/Lato-Regular.ttf><D:/MikTex/fonts
-/opentype/public/tex-gyre/texgyreadventor-regular.otf><D:/MikTex/fonts/opentype/
-public/tex-gyre/texgyreadventor-bold.otf><D:/MikTex/fonts/type1/public/amsfonts/
-cm/cmex10.pfb><D:/MikTex/fonts/type1/public/amsfonts/cmextra/cmex9.pfb><D:/MikTe
-x/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/MikTex/fonts/type1/public/amsfon
-ts/cm/cmmi7.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmmi9.pfb><D:/MikTex/f
-onts/type1/public/amsfonts/cm/cmr10.pfb><D:/MikTex/fonts/type1/public/amsfonts/c
-m/cmr5.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmr6.pfb><D:/MikTex/fonts/t
-ype1/public/amsfonts/cm/cmr7.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmr8.
-pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmr9.pfb><D:/MikTex/fonts/type1/pu
-blic/amsfonts/cm/cmsy10.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmsy5.pfb>
-<D:/MikTex/fonts/type1/public/amsfonts/cm/cmsy6.pfb><D:/MikTex/fonts/type1/publi
-c/amsfonts/cm/cmsy7.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmsy8.pfb><D:/
-MikTex/fonts/type1/public/amsfonts/cm/cmsy9.pfb><D:/MikTex/fonts/type1/public/am
-sfonts/symbols/msam10.pfb>
-Output written on slide_chu_de_7.pdf (31 pages, 1399277 bytes).
+Bold.ttf><./fonts/Lato-Regular.ttf><D:/MikTex/fonts/opentype/public/tex-gyre/tex
+gyreadventor-regular.otf><D:/MikTex/fonts/opentype/public/tex-gyre/texgyreadvent
+or-bold.otf><D:/MikTex/fonts/type1/public/amsfonts/cmextra/cmex9.pfb><D:/MikTex/
+fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/MikTex/fonts/type1/public/amsfonts
+/cm/cmmi7.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmmi9.pfb><D:/MikTex/fon
+ts/type1/public/amsfonts/cm/cmr10.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/
+cmr5.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmr6.pfb><D:/MikTex/fonts/typ
+e1/public/amsfonts/cm/cmr7.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmr8.pf
+b><D:/MikTex/fonts/type1/public/amsfonts/cm/cmr9.pfb><D:/MikTex/fonts/type1/publ
+ic/amsfonts/cm/cmsy10.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmsy5.pfb><D
+:/MikTex/fonts/type1/public/amsfonts/cm/cmsy6.pfb><D:/MikTex/fonts/type1/public/
+amsfonts/cm/cmsy7.pfb><D:/MikTex/fonts/type1/public/amsfonts/cm/cmsy8.pfb><D:/Mi
+kTex/fonts/type1/public/amsfonts/cm/cmsy9.pfb>
+Output written on slide_chu_de_7.pdf (28 pages, 1335367 bytes).
 
-PDF statistics: 1180 PDF objects out of 1200 (max. 8388607)
- 76 named destinations out of 1000 (max. 1048576)
- 102 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 975 PDF objects out of 1000 (max. 8388607)
+ 69 named destinations out of 1000 (max. 1048576)
+ 94 words of extra memory for PDF output out of 10000 (max. 100000000)
 
