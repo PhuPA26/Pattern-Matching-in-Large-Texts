@@ -1,0 +1,13 @@
+﻿Test project C:/KMP/Pattern-Matching-in-Large-Texts/build
+    Start 1: test_file_reader
+1/4 Test #1: test_file_reader .................   Passed    0.06 sec
+    Start 2: test_search_correctness
+2/4 Test #2: test_search_correctness ..........   Passed    3.79 sec
+    Start 3: test_dot_product
+3/4 Test #3: test_dot_product .................   Passed    0.05 sec
+    Start 4: test_race_condition
+4/4 Test #4: test_race_condition ..............   Passed   14.27 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =  18.18 sec

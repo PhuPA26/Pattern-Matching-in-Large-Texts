@@ -1,0 +1,3 @@
+﻿powershell -ExecutionPolicy Bypass -File scripts/build.ps1
+powershell -ExecutionPolicy Bypass -File scripts/run_benchmark.ps1 -Datasets english200 -Sizes full -Modes seq,par,stream -Threads 1,2,4,8,12 -Chunks 1M -NumPatterns 1
+powershell -ExecutionPolicy Bypass -File scripts/run_dot_benchmark.ps1 -Sizes 1000000,10000000,50000000 -Threads 1,2,4,8,12

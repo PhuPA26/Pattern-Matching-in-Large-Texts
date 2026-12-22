@@ -1,10 +1,10 @@
 """Điền số liệu thực nghiệm vào slide-chu-de-7-ban-sua/so_lieu.tex từ results/summary_*.csv.
 
-    python scripts/fill_slide_numbers.py [--dataset english200] [--chunk 1M] [--patterns 1]
+    python scripts/fill_slide_numbers.py [--results results/ultra7-155h] [--dataset english200] [--chunk 1M] [--patterns 1]
 
 Chỉ thay các macro số liệu (không đụng tới tên thành viên, GVHD, mã lớp, link repo).
-Mọi số lấy từ summary_*.csv do plot_results.py sinh từ results/raw/*.csv.
-Chép kèm các biểu đồ results/charts/*.png vào slide-chu-de-7-ban-sua/charts/.
+Slide chỉ dùng số liệu của MỘT máy: thư mục --results (summary_*.csv và charts/ do plot_results.py sinh).
+Biểu đồ cũ trong slide-chu-de-7-ban-sua/charts/ bị xóa trước khi chép, để không lẫn biểu đồ máy khác.
 """
 from __future__ import annotations
 
@@ -45,13 +45,15 @@ def read(path: Path) -> list[dict]:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
+    ap.add_argument("--results", default="results/ultra7-155h", help="thư mục kết quả của máy dùng cho slide")
     ap.add_argument("--dataset", default="english200")
     ap.add_argument("--chunk", default="1M")
     ap.add_argument("--patterns", type=int, default=1)
     args = ap.parse_args()
     chunk = parse_size(args.chunk)
+    res = ROOT / args.results
 
-    rows = [r for r in read(ROOT / "results/summary_search.csv")
+    rows = [r for r in read(res / "summary_search.csv")
             if r["dataset"] == args.dataset and int(r["num_patterns"]) == args.patterns and r["impl"] == "real"]
     if not rows:
         raise SystemExit(f"Không có dòng nào cho {args.dataset}, {args.patterns} mẫu trong summary_search.csv")
@@ -99,10 +101,15 @@ def main() -> int:
     pmax = max(int(r["threads"]) for r in big if r["mode"] == "stream")
     cands = [r for r in big if r["mode"] == "stream" and int(r["threads"]) == pmax]
     bc = min(cands, key=lambda r: f(r, "total_median_s"))
-    vals["KetLuanChunk"] = f"{human_chunk(int(bc['chunk_bytes']))} (\\code{{stream}}, {pmax} luồng)"
+    multi_chunk = len({r["chunk_bytes"] for r in cands}) > 1
+    vals["KetLuanChunk"] = (f"{human_chunk(int(bc['chunk_bytes']))} (\\code{{stream}}, {pmax} luồng)" if multi_chunk
+                            else "\\fillin[chưa đo nhiều cỡ khối]")
     vals["AmdahlF"] = num(f(seq, "io_median_s") / f(seq, "total_median_s"), 2)
+    par12 = get("par", 12, chunk)
+    vals["KMPRate"] = num(size * args.patterns / f(par12, "search_median_s") / 1e9, 1)
+    vals["MergePct"] = num(100 * f(par12, "impl_merge_median_s") / f(par12, "search_median_s"), 0)
 
-    dots = read(ROOT / "results/summary_dot.csv")
+    dots = read(res / "summary_dot.csv")
     nmax = max(int(r["n"]) for r in dots)
     dbig = {(r["mode"], int(r["threads"])): r for r in dots if int(r["n"]) == nmax}
     vals["DotN"] = f"{nmax / 1e6:g}" + "\\cdot 10^6"
@@ -129,15 +136,23 @@ def main() -> int:
                 hit = True
                 break
         s = eol.join(lines)
-        if not hit and name == "AmdahlF":
-            s += (f"{eol}%% Tỉ lệ đọc tệp tuần tự f = io/total của bản seq (định luật Amdahl){eol}"
-                  f"\\newcommand{{\\AmdahlF}}{{{v}}}{eol}")
+        if not hit:
+            s += f"\\newcommand{{\\{name}}}{{{v}}}{eol}"
     with tex.open("w", encoding="utf-8", newline="") as fh:
         fh.write(s)
 
     (SLIDE / "charts").mkdir(exist_ok=True)
+    for old in (SLIDE / "charts").glob("*.png"):
+        old.unlink()
+    # Biểu đồ chỉ có một điểm đo thì vô nghĩa: không đưa vào slide.
+    tag = f"{args.dataset}_p{args.patterns}.png"
+    skip = set() if multi_chunk else {f"time_vs_chunk_{tag}"}
+    if len({r["file_bytes"] for r in rows}) < 2:
+        skip.add(f"time_vs_size_{tag}")
     n = 0
-    for png in (ROOT / "results/charts").glob("*.png"):
+    for png in (res / "charts").glob("*.png"):
+        if png.name in skip:
+            continue
         shutil.copy2(png, SLIDE / "charts" / png.name)
         n += 1
     for k, v in vals.items():

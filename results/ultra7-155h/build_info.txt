@@ -1,0 +1,10 @@
+﻿compiler=GCC 15.1.0
+flags=Release | -O3 -DNDEBUG -march=native:ON OpenMP:4.5
+openmp=201511
+omp_max_threads=22
+omp_num_procs=22
+impl.KMPSequential=real
+impl.KMPParallel=real
+impl.KMPStreaming=real
+impl.DotProductSequential=real
+impl.DotProductParallel=real
