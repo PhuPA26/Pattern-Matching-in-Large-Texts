@@ -454,12 +454,13 @@ for (auto& p : parts)  // noi theo thu tu luong
       \small
       \textbf{Dữ liệu}\cite{pizzachili}
       \begin{itemize}\setlength{\itemsep}{1pt}
-        \item 200\,MiB: \code{english}. Tổng 11 cấu hình.
+        \item 200\,MiB: \code{english}. Tổng 164 cấu hình.
+        \item Kích thước: bản cắt đầu 1\,MiB, 10\,MiB, 50\,MiB và toàn bộ.
         \item Mẫu: \code{data/patterns/*.hex.txt}; 1 mẫu.
       \end{itemize}
       \textbf{Cấu hình}
       \begin{itemize}\setlength{\itemsep}{1pt}
-        \item Chế độ \code{seq}, \code{par}, \code{stream}; $p\in\{1,2,4,8,12\}$; $C=1\text{M}$.
+        \item Chế độ \code{seq}, \code{par}, \code{stream}; $p\in\{1,2,4,8,12\}$; $C\in\{64\text{K},256\text{K},1\text{M},4\text{M}\}$.
         \item Mỗi cấu hình một tiến trình: 1 lượt khởi động + 5 lượt đo.
       \end{itemize}
     \end{column}
@@ -520,18 +521,28 @@ for (auto& p : parts)  // noi theo thu tu luong
   \end{columns}
 \end{frame}
 
-\begin{frame}{Đọc toàn bộ vs đọc theo khối}{Cùng tệp lớn nhất, cùng số luồng}
-  \centering
-  \chart{read_all_vs_stream_\DS_p\NP.png}{0.62\textheight}
-  \vskip 2pt
-  \scriptsize Cột trái: đọc tệp (tuần tự) + tìm kiếm; cột phải: tổng theo khối.
-\end{frame}
-
-\begin{frame}{Thời gian theo kích thước dữ liệu}{Tích vô hướng, $n$ từ $10^6$ tới $5\cdot10^7$}
+\begin{frame}{Đọc toàn bộ vs đọc theo khối; ảnh hưởng kích thước khối}{Cùng tệp lớn nhất, cùng số luồng}
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}
       \centering
-      \chart{dot_time_vs_n.png}{0.58\textheight}
+      \chart{read_all_vs_stream_\DS_p\NP.png}{0.55\textheight}
+      \vskip 2pt
+      \scriptsize Cột trái: đọc tệp (tuần tự) + tìm kiếm; cột phải: tổng theo khối.
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \chart{time_vs_chunk_\DS_p\NP.png}{0.55\textheight}
+      \vskip 2pt
+      \scriptsize $C\in\{64\text{K},256\text{K},1\text{M},4\text{M}\}$; $C$ tốt nhất: \KetLuanChunk.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Thời gian theo kích thước dữ liệu}{Từ 1\,MiB tới toàn bộ corpus}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \chart{time_vs_size_\DS_p\NP.png}{0.58\textheight}
     \end{column}
     \begin{column}{0.49\textwidth}
       \centering

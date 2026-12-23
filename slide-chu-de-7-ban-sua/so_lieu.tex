@@ -26,19 +26,19 @@
 
 %% ---------------------------------------------------------------- KMP: thời gian (median, giây)
 %% search_s = chỉ phần tìm kiếm; total_s = đọc tệp + tìm kiếm (stream: tổng)
-\newcommand{\SeqIO}{0{,}085}          \newcommand{\SeqSearch}{0{,}566}      \newcommand{\SeqTotal}{0{,}657}
-\newcommand{\ParSearchTwo}{0{,}296}   \newcommand{\ParTotalTwo}{0{,}386}    \newcommand{\StrTotalTwo}{0{,}329}
-\newcommand{\ParSearchFour}{0{,}165}  \newcommand{\ParTotalFour}{0{,}256}   \newcommand{\StrTotalFour}{0{,}176}
-\newcommand{\ParSearchEight}{0{,}107} \newcommand{\ParTotalEight}{0{,}198}  \newcommand{\StrTotalEight}{0{,}114}
-\newcommand{\ParSearchTwelve}{0{,}092}\newcommand{\ParTotalTwelve}{0{,}181} \newcommand{\StrTotalTwelve}{0{,}098}
+\newcommand{\SeqIO}{0{,}082}          \newcommand{\SeqSearch}{0{,}577}      \newcommand{\SeqTotal}{0{,}663}
+\newcommand{\ParSearchTwo}{0{,}294}   \newcommand{\ParTotalTwo}{0{,}379}    \newcommand{\StrTotalTwo}{0{,}304}
+\newcommand{\ParSearchFour}{0{,}156}  \newcommand{\ParTotalFour}{0{,}239}   \newcommand{\StrTotalFour}{0{,}161}
+\newcommand{\ParSearchEight}{0{,}092} \newcommand{\ParTotalEight}{0{,}178}  \newcommand{\StrTotalEight}{0{,}093}
+\newcommand{\ParSearchTwelve}{0{,}080}\newcommand{\ParTotalTwelve}{0{,}169} \newcommand{\StrTotalTwelve}{0{,}078}
 
 %% ---------------------------------------------------------------- KMP: speedup / efficiency (cột trong summary_search.csv)
-\newcommand{\SpSearchTwo}{1{,}91}    \newcommand{\EfSearchTwo}{0{,}96}    \newcommand{\SpStrTwo}{2{,}00}
-\newcommand{\SpSearchFour}{3{,}43}   \newcommand{\EfSearchFour}{0{,}86}   \newcommand{\SpStrFour}{3{,}73}
-\newcommand{\SpSearchEight}{5{,}28}  \newcommand{\EfSearchEight}{0{,}66}  \newcommand{\SpStrEight}{5{,}77}
-\newcommand{\SpSearchTwelve}{6{,}15} \newcommand{\EfSearchTwelve}{0{,}51} \newcommand{\SpStrTwelve}{6{,}74}
+\newcommand{\SpSearchTwo}{1{,}96}    \newcommand{\EfSearchTwo}{0{,}98}    \newcommand{\SpStrTwo}{2{,}18}
+\newcommand{\SpSearchFour}{3{,}70}   \newcommand{\EfSearchFour}{0{,}93}   \newcommand{\SpStrFour}{4{,}13}
+\newcommand{\SpSearchEight}{6{,}31}  \newcommand{\EfSearchEight}{0{,}79}  \newcommand{\SpStrEight}{7{,}09}
+\newcommand{\SpSearchTwelve}{7{,}22} \newcommand{\EfSearchTwelve}{0{,}60} \newcommand{\SpStrTwelve}{8{,}50}
 %% Độ phân tán của cấu hình tốt nhất (IQR hoặc std, giây)
-\newcommand{\DoPhanTan}{IQR 0{,}0020, std 0{,}0032}
+\newcommand{\DoPhanTan}{IQR 0{,}0022, std 0{,}0017}
 
 %% ---------------------------------------------------------------- Tích vô hướng (A1), n lớn nhất
 \newcommand{\DotN}{50\cdot 10^6}
@@ -47,10 +47,10 @@
 \newcommand{\DotRelErr}{$3{,}6\cdot 10^{-13}$}
 
 %% ---------------------------------------------------------------- Kết luận định lượng
-\newcommand{\KetLuanSpeedup}{6{,}74$\times$ (\code{stream}, 12 luồng, tổng thời gian)}
-\newcommand{\KetLuanChunk}{\fillin[chưa đo nhiều cỡ khối]}
+\newcommand{\KetLuanSpeedup}{8{,}69$\times$ (\code{stream}, 12 luồng, khối 256\,KiB, tổng thời gian)}
+\newcommand{\KetLuanChunk}{256\,KiB (\code{stream}, 12 luồng)}
 
 %% Tỉ lệ đọc tệp tuần tự f = io/total của bản seq (định luật Amdahl)
-\newcommand{\AmdahlF}{0{,}13}
+\newcommand{\AmdahlF}{0{,}12}
 %% par 12 luồng: tốc độ quét văn bản (GB/s); bước nối kết quả (% thời gian tìm kiếm)
-\newcommand{\KMPRate}{2{,}3}  \newcommand{\MergePct}{4}
+\newcommand{\KMPRate}{2{,}6}  \newcommand{\MergePct}{4}

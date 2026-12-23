@@ -94,8 +94,10 @@ def main() -> int:
             if best is None or f(r, "total_median_s") < f(best, "total_median_s"):
                 best = r
     vals["DoPhanTan"] = f"IQR {num(f(best, 'total_iqr_s'), 4)}, std {num(f(best, 'total_std_s'), 4)}"
-    vals["KetLuanSpeedup"] = (f"{num(f(best, 'speedup_total'), 2)}$\\times$ (\\code{{{best['mode']}}}, "
-                              f"{best['threads']} luồng, tổng thời gian)")
+    # Kết luận: cấu hình nhanh nhất trên MỌI cỡ khối (bảng ở trang KMP chỉ dùng --chunk).
+    top = min((r for r in big if r["mode"] != "seq"), key=lambda r: f(r, "total_median_s"))
+    vals["KetLuanSpeedup"] = (f"{num(f(top, 'speedup_total'), 2)}$\\times$ (\\code{{{top['mode']}}}, "
+                              f"{top['threads']} luồng, khối {human_chunk(int(top['chunk_bytes']))}, tổng thời gian)")
 
     # Kích thước khối tốt nhất: stream, số luồng nhiều nhất, tệp lớn nhất.
     pmax = max(int(r["threads"]) for r in big if r["mode"] == "stream")

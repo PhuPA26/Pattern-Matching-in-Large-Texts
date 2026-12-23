@@ -275,7 +275,7 @@ def plot_search(summary: list[dict], out: Path, preferred_chunk: int) -> None:
         ax.set_xlabel("Kích thước khối (KiB)")
         ax.set_ylabel("Thời gian tổng, median (s)")
         ax.set_title(f"{dataset}, {num_patterns} mẫu, {largest / MIB:.0f} MiB — ảnh hưởng kích thước khối")
-        ax.legend(fontsize=8)
+        ax.legend(fontsize=8, ncol=3)
         finish(fig, ax, out / f"time_vs_chunk_{tag}.png", stub)
 
         # 5) Đọc toàn bộ vs đọc theo khối (cột chồng: đọc tệp + tìm kiếm)
