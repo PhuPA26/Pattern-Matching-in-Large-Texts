@@ -525,15 +525,21 @@ for (auto& p : parts)  // noi theo thu tu luong
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}
       \centering
-      \chart{read_all_vs_stream_\DS_p\NP.png}{0.55\textheight}
-      \vskip 2pt
-      \scriptsize Cột trái: đọc tệp (tuần tự) + tìm kiếm; cột phải: tổng theo khối.
+      \chart[\linewidth]{read_all_vs_stream_\DS_p\NP.png}{0.45\textheight}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+        \item \textbf{Đọc tệp tuần tự} (xanh dương): \SeqIO\,s, không giảm khi thêm luồng.
+        \item 12 luồng, tổng thời gian: \code{par} chỉ \SpParTotalTwelve$\times$, \code{stream} \hl{\SpStrTwelve$\times$} vì mỗi luồng tự đọc khối của mình.
+        \item RAM: \code{stream} \MemStr\,MiB, \code{par} \MemPar\,MiB.
+      \end{itemize}
     \end{column}
     \begin{column}{0.49\textwidth}
       \centering
-      \chart{time_vs_chunk_\DS_p\NP.png}{0.55\textheight}
-      \vskip 2pt
-      \scriptsize $C\in\{64\text{K},256\text{K},1\text{M},4\text{M}\}$; $C$ tốt nhất: \KetLuanChunk.
+      \chart[\linewidth]{time_vs_chunk_\DS_p\NP.png}{0.45\textheight}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+        \item $C$ tốt nhất: \KetLuanChunk, \hl{\SpChunkBest$\times$}; 1\,MiB gần tương đương.
+        \item $C=4$\,MiB: chỉ 50 khối cho 12 luồng, \textbf{lệch tải}, chậm hơn \ChunkLargePct\%.
+        \item $C=64$\,KiB: 3200 lần đọc tệp (256\,KiB: 800), chậm hơn \ChunkSmallPct\%.
+      \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
@@ -542,11 +548,19 @@ for (auto& p : parts)  // noi theo thu tu luong
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}
       \centering
-      \chart{time_vs_size_\DS_p\NP.png}{0.58\textheight}
+      \chart[\linewidth]{time_vs_size_\DS_p\NP.png}{0.45\textheight}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+        \item \textbf{Tệp 1\,MiB}, $C=1$\,MiB: chỉ có 1 khối, không chia được việc (\SpSizeOne$\times$).
+        \item \textbf{Tệp càng lớn càng lợi:} \code{stream} 12 luồng đạt \SpSizeTen$\times$ (10\,MiB), \SpSizeFifty$\times$ (50\,MiB), \hl{\SpStrTwelve$\times$} (200\,MiB).
+      \end{itemize}
     \end{column}
     \begin{column}{0.49\textwidth}
       \centering
-      \chart{dot_speedup_vs_threads.png}{0.58\textheight}
+      \chart[\linewidth]{dot_speedup_vs_threads.png}{0.45\textheight}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+        \item \textbf{Bài A1:} \code{reduction(+:sum)}, mỗi luồng một tổng riêng rồi cộng lại, không race.
+        \item Tối đa \hl{\DotSpTwelve$\times$} ở 12 luồng: \textbf{nghẽn băng thông RAM} (đọc \DotBwSeq\,GB/s với bản tuần tự, \DotBwPar\,GB/s với 12 luồng).
+      \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}

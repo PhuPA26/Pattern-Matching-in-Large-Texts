@@ -118,6 +118,29 @@ def main() -> int:
     vals["DotSeq"] = num(f(dbig[("seq", 1)], "compute_median_s"), 4)
     for p, w in ((2, "Two"), (4, "Four"), (8, "Eight")):
         vals[f"DotSp{w}"] = num(f(dbig[("par", p)], "speedup"), 2)
+    # Số cho phần phân tích dưới biểu đồ (trang cỡ khối và trang kích thước dữ liệu), 12 luồng.
+    def opt(fn) -> str:  # cấu hình chưa đo thì để ô đỏ
+        try:
+            return fn()
+        except (KeyError, StopIteration, SystemExit):
+            return "\\fillin[chưa đo]"
+
+    def stream_at(mib: int) -> dict:
+        return next(r for r in rows if r["mode"] == "stream" and int(r["threads"]) == 12
+                    and int(r["chunk_bytes"]) == chunk and int(r["file_bytes"]) == mib * UNITS["M"])
+
+    st12 = get("stream", 12, chunk)
+    vals["SpParTotalTwelve"] = num(f(par12, "speedup_total"), 2)
+    vals["MemPar"], vals["MemStr"] = num(f(par12, "peak_mem_mib"), 0), num(f(st12, "peak_mem_mib"), 0)
+    vals["SpChunkBest"] = num(f(bc, "speedup_total"), 2)
+    for w, c in (("Small", 64 * UNITS["K"]), ("Large", 4 * UNITS["M"])):  # chậm hơn cỡ khối tốt nhất bao nhiêu %
+        vals[f"Chunk{w}Pct"] = opt(lambda: num(
+            100 * (f(get("stream", pmax, c), "total_median_s") / f(bc, "total_median_s") - 1), 0))
+    for w, mib in (("One", 1), ("Ten", 10), ("Fifty", 50)):
+        vals[f"SpSize{w}"] = opt(lambda: num(f(stream_at(mib), "speedup_total"), 2))
+    vals["DotSpTwelve"] = opt(lambda: num(f(dbig[("par", 12)], "speedup"), 2))
+    for w, key in (("Seq", ("seq", 1)), ("Par", ("par", 12))):  # GB/s: mỗi phần tử đọc 16 byte
+        vals[f"DotBw{w}"] = opt(lambda: num(16 * nmax / f(dbig[key], "compute_median_s") / 1e9, 0))
     err = max(f(r, "max_rel_err") for r in dots)
     mant, exp = f"{err:.1e}".split("e")
     vals["DotRelErr"] = f"${mant.replace('.', '{,}')}\\cdot 10^{{{int(exp)}}}$"

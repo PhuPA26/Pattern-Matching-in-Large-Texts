@@ -34,6 +34,7 @@ import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 MIB = 1024 * 1024
+WIDE = (6, 2.9)  # biểu đồ thấp và rộng: trên slide còn chỗ cho phần phân tích bên dưới
 
 
 # ---------------------------------------------------------------------------
@@ -212,7 +213,7 @@ def plot_search(summary: list[dict], out: Path, preferred_chunk: int) -> None:
                     and (chk is None or s["chunk_bytes"] == chk)]
 
         # 1) Thời gian theo kích thước dữ liệu
-        fig, ax = plt.subplots(figsize=(7, 4.5))
+        fig, ax = plt.subplots(figsize=WIDE)
         for mode, thr, label in (("seq", 1, "Tuần tự"),
                                  ("par", max_threads, f"Song song RAM ({max_threads} luồng)"),
                                  ("stream", max_threads, f"Song song theo khối ({max_threads} luồng)")):
@@ -260,7 +261,7 @@ def plot_search(summary: list[dict], out: Path, preferred_chunk: int) -> None:
             finish(fig, ax, out / f"{fname}_vs_threads_{tag}.png", stub)
 
         # 4) Thời gian theo kích thước khối
-        fig, ax = plt.subplots(figsize=(7, 4.5))
+        fig, ax = plt.subplots(figsize=WIDE)
         for mode, style in (("par", "-"), ("stream", "--")):
             for thr in sorted({s["threads"] for s in series(mode, size=largest)}):
                 pts = sorted(series(mode, thr, size=largest), key=lambda s: s["chunk_bytes"])
@@ -275,14 +276,14 @@ def plot_search(summary: list[dict], out: Path, preferred_chunk: int) -> None:
         ax.set_xlabel("Kích thước khối (KiB)")
         ax.set_ylabel("Thời gian tổng, median (s)")
         ax.set_title(f"{dataset}, {num_patterns} mẫu, {largest / MIB:.0f} MiB — ảnh hưởng kích thước khối")
-        ax.legend(fontsize=8, ncol=3)
+        ax.legend(fontsize=7.5, loc="center left", bbox_to_anchor=(1.01, 0.5))
         finish(fig, ax, out / f"time_vs_chunk_{tag}.png", stub)
 
         # 5) Đọc toàn bộ vs đọc theo khối (cột chồng: đọc tệp + tìm kiếm)
         threads_list = sorted({s["threads"] for s in series("par", size=largest, chk=chunk)} |
                               {s["threads"] for s in series("stream", size=largest, chk=chunk)})
         if threads_list:
-            fig, ax = plt.subplots(figsize=(7, 4.5))
+            fig, ax = plt.subplots(figsize=WIDE)
             x = np.arange(len(threads_list))
             w = 0.38
             par = {s["threads"]: s for s in series("par", size=largest, chk=chunk)}
@@ -308,7 +309,7 @@ def plot_dot(summary: list[dict], out: Path) -> None:
     ns = sorted({s["n"] for s in summary})
     threads_all = sorted({s["threads"] for s in summary if s["mode"] == "par"})
 
-    fig, ax = plt.subplots(figsize=(7, 4.5))
+    fig, ax = plt.subplots(figsize=WIDE)
     for n in ns:
         pts = sorted([s for s in summary if s["n"] == n and s["mode"] == "par" and s["speedup"]],
                      key=lambda s: s["threads"])
