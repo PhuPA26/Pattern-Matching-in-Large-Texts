@@ -258,7 +258,7 @@ for (size_t i = begin; i < end; ++i) {
         \end{itemize}
       \end{block}
       \begin{alertblock}{Hạn chế}
-        \small CPU lai 4P + 4E: chia đều $\Rightarrow$ luồng trên E-core về đích muộn.
+        \small CPU lai 6P + 8E + 2 LP E: chia đều $\Rightarrow$ luồng trên E-core về đích muộn.
       \end{alertblock}
     \end{column}
   \end{columns}
@@ -318,7 +318,7 @@ for (size_t i = begin; i < end; ++i) {
     \begin{column}{0.58\textwidth}
 \begin{lstlisting}[style=hustcode, language=C++]
 const size_t totalPos  = n - m + 1;
-const size_t numChunks = (totalPos + C - 1) / C;
+const size_t numChunks = totalPos/C + (totalPos%C != 0);
 const int threads = min(numThreads, numChunks);
 vector<vector<size_t>> parts(threads);
 
@@ -516,7 +516,7 @@ for (auto& p : parts)  // noi theo thu tu luong
       \end{tabular}
       \vskip 4pt
       \raggedright
-      Kích thước tệp: \TepMB\,MiB. Độ phân tán (IQR/std) cấu hình tốt nhất: \DoPhanTan\,s.
+      Kích thước tệp: \TepMB\,MiB. Độ phân tán của \code{stream}, 12 luồng, $C=\KhoiC$: \DoPhanTan\,s.
     \end{column}
   \end{columns}
 \end{frame}

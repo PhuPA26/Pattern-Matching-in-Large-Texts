@@ -59,8 +59,8 @@ void checkAllVersions(const testutil::TempDir& dir, const std::string& text, con
 
 void testHandWrittenCases(const testutil::TempDir& dir)
 {
-    const std::vector<size_t> chunks = {1, 2, 3, 4, 5, 7, 64, 1 << 20};
-    const std::vector<int> threads = {1, 2, 4};
+    const std::vector<size_t> chunks = {1, 2, 3, 4, 5, 6, 7, 64, 1 << 20};
+    const std::vector<int> threads = {1, 2, 3, 4};
     struct Case
     {
         std::string text, pattern;
