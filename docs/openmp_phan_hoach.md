@@ -102,13 +102,23 @@ std::vector<std::vector<size_t>> parts(threads);   // cấp phát trước, khô
 #pragma omp parallel num_threads(threads)
 {
     std::vector<size_t>& local = parts[omp_get_thread_num()];   // kết quả riêng của luồng
+    bool ok = true;
 
 #pragma omp for schedule(static)
     for (size_t c = 0; c < numChunks; ++c)
     {
-        ...  // tính start, end, scanEnd rồi gọi kmpScan(..., local)
+        if (!ok) continue;                   // không được break khỏi omp for
+        ...  // tính start, end, scanEnd
+        try { kmpScan(..., local); }         // push_back có thể ném std::bad_alloc
+        catch (...)
+        {
+#pragma omp critical(kmp_parallel_error)
+            { if (!error) error = std::current_exception(); }
+            ok = false;
+        }
     }
 }   // barrier ngầm: mọi luồng đã xong
+if (error) std::rethrow_exception(error);   // ném lại ở luồng chính
 
 // nối parts[0], parts[1], ... theo thứ tự luồng -> tăng dần, không cần sắp xếp
 ```

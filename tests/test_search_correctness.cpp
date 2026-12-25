@@ -5,9 +5,13 @@
 //   2) data/fixtures/cases.json,
 //   3) hàng nghìn chuỗi ngẫu nhiên nhỏ so với tìm vét cạn, với chunkSize rất nhỏ
 //      (1 .. M+3) để ép mẫu cắt qua ranh giới khối.
+//   4) chunkSize cực lớn (tràn số khi tính số khối) và hết RAM trong vùng song song.
 // Khi còn dùng stub, test vẫn chạy nhưng chưa nói gì về code thật.
 
+#include <atomic>
 #include <cstdint>
+#include <cstdlib>
+#include <new>
 #include <random>
 #include <stdexcept>
 #include <string>
@@ -20,6 +24,21 @@
 #include "search/KMPSequential.h"
 #include "search/KMPStreaming.h"
 #include "utils/NaiveSearch.h"
+
+// Giả lập hết RAM: mọi lần xin vùng nhớ lớn hơn ngưỡng đều ném std::bad_alloc.
+// Mặc định ngưỡng là SIZE_MAX nên các test khác không bị ảnh hưởng.
+static std::atomic<size_t> g_allocLimit{SIZE_MAX};
+
+void* operator new(std::size_t size)
+{
+    if (size > g_allocLimit.load(std::memory_order_relaxed))
+        throw std::bad_alloc();
+    if (void* p = std::malloc(size ? size : 1))
+        return p;
+    throw std::bad_alloc();
+}
+void operator delete(void* p) noexcept { std::free(p); }
+void operator delete(void* p, std::size_t) noexcept { std::free(p); }
 
 namespace
 {
@@ -92,6 +111,32 @@ void testInvalidArguments()
     CHECK_THROWS(searchKMPParallel(text, "", 2, 4), std::invalid_argument);
     CHECK_THROWS(searchKMPParallel(text, "A", 0, 4), std::invalid_argument);
     CHECK_THROWS(searchKMPParallel(text, "A", 2, 0), std::invalid_argument);
+}
+
+// chunkSize gần giới hạn của size_t: (totalPositions + chunkSize - 1) tràn số, phải chia trước rồi mới cộng.
+void testHugeChunk(const testutil::TempDir& dir)
+{
+    checkAllVersions(dir, "ABABABABABABABABABAB", "ABA", {0, 2, 4, 6, 8, 10, 12, 14, 16},
+                     {SIZE_MAX, SIZE_MAX - 1, SIZE_MAX - 17, SIZE_MAX / 2 + 1}, {1, 2, 4}, "chunk cực lớn");
+}
+
+// Hết RAM khi push_back trong vùng song song: phải ném exception ra nơi gọi, không được std::terminate.
+void testOutOfMemoryInParallelRegion(const testutil::TempDir& dir)
+{
+    const std::string s(256 * 1024, 'a');  // mẫu "a" khớp ở mọi vị trí -> vector kết quả rất lớn
+    const std::vector<char> text = bytes(s);
+    const std::string path = dir.file("oom.txt", s);
+    const Positions expected = searchKMP(text, "a");
+    for (int t : {1, 2, 4, 8})
+    {
+        g_allocLimit = 64 * 1024;
+        CHECK_THROWS(searchKMPParallel(text, "a", t, 4096), std::bad_alloc);
+        CHECK_THROWS(searchKMPStreaming(path, "a", t, 4096), std::runtime_error);
+        g_allocLimit = SIZE_MAX;
+        // Sau lỗi, gọi lại vẫn cho kết quả đúng
+        CHECK(searchKMPParallel(text, "a", t, 4096) == expected);
+        CHECK(searchKMPStreaming(path, "a", t, 4096) == expected);
+    }
 }
 
 void testLPS()
@@ -195,6 +240,8 @@ int main()
     testutil::TempDir dir("search");
     testHandWrittenCases(dir);
     testInvalidArguments();
+    testHugeChunk(dir);
+    testOutOfMemoryInParallelRegion(dir);
     testLPS();
     testFixtures(dir);
     testRandomAgainstNaive(dir);

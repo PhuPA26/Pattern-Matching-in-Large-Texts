@@ -19,6 +19,7 @@
 #include <omp.h>
 
 #include <algorithm>  // std::min
+#include <exception>  // std::exception_ptr
 #include <stdexcept>  // std::invalid_argument
 
 #include "benchmark/Timer.h"
@@ -36,6 +37,9 @@
 // Thứ tự kết quả: schedule(static) không ghi chunk_size giao cho mỗi luồng một
 // dải khối LIÊN TIẾP, theo thứ tự số hiệu luồng. Mỗi luồng ghi vào vector riêng,
 // nối các vector theo thứ tự luồng là được dãy tăng dần, không cần sắp xếp.
+//
+// Exception (ví dụ hết RAM khi push_back) không được thoát khỏi vùng song song OpenMP:
+// mỗi luồng tự bắt, giữ lại lỗi đầu tiên, và ném lại sau khi vùng song song kết thúc.
 // -----------------------------------------------------------------------------
 std::vector<size_t> searchKMPParallel(const std::vector<char>& text, const std::string& pattern,
                                       int numThreads, size_t chunkSize, SearchTimings* timings)
@@ -63,19 +67,38 @@ std::vector<size_t> searchKMPParallel(const std::vector<char>& text, const std::
     const int threads = static_cast<int>(std::min<size_t>(static_cast<size_t>(numThreads), numChunks));
     std::vector<std::vector<size_t>> parts(static_cast<size_t>(threads));  // kết quả riêng của từng luồng
 
+    std::exception_ptr error;  // lỗi đầu tiên gặp trong vùng song song (nullptr = không có lỗi)
+
 #pragma omp parallel num_threads(threads)
     {
         std::vector<size_t>& local = parts[static_cast<size_t>(omp_get_thread_num())];
+        bool ok = true;
 
 #pragma omp for schedule(static)
         for (size_t c = 0; c < numChunks; ++c)
         {
+            if (!ok)
+                continue;  // không break được khỏi omp for; bỏ qua các khối còn lại
             const size_t start = c * chunkSize;                                   // vị trí bắt đầu đầu tiên của khối
             const size_t end = start + std::min(chunkSize, totalPositions - start);  // không tính end
             const size_t scanEnd = std::min(end + m - 1, n);                      // cộng phần overlap M - 1
-            kmpScan(text.data(), start, scanEnd, end, 0, pattern, lps, local);
+            try
+            {
+                kmpScan(text.data(), start, scanEnd, end, 0, pattern, lps, local);
+            }
+            catch (...)
+            {
+#pragma omp critical(kmp_parallel_error)
+                {
+                    if (!error)
+                        error = std::current_exception();
+                }
+                ok = false;
+            }
         }
     }
+    if (error)
+        std::rethrow_exception(error);
     if (timings != nullptr)
         timings->search = t.elapsed();
 

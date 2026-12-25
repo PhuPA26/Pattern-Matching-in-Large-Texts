@@ -394,7 +394,7 @@ for (auto& p : parts)  // noi theo thu tu luong
         \code{text}, \code{pattern}, \code{lps} & Chỉ đọc\\
         \code{parts[tid]} & Mỗi luồng một vector\\
         \code{buffer}, \code{reader} (stream) & Khai báo trong vùng song song\\
-        Cờ lỗi stream & \code{\#pragma omp critical}\\
+        Cờ lỗi (par, stream) & \code{\#pragma omp critical}\\
         \bottomrule
       \end{tabularx}
       \vskip 4pt

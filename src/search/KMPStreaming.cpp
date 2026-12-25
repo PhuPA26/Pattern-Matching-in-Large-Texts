@@ -59,7 +59,8 @@ std::vector<size_t> searchKMPStreaming(const std::string& filename, const std::s
 
     t.reset();
     const uint64_t totalPositions = n - m + 1;
-    const uint64_t numChunks = (totalPositions + chunkSize - 1) / chunkSize;
+    // Chia làm tròn lên. Không dùng (totalPositions + chunkSize - 1) / chunkSize vì tràn số khi chunkSize rất lớn.
+    const uint64_t numChunks = totalPositions / chunkSize + (totalPositions % chunkSize != 0 ? 1 : 0);
     const int threads = static_cast<int>(std::min<uint64_t>(static_cast<uint64_t>(numThreads), numChunks));
     std::vector<std::vector<size_t>> parts(static_cast<size_t>(threads));
     std::vector<double> ioSeconds(static_cast<size_t>(threads), 0.0);  // thời gian đọc của từng luồng

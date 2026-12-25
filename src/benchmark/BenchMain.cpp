@@ -127,7 +127,10 @@ int main(int argc, char** argv)
             maxLen = std::max(maxLen, p.size());
 
         int threads = static_cast<int>(parseSize(get(args, "threads", "1")));
-        size_t chunk = static_cast<size_t>(parseSize(get(args, "chunk", "1M")));
+        const long long chunkArg = parseSize(get(args, "chunk", "1M"));
+        if (chunkArg < 1)  // kiểm tra trước khi đổi sang size_t: -1 sẽ thành số rất lớn
+            throw std::invalid_argument("--chunk phải >= 1");
+        size_t chunk = static_cast<size_t>(chunkArg);
         if (mode == "seq")
         {
             threads = 1;

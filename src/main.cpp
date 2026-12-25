@@ -43,7 +43,10 @@ int main(int argc, char** argv)
             args.count("--pattern-hex") ? decodeHex(get("--pattern-hex", "")) : get("--pattern", "");
         const std::string mode = get("--mode", "seq");
         const int threads = static_cast<int>(parseSize(get("--threads", std::to_string(omp_get_max_threads()))));
-        const size_t chunk = static_cast<size_t>(parseSize(get("--chunk", "1M")));
+        const long long chunkArg = parseSize(get("--chunk", "1M"));
+        if (chunkArg < 1)  // kiểm tra trước khi đổi sang size_t: -1 sẽ thành số rất lớn
+            throw std::invalid_argument("--chunk phải >= 1");
+        const size_t chunk = static_cast<size_t>(chunkArg);
         const size_t print = static_cast<size_t>(parseSize(get("--print", "10")));
 
         Timer t;

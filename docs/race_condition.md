@@ -27,6 +27,8 @@ ThreadSanitizer không có trên Windows/MinGW, nên công cụ phát hiện rac
 | `n`, `m`, `totalPositions`, `numChunks`, `chunkSize` | Chia sẻ, chỉ đọc | Hằng, tính xong trước vùng song song |
 | `parts` (vector các vector) | Chia sẻ, mỗi luồng ghi **phần tử riêng** `parts[tid]` | `parts` được cấp phát đủ `threads` phần tử trước vùng song song, không bao giờ resize bên trong; mỗi luồng chỉ `push_back` vào vector của chính nó |
 | `c`, `start`, `end`, `scanEnd`, biến trong `kmpScan` (`i`, `j`) | Riêng từng luồng | Khai báo trong thân vòng lặp / biến lặp của `omp for` |
+| `ok` | Riêng từng luồng | Khai báo trong vùng song song |
+| `error` (`std::exception_ptr`) | **Ghi chung** | Chỉ đọc/ghi trong `#pragma omp critical(kmp_parallel_error)`; sau vùng song song luồng chính mới ném lại |
 | `result`, `timings` | Chỉ luồng chính ghi | Ghi **sau** khi vùng song song kết thúc |
 
 Đồng bộ: cuối `omp for` và cuối `omp parallel` có barrier ngầm, nên khi luồng chính
