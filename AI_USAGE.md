@@ -83,7 +83,7 @@
 - Phần đã sử dụng: (điền)
 - Chỉnh sửa của nhóm: (điền)
 - Kiểm chứng: AI đối chiếu số trong lời văn với CSV, kiểm tra tài liệu tham khảo qua DOI hoặc trang gốc, build bản sao của commit 3c66091 bằng GCC 13.2.0 rồi chạy 4 chương trình kiểm thử (74, 30446, 30, 2401 kiểm tra, đều qua) và `run_race_mutants.ps1` (phát hiện 4/4; M2 bị tính là phát hiện do chạy quá 180 s). Không đo lại hiệu năng. (Bổ sung phần nhóm tự kiểm tra.)
-- Commit/issue liên quan: (điền sau khi commit)
+- Commit/issue liên quan: 7c63f48
 
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
