@@ -1,0 +1,16 @@
+\chapter*{Phân công và đánh giá thành viên}
+\renewcommand{\thetable}{\arabic{table}}
+Nhóm gồm 3 thành viên. Công việc được chia theo ba mảng: thuật toán tuần tự, song song hóa, và hạ tầng thực nghiệm. Mỗi thành viên commit bằng tài khoản Git riêng.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\linewidth}|>{\raggedright\arraybackslash}p{0.38\linewidth}|>{\raggedright\arraybackslash}p{0.26\linewidth}|>{\raggedright\arraybackslash}p{0.1\linewidth}|}
+\toprule
+\textbf{Thành viên} & \textbf{Công việc} & \textbf{Sản phẩm đối chiếu} & \textbf{Đánh giá} \\ \midrule\endfirsthead
+\toprule
+\textbf{Thành viên} & \textbf{Công việc} & \textbf{Sản phẩm đối chiếu} & \textbf{Đánh giá} \\ \midrule\endhead
+Bùi Tiến Đạt & KMP tuần tự, bảng LPS, vòng quét KMP dùng chung, tích vô hướng tuần tự; số liệu benchmark, slide & \maurl{src/search/KMPSequential.cpp}, \maurl{include/search/KMPCore.h} & 100\% \\ \midrule
+Phạm Anh Phú & KMP song song trên RAM và đọc theo khối, tích vô hướng song song, thiết kế PCAM, kiểm tra race condition & \maurl{src/search/KMPParallel.cpp}, \maurl{KMPStreaming.cpp}, \maurl{docs/} & 100\% \\ \midrule
+Trần Văn Quyết & Đọc tệp, dữ liệu và đáp án, kiểm thử, chương trình benchmark, script build/chạy/vẽ biểu đồ, báo cáo thực nghiệm & \maurl{src/io}, \maurl{src/benchmark}, \maurl{tests/}, \maurl{scripts/} & 100\% \\*
+\bottomrule\nopagebreak
+\caption{Bảng phân công và đánh giá thành viên}
+\end{longtable}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}

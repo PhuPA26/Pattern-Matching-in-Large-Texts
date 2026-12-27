@@ -1,0 +1,144 @@
+\chapter{Thực nghiệm và đánh giá}
+
+\section{Môi trường}
+\begin{longtable}{|>{\bfseries\raggedright\arraybackslash}p{0.22\linewidth}|>{\raggedright\arraybackslash}p{0.7\linewidth}|}
+\toprule
+CPU & Intel Core i5-12450HX: 8 lõi (4 P-core có Hyper-Threading, 4 E-core), 12 luồng logic \\ \midrule
+Cache & L2 7 MiB, L3 12 MiB \\ \midrule
+RAM & 11,7 GiB, một thanh DDR5-4800 (băng thông lý thuyết 38,4 GB/s) \\ \midrule
+GPU & Không sử dụng; chương trình chỉ chạy trên CPU \\ \midrule
+Ổ đĩa & SSD NVMe Micron 512 GB \\ \midrule
+Hệ điều hành & Windows 11 Home 64-bit (build 26300), chế độ nguồn Balanced \\ \midrule
+Trình biên dịch & MinGW-w64 GCC 13.2.0 (ucrt), \ma{-O3 -DNDEBUG -march=native -fopenmp} \\ \midrule
+Thư viện, công cụ & OpenMP 4.5 (libgomp đi kèm GCC 13.2.0), CMake 3.29.2, Python 3.12.10, matplotlib 3.11.1, numpy 2.5.2 \\
+\bottomrule
+\caption{Môi trường thực nghiệm}
+\end{longtable}
+Không dùng được MinGW-w64 GCC 12.1 (msvcrt): libgomp của bản này làm chương trình dừng đột ngột (mã \ma{0xc0000374}) khi giảm số luồng giữa hai vùng song song.
+
+\section{Phương pháp đo}
+\begin{itemize}
+\item \textbf{Dữ liệu:} \ma{english}, \ma{dna}, \ma{sources} 200 MiB từ Pizza\&Chili \cite{pizzachili} và \ma{enwik9} 954 MiB. Riêng \ma{english} được cắt thêm các cỡ 1, 10, 50 MiB.
+\item \textbf{Cấu hình:} chế độ \ma{seq}, \ma{par}, \ma{stream}; $p \in \{1,2,4,8,12\}$; $C \in \{64\text{K}, 256\text{K}, 1\text{M}, 4\text{M}\}$. Tổng cộng 218 cấu hình.
+\item \textbf{Lặp:} mỗi cấu hình một tiến trình riêng, 1 lượt khởi động và 5 lượt đo; lấy trung vị.
+\item \textbf{Phạm vi thời gian:} \emph{tìm} (gồm LPS và gộp kết quả) và \emph{tổng} (đọc tệp + tìm). Speedup chỉ so cùng phạm vi.
+\item Tệp đã nằm trong page cache của Windows (cache nóng), nên đây không phải phép đo đọc đĩa lạnh.
+\end{itemize}
+
+\input{chuong/bs-phamvi}
+
+\section{Speedup theo số luồng}
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{|c|ccc|cc|cc|}
+\hline
+ & \multicolumn{3}{c|}{\ma{par}: tìm} & \multicolumn{2}{c|}{\ma{par}: tổng} & \multicolumn{2}{c|}{\ma{stream}: tổng} \\
+$p$ & $T$ (s) & $S_p$ & $E_p$ & $T$ (s) & $S_p$ & $T$ (s) & $S_p$ \\ \hline
+seq & 0,612 & 1 & 1 & 0,706 & 1 & -- & -- \\
+1 & 0,637 & 0,96 & 0,96 & 0,740 & 0,95 & 0,620 & 1,14 \\
+2 & 0,327 & 1,87 & 0,94 & 0,419 & 1,69 & 0,315 & 2,24 \\
+4 & 0,181 & 3,39 & 0,85 & 0,271 & 2,61 & 0,174 & 4,07 \\
+8 & 0,105 & 5,86 & 0,73 & 0,197 & 3,59 & 0,105 & 6,70 \\
+12 & 0,084 & 7,30 & 0,61 & 0,177 & 4,00 & 0,094 & 7,48 \\
+\hline
+\end{tabular}
+\caption{english 200 MiB, 1 mẫu, $C = 1$ MiB}
+\end{table}
+
+\bieudo{speedup_vs_threads_english200_p1.png}{Speedup theo số luồng}
+\bieudo{efficiency_vs_threads_english200_p1.png}{Efficiency theo số luồng (tính trên thời gian tổng)}
+
+\subsection{Giới hạn theo định luật Amdahl}
+Bản tuần tự mất 0,088 s để đọc tệp trên tổng 0,706 s, nên $f \approx 0{,}124$. Bản \ma{par} chỉ song song phần tìm, do đó $S_{12} \le 5{,}1$ và $S_\infty \le 8{,}0$. Số đo tổng $S_{12} = 4{,}00$ nằm dưới chặn này, trong khi riêng phần tìm đạt 7,30.
+
+Bản \ma{stream} đưa cả việc đọc vào vùng song song nên đạt $S_{12} = 7{,}48$, nhanh hơn \ma{par} 1,9 lần ở cùng 12 luồng và dùng ít bộ nhớ hơn 4,8 lần (49 MiB so với 236 MiB).
+
+\subsection{Ảnh hưởng của CPU lai}
+Efficiency phần tìm giảm từ 0,94 (2 luồng) và 0,85 (4 luồng) xuống 0,73 (8 luồng) và 0,61 (12 luồng). Từ luồng thứ 5 trở đi, luồng mới chạy trên E-core hoặc dùng chung P-core qua Hyper-Threading, đều yếu hơn một P-core riêng. Vì \ma{schedule(static)} chia đều số khối, luồng chậm nhất quyết định thời gian cả vùng song song. Đây là giải thích hợp lý theo cấu trúc phần cứng; nhóm không ghim luồng vào lõi nên chưa kiểm chứng trực tiếp.
+
+Bản \ma{par} một luồng chậm hơn bản tuần tự khoảng 4\% do chi phí mở vùng OpenMP, chia khối và quét phần chồng lấn.
+
+\section{Đọc toàn bộ so với đọc theo khối}
+\bieudo{read_all_vs_stream_english200_p1.png}{Thời gian đọc toàn bộ rồi tìm so với đọc theo khối}
+
+\section{Ảnh hưởng của kích thước khối}
+\begin{table}[H]\centering
+\begin{tabular}{|c|cc|cc|}
+\hline
+$C$ & \ma{par}, 8 & \ma{par}, 12 & \ma{stream}, 8 & \ma{stream}, 12 \\ \hline
+64 KiB & 0,193 & 0,195 & 0,105 & 0,089 \\
+256 KiB & 0,194 & 0,180 & 0,105 & 0,092 \\
+1 MiB & 0,197 & 0,177 & 0,105 & 0,094 \\
+4 MiB & 0,203 & 0,180 & 0,117 & 0,107 \\
+\hline
+\end{tabular}
+\caption{Thời gian tổng (s), english 200 MiB, theo kích thước khối và số luồng}
+\end{table}
+
+\bieudo{time_vs_chunk_english200_p1.png}{Thời gian theo kích thước khối}
+
+Với tệp lớn, khác biệt không quá 20\%. Khi $C = 4$ MiB chỉ có $K = 50$ khối; với 12 luồng, luồng nặng nhất nhận 5 khối trong khi trung bình là 4,17, tức mất cân bằng khoảng 20\%. Điều này phù hợp với việc \ma{stream} ở $C = 4$ MiB chậm hơn khoảng 11--20\% so với khối nhỏ.
+
+Với tệp nhỏ, $C$ quyết định có song song được hay không. Trên tệp 1 MiB, \ma{par} 12 luồng đạt speedup tổng 0,99 với $C = 4$ MiB và 1,05 với $C = 1$ MiB (chỉ có một khối), nhưng đạt 2,19 với $C = 256$ KiB ($K = 4$) và 2,72 với $C = 64$ KiB ($K = 16$).
+
+\section{Ảnh hưởng của kích thước dữ liệu}
+\begin{table}[H]\centering
+\begin{tabular}{|c|c|cc|}
+\hline
+Kích thước & \ma{seq} tổng (s) & $S_8$ \ma{par} & $S_8$ \ma{stream} \\ \hline
+1 MiB & 0,0035 & 1,06 & 1,11 \\
+10 MiB & 0,0368 & 2,77 & 3,95 \\
+50 MiB & 0,177 & 3,27 & 5,63 \\
+200 MiB & 0,706 & 3,59 & 6,70 \\
+\hline
+\end{tabular}
+\caption{english, 8 luồng, $C = 1$ MiB}
+\end{table}
+
+\bieudo{time_vs_size_english200_p1.png}{Thời gian theo kích thước dữ liệu}
+
+Tệp 1 MiB chỉ mất 3,5 ms và với $C = 1$ MiB chỉ có một khối, nên song song không có lợi. Tệp càng lớn, chi phí cố định càng nhỏ so với phần việc chia được.
+
+\section{Ảnh hưởng của dữ liệu và số mẫu}
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{|l|r|c|c|cc|c|c|}
+\hline
+Dữ liệu & Số khớp & \ma{seq} tìm (s) & $f$ & \ma{par} $S_{\text{tìm}}$ & \ma{par} $S_{\text{tổng}}$ & \ma{stream} $S$ & RAM \ma{stream} \\ \hline
+english, 1 mẫu & 1\,885\,635 & 0,612 & 0,12 & 7,30 & 4,00 & 7,48 & 49 MiB \\
+english, 10 mẫu & 3\,036\,815 & 3,625 & 0,03 & 7,53 & 6,52 & 6,22 & 58 MiB \\
+dna & 142 & 0,841 & 0,09 & 7,61 & 4,47 & 7,11 & 18 MiB \\
+sources & 80\,134 & 0,141 & 0,42 & 4,77 & 1,91 & 5,73 & 20 MiB \\
+enwik9 & 243\,426 & 1,393 & 0,28 & 10,77 & 3,18 & 10,72 & 21 MiB \\
+\hline
+\end{tabular}
+\caption{12 luồng, $C = 1$ MiB}
+\end{table}
+
+\begin{itemize}
+\item \ma{sources}: tìm kiếm nhanh nên đọc tệp chiếm ưu thế ($f = 0{,}42$), \ma{par} không thể vượt khoảng 2,4 trong khi \ma{stream} đạt 5,73.
+\item \ma{dna}: tìm chậm hơn \ma{english}. Có thể do bảng chữ cái chỉ 4 ký tự làm khớp một phần thường xuyên và nhánh rẽ khó dự đoán.
+\item 10 mẫu: $f$ giảm còn 0,03 nên \ma{par} đạt 6,52; \ma{stream} phải đọc lại tệp cho từng mẫu nên đạt 6,22.
+\item \ma{enwik9}: giá trị 10,77 (và một phần 10,72) lớn do mốc tuần tự chậm bất thường: \ma{seq} tìm mất 1,39 s trong khi \ma{par} một luồng chỉ 1,11 s. So với \ma{par} một luồng, speedup phần tìm là khoảng 8,6. Bản \ma{stream} chỉ dùng 21 MiB thay vì khoảng 964 MiB.
+\end{itemize}
+
+\input{chuong/bs-thucnghiem}
+
+\section{Tích vô hướng}
+\begin{table}[H]\centering
+\begin{tabular}{|c|c|cccc|c|}
+\hline
+$n$ & \ma{seq} (ms) & $S_2$ & $S_4$ & $S_8$ & $S_{12}$ & GFLOP/s cao nhất \\ \hline
+$10^6$ & 0,88 & 1,19 & 1,30 & 1,19 & 1,65 & 3,8 \\
+$10^7$ & 9,57 & 1,24 & 1,40 & 1,43 & 1,37 & 3,0 \\
+$5\cdot 10^7$ & 43,6 & 1,27 & 1,35 & 1,34 & 1,11 & 3,1 \\
+\hline
+\end{tabular}
+\caption{Kết quả tích vô hướng}
+\end{table}
+
+\bieudo{dot_speedup_vs_threads.png}{Speedup của tích vô hướng}
+
+Với $n = 5\cdot 10^7$, bản 4 luồng đọc 800 MB trong 32,4 ms, khoảng 24,7 GB/s, bằng 64\% băng thông lý thuyết của một kênh DDR5-4800. Đúng như dự đoán ở chương 3, băng thông bộ nhớ là giới hạn, thêm luồng gần như không có lợi.
+
+Sai số tương đối so với tổng tham chiếu (cộng bù Kahan bằng \ma{long double}) lớn nhất là $3{,}6\cdot 10^{-13}$, thuộc về bản tuần tự và bản một luồng; các bản từ 2 luồng trở lên không vượt $1{,}1\cdot 10^{-13}$ do mỗi tổng con có ít số hạng hơn.
+
+\input{chuong/bs-tichvohuong}

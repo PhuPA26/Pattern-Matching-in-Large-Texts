@@ -1,0 +1,199 @@
+\usepackage[titles]{tocloft}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[vietnamese]{babel}
+\usepackage{textcomp}
+
+\usepackage{xcolor}
+\definecolor{mau}{HTML}{0269AB}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta,shapes.symbols,shapes.geometric,calc}
+\usepackage{array,longtable,booktabs}
+\usepackage{etoolbox}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[font=normalsize,labelfont=normalfont,labelsep=colon,skip=10pt]{caption}
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\usepackage[hidelinks,unicode]{hyperref}
+
+% Tên tệp, hàm: chỉ ngắt dòng sau dấu, không ngắt giữa từ
+\DeclareUrlCommand\maurl{\urlstyle{tt}\def\UrlBreaks{\do\/\do\_\do\.\do\,\do\(\do\-\do\{}\def\UrlBigBreaks{}}
+\setlength{\tabcolsep}{4.5pt}
+
+\setlength{\parindent}{14.5pt}
+\setlength{\parskip}{6pt}
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\tabcolsep}{4pt}
+% Bảng kẻ ô, chú thích đặt dưới bảng
+\captionsetup[table]{position=below}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\setlength{\heavyrulewidth}{0.4pt}\setlength{\lightrulewidth}{0.4pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\LTpre}{10pt}
+\setlength{\LTpost}{12pt}
+
+% Tên gọi tiếng Việt
+\addto\captionsvietnamese{%
+  \renewcommand{\contentsname}{Mục lục}%
+  \renewcommand{\listfigurename}{Danh sách hình vẽ}%
+  \renewcommand{\listtablename}{Danh sách bảng}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\bibname}{Tài liệu tham khảo}%
+  \renewcommand{\appendixname}{Phụ lục}%
+  \renewcommand{\chaptername}{Chương}}
+
+% Tên bảng, cột, tệp, hàm trong mã nguồn (gõ dấu gạch dưới bình thường)
+\newcommand{\ma}[1]{\texttt{\detokenize{#1}}}
+% Bảng hai cột cho đặc tả use case
+\newenvironment{dacta}[1]{\gdef\tendacta{#1}\Needspace{8\baselineskip}%
+\begin{longtable}{|>{\bfseries\raggedright\arraybackslash}p{0.165\linewidth}|>{\raggedright\arraybackslash}p{0.775\linewidth}|}
+\toprule}{\bottomrule\nopagebreak
+\caption[]{\tendacta}\end{longtable}}
+
+% Ô thông tin chờ điền
+\newcommand{\dienvao}[1]{\textcolor{gray}{\itshape[#1]}}
+
+% Danh sách
+\setlist{itemsep=7pt,topsep=7pt,parsep=0pt,partopsep=0pt}
+\setlist[itemize]{label=\textcolor{mau}{\textbullet},leftmargin=30pt,labelsep=8pt}
+\setlist[enumerate]{label=\textcolor{mau}{\bfseries\arabic*.},leftmargin=30pt,labelsep=7pt}
+
+% Tiêu đề chương: hình thoi chứa số chương, tên chương và đường kẻ dưới
+\newcommand{\chapbanner}[2]{%
+  \begin{tikzpicture}[baseline=(ten.north)]
+    \node[anchor=north west,inner xsep=0pt,inner ysep=5.5pt,text width=363bp,align=left,minimum height=34.5bp,
+          font=\sffamily\bfseries\fontsize{17.28}{26}\selectfont] (ten) at (51.5bp,0) {\strut #2\strut};
+    \draw[mau,line width=0.8pt] (ten.south west) -- (ten.south east);
+    \fill[mau] (0,0 |- ten.west) -- (19bp,0 |- ten.north) -- (38bp,0 |- ten.west) -- (19bp,0 |- ten.south) -- cycle;
+    \node[text=white,font=\sffamily\bfseries\fontsize{17.28}{20}\selectfont,inner sep=0pt] at (19bp,0 |- ten.west) {#1};
+  \end{tikzpicture}}
+\titleformat{\chapter}[block]{\normalfont}{}{0pt}{\chapbanner{\thechapter}}
+\titleformat{name=\chapter,numberless}[block]{\normalfont}{}{0pt}{\chapbanner{}}
+\titlespacing*{\chapter}{0pt}{0pt}{8pt}
+\titleformat{\section}{\color{mau}\bfseries\fontsize{14.4}{18}\selectfont}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\color{mau}\bfseries\normalsize}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\bfseries\normalsize}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{20pt plus 4pt minus 4pt}{11pt}
+\titlespacing*{\subsection}{0pt}{16pt plus 4pt minus 3pt}{8pt}
+\titlespacing*{\subsubsection}{0pt}{12pt plus 2pt}{5pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\setlength{\cftbeforechapskip}{0.8em}
+\setlength{\cftbeforesecskip}{-0.8pt}
+\setlength{\cftbeforesubsecskip}{-0.8pt}
+\usepackage{needspace}
+\raggedbottom
+\setlength{\emergencystretch}{2.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{4}\setcounter{totalnumber}{6}
+\setlength{\textfloatsep}{12pt plus 4pt}\setlength{\floatsep}{10pt plus 4pt}\setlength{\intextsep}{10pt plus 4pt}
+
+% Tiêu đề đoạn không đánh số
+\newcommand{\tieude}[1]{\par\addvspace{6pt}\noindent{\bfseries #1}\par\nopagebreak\vspace{2pt}}
+
+% Chân trang theo mẫu: dải mũi tên chứa số trang ở mép ngoài, đường kẻ và dòng chữ; không có đầu trang
+\newcommand{\sotrang}{\sffamily\bfseries\color{white}\thepage}
+\newcommand{\chanle}{\begin{tikzpicture}[remember picture,overlay]
+  \coordinate (p) at ([yshift=54.5bp]current page.south east);
+  \fill[mau] (p) ++(0,8.6bp) -- ++(-91bp,0) -- ++(-8bp,-8.6bp) -- ++(8bp,-8.6bp) -- ++(91bp,0) -- cycle;
+  \draw[mau,line width=1pt] (p) ++(-98bp,0) -- ([xshift=2.5cm,yshift=54.5bp]current page.south west);
+  \node[inner sep=0pt] at ([xshift=-84bp]p) {\sotrang};
+  \node[anchor=base west,inner sep=0pt,text=mau,font=\sffamily\bfseries] at ([xshift=2.5cm,yshift=38.5bp]current page.south west) {\ChanTrangLe};
+\end{tikzpicture}}
+\newcommand{\chanchan}{\begin{tikzpicture}[remember picture,overlay]
+  \coordinate (p) at ([yshift=54.5bp]current page.south west);
+  \fill[mau] (p) ++(0,8.6bp) -- ++(91bp,0) -- ++(8bp,-8.6bp) -- ++(-8bp,-8.6bp) -- ++(-91bp,0) -- cycle;
+  \draw[mau,line width=1pt] (p) ++(98bp,0) -- ([xshift=-2.5cm,yshift=54.5bp]current page.south east);
+  \node[inner sep=0pt] at ([xshift=84bp]p) {\sotrang};
+  \node[anchor=base east,inner sep=0pt,text=mau,font=\sffamily\bfseries] at ([xshift=-2.5cm,yshift=38.5bp]current page.south east) {\ChanTrangChan};
+\end{tikzpicture}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[LO]{\chanle}
+\fancyfoot[LE]{\chanchan}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+% Trang đầu chương dùng cùng kiểu với các trang khác trong phần hiện tại
+\makeatletter\renewcommand{\ps@plain}{}\makeatother
+
+% Hình lấy từ tệp hinh.pdf (mỗi trang của hinh.pdf là một sơ đồ)
+\newcommand{\caohinh}{0.42\textheight} % chiều cao tối đa của hình, đổi được theo từng mục
+\newcommand{\hinh}[2]{%
+  \begin{figure}[!htbp]
+  \centering
+  \IfFileExists{hinh.pdf}{%
+    \includegraphics[page=#1,width=\linewidth,height=\caohinh,keepaspectratio]{hinh.pdf}}{%
+    \fbox{\parbox[c][3cm][c]{0.8\linewidth}{\centering Chưa tải tệp \texttt{hinh.pdf} (sơ đồ số #1)}}}
+  \caption{#2}
+  \end{figure}}
+
+% Lệnh phụ nếu muốn xoay ngang một vài hình trong hinh.pdf
+\newcommand{\hinhngang}[2]{%
+  \begin{figure}[!htbp]
+  \centering
+  \IfFileExists{hinh.pdf}{%
+    \includegraphics[page=#1, angle=90,width=\linewidth,height=0.86\textheight,keepaspectratio]{hinh.pdf}}{%
+    \fbox{\parbox[c][3cm][c]{0.8\linewidth}{\centering Chưa tải tệp \texttt{hinh.pdf} (sơ đồ số #1)}}}
+  \caption{#2}
+  \end{figure}}
+
+% Từ điển dữ liệu (Phụ lục C)
+\newcommand{\bangdl}[1]{\par\addvspace{8pt}\Needspace{9\baselineskip}\noindent{\color{mau}\ttfamily\bfseries #1}\par\nopagebreak}
+\newenvironment{rangbuoc}{\par\vspace{-2pt}\begingroup\footnotesize\ttfamily\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{1pt}}{\par\endgroup\vspace{4pt}}
+% Hai hình đặt cạnh nhau
+\newcommand{\hinhdoi}[4]{%
+  \begin{figure}[!htbp]
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    \includegraphics[page=#1,max width=\linewidth,max height=0.4\textheight]{hinh.pdf}\caption{#2}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    \includegraphics[page=#3,max width=\linewidth,max height=0.4\textheight]{hinh.pdf}\caption{#4}
+  \end{minipage}
+  \end{figure}}
+
+% Hình đặt đúng chỗ, không trôi
+\newcommand{\hinhtai}[2]{\begin{figure}[H]\centering\includegraphics[page=#1,width=\linewidth,height=\caohinh,keepaspectratio]{hinh.pdf}\caption{#2}\end{figure}}
+
+% Ảnh chụp màn hình và sơ đồ để riêng trong thư mục anh/
+\newcommand{\anh}[2]{\begin{figure}[!htbp]\centering{\setlength{\fboxsep}{0pt}\color{mau!40}\fbox{\includegraphics[width=0.86\linewidth,height=\caohinh,keepaspectratio]{anh/#1}}}\caption{#2}\end{figure}}
+\newcommand{\anhtai}[2]{\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=\caohinh,keepaspectratio]{anh/#1}\caption{#2}\end{figure}}
+% Hai ảnh điện thoại cạnh nhau: tệp 1, chú thích 1, tệp 2, chú thích 2
+\newcommand{\anhdoi}[4]{\begin{figure}[!htbp]\centering
+  \begin{minipage}[t]{0.47\linewidth}\centering{\setlength{\fboxsep}{0pt}\color{mau!40}\fbox{\includegraphics[width=0.8\linewidth,height=0.42\textheight,keepaspectratio]{anh/#1}}}\caption{#2}\end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}\centering{\setlength{\fboxsep}{0pt}\color{mau!40}\fbox{\includegraphics[width=0.8\linewidth,height=0.42\textheight,keepaspectratio]{anh/#3}}}\caption{#4}\end{minipage}
+  \end{figure}}
+
+% Chữ trong bảng nhỏ hơn chữ thường (10pt so với 12pt)
+\newcommand{\cobang}{\footnotesize}
+\AtBeginEnvironment{longtable}{\cobang}
+
+% Bốn ảnh điện thoại trên một hàng
+\newcommand{\khunganh}[2]{{\setlength{\fboxsep}{0pt}\color{mau!40}\fbox{\includegraphics[width=#1\linewidth]{anh/#2}}}}
+\newcommand{\anhbon}[5]{\begin{figure}[!htbp]\centering\khunganh{0.225}{#1}\hfill\khunganh{0.225}{#2}\hfill\khunganh{0.225}{#3}\hfill\khunganh{0.225}{#4}\caption{#5}\end{figure}}
+
+% Không cho ngắt trang giữa đường kẻ cuối bảng và chú thích
+\makeatletter
+\renewcommand{\bottomrule}{\noalign{\nobreak}\multispan\LT@cols\unskip\leaders\hrule height\heavyrulewidth\hfill\cr\noalign{\nobreak\vskip\belowrulesep}}
+\makeatother
+
+% Như \hinh nhưng cắt dòng tiêu đề in sẵn ở mép trên của sơ đồ
+\newcommand{\hinhcat}[2]{\begin{figure}[!htbp]\centering\includegraphics[page=#1,trim=0 0 0 21,clip,width=\linewidth,height=\caohinh,keepaspectratio]{hinh.pdf}\caption{#2}\end{figure}}

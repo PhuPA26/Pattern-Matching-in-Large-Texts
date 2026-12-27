@@ -1,0 +1,35 @@
+\section{Minh họa lỗi ở ranh giới}
+Xét $T$ = \ma{xyABCzw}, $P$ = \ma{ABC}, cắt sau vị trí 3. Nếu không chồng lấn, khối đầu dừng khi mới khớp \ma{AB} ($j = 2$), khối sau bắt đầu lại với $j = 0$ từ ký tự \ma{C}, nên lần khớp tại vị trí 2 bị mất. Với vùng chồng lấn $M - 1 = 2$ byte, khối đầu đọc thêm \ma{C} và \ma{z}, hoàn thành lần khớp và giữ lại vì $2 < R = 4$. Khối sau không thể báo trùng vì nó không thấy phần đầu \ma{AB}.
+
+\section{Các phương án đã cân nhắc}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.34\linewidth}|>{\raggedright\arraybackslash}p{0.58\linewidth}|}
+\toprule
+\textbf{Phương án} & \textbf{Nhận xét} \\ \midrule\endhead
+Truyền trạng thái $j$ từ khối trước sang khối sau & Đúng nhưng các khối phải chạy lần lượt, mất tính song song \\ \midrule
+Chia theo byte, mỗi khối giữ mọi lần khớp thấy được & Phải khử trùng sau khi gộp \\ \midrule
+Một vector kết quả chung, bảo vệ bằng \ma{critical} & Tranh chấp khóa khi số khớp lớn, thứ tự kết quả ngẫu nhiên \\ \midrule
+\ma{schedule(dynamic)} & Cân bằng tải tốt hơn trên CPU lai nhưng phải lưu kết quả theo khối hoặc sắp xếp lại \\ \midrule
+Vector riêng mỗi luồng, \ma{schedule(static)} (chọn) & Không khóa, kết quả tăng dần sau khi nối \\
+\bottomrule
+\caption{Các phương án thiết kế}
+\end{longtable}
+
+\Needspace{20\baselineskip}
+\section{Giả mã}
+\begin{lstlisting}[language={},caption={Giả mã của KMP song song}]
+lps <- buildLPS(P)
+K   <- ceil((N - M + 1) / C)
+for c = 0 .. K-1  (chia tinh cho cac luong)
+    L <- c * C
+    R <- min(L + C, N - M + 1)
+    E <- min(N, R + M - 1)
+    quet T[L..E) bang KMP voi j = 0
+        dung neu i - j >= R
+        ghi vi tri q neu khop va q < R
+noi ket qua theo thu tu luong
+\end{lstlisting}
+
+\section{Mô hình thời gian}
+Thời gian bản trên RAM có thể viết thành
+\[ T_p \approx T_{\text{đọc}} + T_{\text{LPS}} + \max_{t} \sum_{c \in K_t} c_b\,(E_c - L_c) + T_{\text{gộp}}, \]
+trong đó $K_t$ là tập khối của luồng $t$ và $c_b$ là chi phí mỗi byte. Công thức cho thấy ba nguồn làm speedup thấp hơn $p$: phần đọc và gộp tuần tự; số khối không chia hết cho số luồng; và $c_b$ khác nhau giữa các nhân.

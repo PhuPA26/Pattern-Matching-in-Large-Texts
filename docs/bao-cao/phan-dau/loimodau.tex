@@ -1,0 +1,17 @@
+\chapter*{Lời mở đầu}
+Tìm tất cả vị trí xuất hiện của một chuỗi trong một tệp lớn là thao tác gặp ở rất nhiều nơi: lọc nhật ký hệ thống, tra cứu mã nguồn, phân tích chuỗi DNA hay quét kho văn bản. Khi tệp lên tới hàng trăm megabyte và cần tìm nhiều mẫu, một luồng xử lý trên CPU nhiều lõi để phần lớn phần cứng đứng yên.
+
+Nhóm chọn chủ đề 7, tìm kiếm mẫu trong văn bản lớn, với thuật toán Knuth--Morris--Pratt (KMP). KMP chạy trong thời gian tuyến tính nhưng trạng thái tại mỗi vị trí phụ thuộc vào phần văn bản đứng trước, nên không thể chia đôi tệp rồi quét độc lập mà không xử lý ranh giới. Nhóm thiết kế bản song song theo phương pháp PCAM, cài đặt bằng C++ và OpenMP ở hai dạng (nạp cả tệp vào RAM và đọc theo khối), chứng minh cách chia khối là đúng, rồi đo trên dữ liệu thật tới 954~MiB. Kèm theo là bài chung A1: tích vô hướng hai vector.
+
+Báo cáo gồm bảy chương và ba phụ lục.
+\begin{itemize}
+\item Chương 1 giới thiệu bài toán, yêu cầu và phạm vi.
+\item Chương 2 tóm tắt cơ sở lý thuyết: KMP, OpenMP và các độ đo hiệu năng.
+\item Chương 3 trình bày thiết kế song song theo PCAM và chứng minh tính đúng.
+\item Chương 4 mô tả cài đặt chương trình.
+\item Chương 5 trình bày kiểm thử và kiểm tra race condition.
+\item Chương 6 trình bày phương pháp đo, kết quả thực nghiệm và phân tích.
+\item Chương 7 tổng kết, nêu hạn chế và hướng phát triển.
+\end{itemize}
+
+Phụ lục A hướng dẫn biên dịch và chạy lại thực nghiệm; phụ lục B khai báo việc sử dụng công cụ AI; phụ lục C liệt kê số liệu của 218 cấu hình đã đo.

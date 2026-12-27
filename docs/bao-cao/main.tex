@@ -1,0 +1,54 @@
+\documentclass[12pt,a4paper,twoside,openany]{report}
+\usepackage[a4paper,margin=2.5cm,headheight=15pt,headsep=8pt,footskip=24pt]{geometry}
+
+\input{thongtin}
+\input{preamble}
+
+% ===== Bổ sung cho báo cáo này: toán, mã nguồn, biểu đồ =====
+\usepackage{amsmath,amsthm}
+\usepackage{listings}
+\newtheorem{bode}{Bổ đề}[chapter]
+\lstset{language=C++,basicstyle=\ttfamily\footnotesize,keywordstyle=\color{mau}\bfseries,
+  commentstyle=\color{gray},frame=single,rulecolor=\color{mau!40},breaklines=true,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=8pt,belowskip=8pt,
+  captionpos=b}
+\renewcommand{\lstlistingname}{Đoạn mã}
+% Biểu đồ do scripts/plot_results.py sinh ra: tên tệp, chú thích
+\newcommand{\bieudo}[2]{\begin{figure}[!htbp]\centering
+  \includegraphics[width=0.88\linewidth,height=0.38\textheight,keepaspectratio]{../../results/charts/#1}
+  \caption{#2}\end{figure}}
+
+\begin{document}
+
+\input{phan-dau/trangbia}
+
+% ===== PHẦN ĐẦU =====
+\pagenumbering{roman}
+\pagestyle{empty}
+\input{phan-dau/loimodau}
+\input{phan-dau/phancong}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+
+% ===== NỘI DUNG CHÍNH =====
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\input{chuong/chuong1}
+\input{chuong/chuong2}
+\input{chuong/chuong3}
+\input{chuong/chuong4}
+\input{chuong/chuong5}
+\input{chuong/chuong6}
+\input{chuong/chuong7}
+
+\input{phuluc/tailieu}
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\appendix
+\input{phuluc/phuluc-a}
+\input{phuluc/phuluc-b}
+\input{phuluc/phuluc-c}
+
+\end{document}

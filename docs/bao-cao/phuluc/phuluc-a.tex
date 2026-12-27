@@ -1,0 +1,19 @@
+\chapter{Biên dịch và chạy lại thực nghiệm}
+Yêu cầu: Windows 10/11, MinGW-w64 g++ từ 13 trở lên có OpenMP, CMake từ 3.20, Python 3.10 trở lên với numpy và matplotlib. Cách tải dữ liệu xem \maurl{data/README.md}.
+
+\begin{lstlisting}[language={}]
+# Bien dich va kiem thu
+powershell -ExecutionPolicy Bypass -File scripts/build.ps1
+powershell -ExecutionPolicy Bypass -File scripts/run_tests.ps1
+powershell -ExecutionPolicy Bypass -File scripts/run_race_mutants.ps1
+
+# Tim mot mau
+.\build\pts_search.exe --file data/fixtures/tiny.txt --pattern ABA --mode stream --threads 4 --chunk 1M
+
+# Thuc nghiem
+powershell -ExecutionPolicy Bypass -File scripts/collect_env.ps1
+powershell -ExecutionPolicy Bypass -File scripts/run_benchmark.ps1
+powershell -ExecutionPolicy Bypass -File scripts/run_dot_benchmark.ps1
+python scripts/plot_results.py
+\end{lstlisting}
+Số liệu trong chương 6 lấy từ \maurl{results/summary_search.csv} và \maurl{results/summary_dot.csv}, tổng hợp từ lượt đo ngày 20/12/2026.

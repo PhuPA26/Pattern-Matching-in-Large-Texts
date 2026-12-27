@@ -1,0 +1,39 @@
+\begin{lstlisting}[caption={Phần lõi của searchKMPStreaming}]
+#pragma omp parallel num_threads(threads)
+{
+    std::vector<size_t>& local = parts[omp_get_thread_num()];
+    std::vector<char> buffer;               // dung lai giua cac khoi
+    std::optional<FileRangeReader> reader;  // handle tep rieng
+    bool ok = true;
+    try { reader.emplace(filename); }
+    catch (const std::exception& e) { recordError(e.what()); ok = false; }
+#pragma omp for schedule(static)
+    for (uint64_t c = 0; c < numChunks; ++c) {
+        if (!ok) continue;                  // khong duoc break
+        try {                               // tinh start, end, want
+            reader->readAt(start, want, buffer);
+            kmpScan(buffer.data(), 0, buffer.size(), end - start,
+                    start, pattern, lps, local);
+        } catch (const std::exception& e) { recordError(e.what()); ok = false; }
+    }
+}
+\end{lstlisting}
+
+\section{Mô-đun đọc tệp}
+\begin{itemize}
+\item Tệp được mở ở chế độ nhị phân nên ký tự CRLF và byte 0 giữ nguyên, vị trí byte không bị lệch.
+\item Định vị và lấy kích thước dùng \ma{_fseeki64}, \ma{_ftelli64} để xử lý tệp lớn hơn 2 GB.
+\item Trên Windows, đường dẫn UTF-8 được đổi sang UTF-16 và mở bằng \ma{_wfopen}, nhờ đó đọc được tên tệp tiếng Việt.
+\item Mỗi lần \ma{fread} tối đa 64 MiB; đọc thiếu do lỗi thì ném ngoại lệ kèm tên tệp.
+\item \ma{FileRangeReader} đóng tệp trong hàm hủy, cấm sao chép nhưng cho phép di chuyển, và không được chia sẻ giữa các luồng.
+\item Mẫu được lưu dạng hex (mỗi dòng một mẫu) nên chứa được cả ký tự xuống dòng và byte không phải UTF-8.
+\end{itemize}
+
+\section{Chương trình đo hiệu năng}
+\begin{itemize}
+\item Thời gian đo bằng \ma{std::chrono::steady_clock}, đồng hồ đơn điệu không bị ảnh hưởng khi đổi giờ hệ thống.
+\item Mỗi hàm tìm kiếm có thể tự báo thời gian xây LPS, tìm và gộp qua cấu trúc \ma{SearchTimings}.
+\item Bộ nhớ đỉnh lấy từ \ma{PeakWorkingSetSize} của Windows.
+\item Dãy vị trí được băm bằng FNV-1a để so nhanh giữa các lượt; lượt đầu được so từng vị trí với đáp án.
+\item Kết quả ghi ra CSV, sau đó \maurl{scripts/plot_results.py} tính trung vị, speedup, efficiency và vẽ biểu đồ.
+\end{itemize}

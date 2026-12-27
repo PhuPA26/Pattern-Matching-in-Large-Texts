@@ -1,0 +1,77 @@
+\chapter{Cài đặt}
+
+\section{Công nghệ và cấu trúc mã nguồn}
+Chương trình viết bằng C++ với OpenMP, biên dịch bằng MinGW-w64 GCC qua CMake trên Windows; biểu đồ vẽ bằng Python (matplotlib).
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3\linewidth}|>{\raggedright\arraybackslash}p{0.62\linewidth}|}
+\toprule
+\textbf{Thành phần} & \textbf{Nội dung} \\ \midrule\endhead
+\maurl{include/} & Giao diện các mô-đun đã thống nhất \\ \midrule
+\maurl{src/search/} & KMP tuần tự, song song trên RAM, song song đọc theo khối \\ \midrule
+\maurl{src/vector/} & Tích vô hướng tuần tự và song song \\ \midrule
+\maurl{src/io/} & Đọc toàn bộ và đọc theo vùng (offset 64-bit, tên tệp Unicode) \\ \midrule
+\maurl{src/benchmark/} & Đo nhiều lượt, đối chiếu đáp án, ghi CSV, đo bộ nhớ đỉnh \\ \midrule
+\maurl{tests/} & Bốn chương trình kiểm thử \\ \midrule
+\maurl{scripts/} & Tải dữ liệu, biên dịch, kiểm thử, benchmark, vẽ biểu đồ \\
+\bottomrule
+\caption{Cấu trúc kho mã nguồn}
+\end{longtable}
+
+\section{Vòng quét KMP dùng chung}
+Cả ba phiên bản gọi cùng một hàm \ma{kmpScan} trong \maurl{include/search/KMPCore.h}. Tham số \ma{ownEnd} giới hạn vị trí bắt đầu được giữ, \ma{base} đổi vị trí trong bộ đệm thành vị trí trong tệp.
+
+\begin{lstlisting}[caption={Vòng quét KMP có dừng sớm}]
+size_t j = 0;
+for (size_t i = begin; i < end; ++i) {
+    if (i - j >= ownEnd) break;              // dung som
+    while (j > 0 && text[i] != pattern[j])
+        j = static_cast<size_t>(lps[j - 1]);
+    if (text[i] == pattern[j]) ++j;
+    if (j == m) {                            // khop du m ky tu
+        const size_t start = i + 1 - m;
+        if (start < ownEnd) out.push_back(base + start);
+        j = static_cast<size_t>(lps[j - 1]); // giu khop chong lan
+    }
+}
+\end{lstlisting}
+
+\Needspace{26\baselineskip}
+\section{KMP song song trên RAM}
+\begin{lstlisting}[caption={Phần lõi của searchKMPParallel}]
+std::vector<std::vector<size_t>> parts(threads);  // ket qua rieng moi luong
+#pragma omp parallel num_threads(threads)
+{
+    std::vector<size_t>& local = parts[omp_get_thread_num()];
+#pragma omp for schedule(static)
+    for (size_t c = 0; c < numChunks; ++c) {
+        const size_t start = c * chunkSize;
+        const size_t end = start + std::min(chunkSize, totalPositions - start);
+        const size_t scanEnd = std::min(end + m - 1, n);  // overlap M - 1
+        kmpScan(text.data(), start, scanEnd, end, 0, pattern, lps, local);
+    }
+}
+for (const auto& p : parts)                       // noi theo thu tu luong
+    result.insert(result.end(), p.begin(), p.end());
+\end{lstlisting}
+Biến \ma{end} được tính bằng \ma{start + min(chunkSize, totalPositions - start)} để không tràn số khi người dùng truyền kích thước khối rất lớn.
+
+\section{KMP đọc theo khối}
+Mỗi luồng tạo một \ma{FileRangeReader} riêng (handle tệp riêng nên vị trí đọc không bị luồng khác thay đổi) và một bộ đệm dùng lại giữa các khối. Với mỗi khối, luồng gọi \ma{readAt(start, want, buffer)} rồi chạy \ma{kmpScan} trên bộ đệm với \ma{base = start}.
+
+Ngoại lệ không được thoát khỏi vùng song song OpenMP (chương trình sẽ bị \ma{std::terminate}). Vì vậy mỗi luồng tự bắt lỗi, ghi lỗi đầu tiên trong \texttt{\#pragma omp critical}, bỏ qua các khối còn lại bằng \ma{continue}, và luồng chính ném lại lỗi sau vùng song song.
+
+\input{chuong/bs-caidat}
+
+\section{Tích vô hướng}
+\begin{lstlisting}[caption={Tích vô hướng song song}]
+double sum = 0.0;
+#pragma omp parallel for schedule(static) reduction(+ : sum)
+for (long long i = 0; i < n; ++i)
+    sum += a[i] * b[i];
+\end{lstlisting}
+Không dùng \ma{atomic} hay \ma{critical} trong vòng lặp vì sẽ tuần tự hóa phép cộng. Phép cộng số thực không có tính kết hợp nên kết quả song song có thể lệch vài bit cuối so với bản tuần tự.
+
+\section{Độ phức tạp}
+Bản song song trên RAM có thời gian
+\[ T_p = O\!\left(M + \frac{N + K(M-1)}{p} + R_k\right), \]
+trong đó $O(M)$ là xây bảng LPS và $O(R_k)$ là bước nối kết quả tuần tự.

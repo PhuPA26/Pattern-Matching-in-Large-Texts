@@ -1,0 +1,49 @@
+\chapter{Kiểm thử và kiểm chứng}
+
+\section{Bộ kiểm thử}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3\linewidth}|>{\raggedright\arraybackslash}p{0.62\linewidth}|}
+\toprule
+\textbf{Chương trình} & \textbf{Nội dung} \\ \midrule\endhead
+\maurl{test_file_reader} & Đọc toàn bộ và theo vùng, cắt ở cuối tệp, giữ nguyên CRLF và byte 0, nhiều luồng đọc đồng thời, tên tệp tiếng Việt \\ \midrule
+\maurl{test_search_correctness} & Ba bản KMP so với ca viết tay, bộ ca cố định và 600 chuỗi ngẫu nhiên, đối chiếu tìm vét cạn; kích thước khối quanh $M$ để ép mẫu cắt qua ranh giới; 1--8 luồng \\ \midrule
+\maurl{test_dot_product} & Kết quả chính xác với số nguyên, sai số tương đối $\le 10^{-9}$ với số thực, 1--12 luồng \\ \midrule
+\maurl{test_race_condition} & Chạy lặp tới 64 luồng (256 luồng cho ca ít khối), dữ liệu khớp dày đặc, so chính xác với bản tuần tự \\
+\bottomrule
+\caption{Các chương trình kiểm thử}
+\end{longtable}
+
+Cả bốn chương trình đều qua. Số kiểm tra in ra lần lượt là 74, 30\,117, 30 và 2401.
+
+\input{chuong/bs-kiemthu}
+
+\section{Phân tích race condition}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.34\linewidth}|>{\raggedright\arraybackslash}p{0.58\linewidth}|}
+\toprule
+\textbf{Dữ liệu} & \textbf{Cách bảo đảm an toàn} \\ \midrule\endhead
+\ma{text}, \ma{pattern}, \ma{lps}, \ma{A}, \ma{B} & Chỉ đọc trong vùng song song \\ \midrule
+\ma{parts[tid]} & Cấp phát đủ phần tử trước vùng song song, mỗi luồng chỉ ghi phần tử của mình \\ \midrule
+\ma{reader}, \ma{buffer} & Khai báo trong vùng song song, riêng từng luồng \\ \midrule
+\ma{failed}, \ma{errorMessage} & Chỉ ghi trong \ma{critical} \\ \midrule
+\ma{sum} & \ma{reduction} \\
+\bottomrule
+\caption{Phân loại dữ liệu trong các vùng song song}
+\end{longtable}
+Barrier ngầm ở cuối vùng song song bảo đảm mọi luồng đã ghi xong trước khi luồng chính nối kết quả. Các đối tượng vector trong \ma{parts} nằm sát nhau nên có thể xảy ra \emph{false sharing} khi số lần khớp rất lớn; kết quả vẫn đúng, chỉ chậm hơn.
+
+\section{Cài lỗi có chủ đích}
+Để chứng minh bộ kiểm thử đủ nhạy, script \maurl{scripts/run_race_mutants.ps1} sửa một dòng trong bản sao của mã rồi chạy lại kiểm thử. Cả 4 đột biến đều bị phát hiện.
+
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{0.52\linewidth}|>{\raggedright\arraybackslash}p{0.33\linewidth}|}
+\toprule
+\textbf{\#} & \textbf{Đột biến} & \textbf{Loại lỗi} \\ \midrule\endhead
+M1 & Mọi luồng ghi vào chung \ma{parts[0]} & Data race trên vector \\ \midrule
+M2 & Đổi \ma{schedule(static)} thành \ma{schedule(dynamic)} & Sai thứ tự kết quả \\ \midrule
+M3 & Khai báo bộ đệm \ma{static}, dùng chung & Data race trên bộ đệm \\ \midrule
+M4 & Bỏ \ma{reduction}, để \ma{sum} dùng chung & Mất phép cộng \\
+\bottomrule
+\caption{Các đột biến dùng để kiểm tra bộ kiểm thử}
+\end{longtable}
+Kiểm thử stress chỉ giảm rủi ro chứ không chứng minh tuyệt đối không có race; lập luận chính vẫn là bảng phân loại dữ liệu ở trên. Nhóm chưa chạy công cụ ThreadSanitizer.
+
+\section{Đối chiếu trong lúc đo}
+Lượt khởi động của cả 218 cấu hình được so với đáp án tạo độc lập (\maurl{data/ground_truth}); 1\,090 lượt đo sau đó được so mã băm vị trí với lượt đầu. Không cấu hình nào sai.

@@ -43,6 +43,18 @@
 - Kiểm chứng: Khi phát triển, AI build bằng g++ trực tiếp (máy chưa có CMake) trên một máy khác máy thực nghiệm; `test_search_correctness`, `test_dot_product`, `test_race_condition` đều qua; 4/4 đột biến trong `run_race_mutants.ps1` bị phát hiện. Các kết quả này KHÔNG đưa vào báo cáo; nhóm chạy lại trên máy ghi trong `results/environment.md`. (Bổ sung phần nhóm tự kiểm tra.)
 - Commit/issue liên quan: 5fc74ea, 0c0069f, (điền commit tài liệu)
 
+### 4
+- Thời gian: 27/12/2026
+- Người sử dụng: (điền tên)
+- Công cụ/mô hình: Claude Code (Claude Sonnet 5.6)
+- Mục đích: Rà soát và sửa báo cáo theo yêu cầu đồ án.
+- Prompt hoặc tóm tắt prompt: "Dựa vào file yêu cầu sửa lại báo cáo" (kèm tệp đề bài).
+- Kết quả: Thêm bảng thời gian theo phạm vi, bảng độ phân tán và efficiency của tích vô hướng, thư viện và phiên bản, nguồn và giấy phép, bảng đối chiếu yêu cầu trong `docs/bao-cao`.
+- Phần đã sử dụng: (điền)
+- Chỉnh sửa của nhóm: (điền)
+- Kiểm chứng: Bảng số sinh bằng script từ `results/summary_*.csv`. (Bổ sung phần nhóm tự kiểm tra.)
+- Commit/issue liên quan: (điền)
+
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
 Không có số liệu, biểu đồ hay log thực nghiệm nào do AI tạo ra; mọi số liệu trong báo cáo
