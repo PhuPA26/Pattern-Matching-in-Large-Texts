@@ -1,12 +1,13 @@
 \subsection{Xây dựng bảng LPS}
-Bảng LPS được tính bằng chính ý tưởng của KMP: khớp mẫu với bản thân nó. Biến \ma{len} là độ dài tiền tố đồng thời là hậu tố đang có. Khi không kéo dài được, thuật toán lùi về \ma{lps[len - 1]} thay vì bắt đầu lại từ 0.
+Bảng LPS được tính bằng chính ý tưởng của KMP: khớp mẫu với bản thân nó (\dm{lps}). Biến \ma{len} là độ dài tiền tố đồng thời là hậu tố đang có. Khi không kéo dài được, thuật toán lùi về \ma{lps[len - 1]} thay vì bắt đầu lại từ 0.
 
-\begin{lstlisting}[caption={Hàm buildLPS}]
+\needspace{11\baselineskip}
+\begin{lstlisting}[caption={Hàm buildLPS (src/search/KMPSequential.cpp)},label={ma:lps}]
 std::vector<int> lps(m, 0);
-int len = 0;
+int len = 0;                              // độ dài tiền tố = hậu tố hiện có
 for (int i = 1; i < m; ++i) {
     while (len > 0 && pattern[i] != pattern[len])
-        len = lps[len - 1];
+        len = lps[len - 1];               // lùi về tiền tố ngắn hơn
     if (pattern[i] == pattern[len]) ++len;
     lps[i] = len;
 }
@@ -16,30 +17,37 @@ for (int i = 1; i < m; ++i) {
 Trong vòng quét, mỗi bước của văn bản tăng $j$ nhiều nhất 1, nên tổng số lần tăng không quá $N$. Mỗi lần thực hiện $j \gets \mathrm{lps}[j-1]$ làm $j$ giảm ít nhất 1, và $j$ không âm, nên tổng số lần lùi cũng không quá $N$. Vì vậy thời gian quét là $O(N)$ dù có vòng \ma{while} lồng bên trong. Lập luận tương tự cho hàm xây bảng cho $O(M)$. Bộ nhớ phụ chỉ là bảng LPS, $O(M)$.
 
 \subsection{Ví dụ thực hiện}
-Tìm $P$ = \ma{ABA} (bảng LPS là 0, 0, 1) trong $T$ = \ma{ABABABA}:
-\begin{table}[H]\centering
-\begin{tabular}{|c|c|c|l|}
-\hline
-$i$ & $T[i]$ & $j$ sau bước & Sự kiện \\ \hline
+\Tb{vidukmp} ghi từng bước khi tìm $P$ = \ma{ABA} (bảng LPS là 0, 0, 1) trong $T$ = \ma{ABABABA}.
+
+\begin{table}[!htbp]
+\caption{Diễn biến của KMP trên ví dụ có khớp chồng lấn}\label{tab:vidukmp}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccl@{}}
+\toprule
+$i$ & $T[i]$ & $j$ sau bước & Sự kiện\\ \midrule
 0 & A & 1 & \\
 1 & B & 2 & \\
-2 & A & 3 $\to$ 1 & khớp tại vị trí 0 \\
+2 & A & $3 \to 1$ & khớp tại vị trí 0\\
 3 & B & 2 & \\
-4 & A & 3 $\to$ 1 & khớp tại vị trí 2 \\
+4 & A & $3 \to 1$ & khớp tại vị trí 2\\
 5 & B & 2 & \\
-6 & A & 3 $\to$ 1 & khớp tại vị trí 4 \\ \hline
-\end{tabular}
-\caption{Diễn biến của KMP trên ví dụ có khớp chồng lấn}
+6 & A & $3 \to 1$ & khớp tại vị trí 4\\
+\bottomrule
+\end{tabular*}
 \end{table}
 
 \subsection{So sánh các thuật toán}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.19\linewidth}|>{\raggedright\arraybackslash}p{0.21\linewidth}|>{\raggedright\arraybackslash}p{0.21\linewidth}|>{\raggedright\arraybackslash}p{0.29\linewidth}|}
+Hai thuật toán khác đề bài gợi ý là Rabin–Karp \parencite{karp1987}, so bằng hàm băm, và Aho–Corasick \parencite{aho1975}, tìm nhiều mẫu trong một lần quét. Theo \tb{thuattoan}, KMP có thời gian tuyến tính cả trong trường hợp xấu và trạng thái chỉ gồm một số nguyên, nên dễ khởi động lại ở đầu mỗi khối. Đó là lý do nhóm chọn KMP.
+
+\begin{table}[!htbp]
+\caption{So sánh các thuật toán tìm kiếm chuỗi}\label{tab:thuattoan}
+\small\begin{tabularx}{\linewidth}{@{}L{2.5cm}L{4.4cm}L{3.1cm}Y@{}}
 \toprule
-\textbf{Thuật toán} & \textbf{Trường hợp xấu} & \textbf{Trạng thái} & \textbf{Đặc điểm} \\ \midrule\endhead
-Vét cạn & $O(NM)$ & Không & Dễ song song, dùng làm đáp án đối chiếu \\ \midrule
-KMP & $O(N+M)$ & Một số nguyên $j$ & Con trỏ văn bản không lùi \\ \midrule
-Rabin--Karp & $O(NM)$, kỳ vọng $O(N+M)$ & Giá trị băm & Phải so lại byte khi trùng băm \\ \midrule
-Aho--Corasick & $O(N + \text{tổng độ dài mẫu} + \text{số khớp})$ & Trạng thái ô-tô-mát & Nhiều mẫu trong một lần quét \\
+Thuật toán & Trường hợp xấu & Trạng thái & Đặc điểm\\ \midrule
+Vét cạn & $O(NM)$ & Không & Dễ song song; dùng làm đáp án đối chiếu\\ \addlinespace
+KMP & $O(N+M)$ & Một số nguyên $j$ & Con trỏ văn bản không lùi\\ \addlinespace
+Rabin–Karp & $O(NM)$, kỳ vọng $O(N+M)$ & Giá trị băm & Phải so lại byte khi trùng băm\\ \addlinespace
+Aho–Corasick & $O(N + \sum M_i + R_k)$ & Trạng thái ô-tô-mát & Nhiều mẫu trong một lần quét\\
 \bottomrule
-\caption{So sánh các thuật toán tìm kiếm chuỗi}
-\end{longtable}
+\end{tabularx}
+\ghichu{$\sum M_i$ là tổng độ dài các mẫu, $R_k$ là số lần khớp.}
+\end{table}

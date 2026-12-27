@@ -1,102 +1,160 @@
-\chapter{Thiết kế song song}
+\chapter{Thiết kế song song}\label{ch:thietke}
 
 \section{Khó khăn khi song song hóa KMP}
-Trạng thái $j$ tại vị trí $i$ phụ thuộc vào toàn bộ phần văn bản đứng trước $i$, tạo thành một chuỗi phụ thuộc tuần tự. Nếu cắt văn bản thành các đoạn rồi quét độc lập với $j=0$, các lần khớp nằm vắt qua ranh giới sẽ bị bỏ sót. Cách giải quyết: mỗi khối khởi động lại KMP với $j=0$, quét thêm một vùng chồng lấn $M-1$ byte, và chỉ sở hữu một dải vị trí bắt đầu.
+Trạng thái $j$ tại vị trí $i$ phụ thuộc vào toàn bộ phần văn bản đứng trước $i$, tạo thành một chuỗi phụ thuộc tuần tự. Nếu cắt văn bản thành các đoạn rồi quét độc lập với $j=0$, các lần khớp nằm vắt qua ranh giới sẽ bị bỏ sót. Cách giải quyết của nhóm: mỗi khối khởi động lại KMP với $j=0$, quét thêm một vùng chồng lấn $M-1$ byte, và chỉ sở hữu một dải vị trí bắt đầu.
 
-Ký hiệu: $p$ là số luồng, $C$ là số vị trí bắt đầu mỗi khối sở hữu (\ma{chunkSize}), $K = \lceil (N-M+1)/C \rceil$ là số khối, $R_k$ là số lần khớp.
+Gọi $C$ là số vị trí bắt đầu mỗi khối sở hữu (tham số \ma{chunkSize}). Số khối là
+\begin{equation}\label{ct:sokhoi}
+K = \left\lceil \frac{N-M+1}{C} \right\rceil .
+\end{equation}
 
-\section{PCAM cho KMP}
+\section{Thiết kế KMP theo PCAM}\label{muc:pcam}
+\Hinhs{pcam} tóm tắt bốn bước; các mục con giải thích từng lựa chọn.
+
+\begin{figure}[!htbp]
+\caption{Bốn bước PCAM áp dụng cho KMP}\label{hinh:pcam}
+\centering
+\begin{tikzpicture}[node distance=5mm]
+  \node[hop,text width=3.15cm,minimum height=3.1cm] (p) {\textbf{Phân hoạch}\\[3pt] $N-M+1$ tác vụ,\\ mỗi tác vụ $\tau_q$ kiểm tra một vị trí bắt đầu $q$};
+  \node[hop,text width=3.15cm,minimum height=3.1cm,right=of p] (c) {\textbf{Giao tiếp}\\[3pt] Đọc chung $M-1$ byte kế tiếp;\\ gom kết quả một lần ở cuối};
+  \node[hop,text width=3.15cm,minimum height=3.1cm,right=of c] (a) {\textbf{Gộp nhóm}\\[3pt] $C$ vị trí liên tiếp thành một khối;\\ còn $K$ khối};
+  \node[hop,text width=3.15cm,minimum height=3.1cm,right=of a] (m) {\textbf{Ánh xạ}\\[3pt] $\min(p,K)$ luồng,\\ mỗi luồng một dải khối liên tiếp\\ (\ma{schedule(static)})};
+  \draw[mui] (p)--(c); \draw[mui] (c)--(a); \draw[mui] (a)--(m);
+\end{tikzpicture}
+\end{figure}
+
 \subsection{Phân hoạch}
-Nhóm phân rã miền dữ liệu theo \textbf{vị trí bắt đầu khớp}. Tác vụ nhỏ nhất $\tau_q$ kiểm tra xem có lần khớp bắt đầu tại $q$ không, $q = 0,\dots,N-M$, chỉ đọc $T[q..q+M)$. Chia theo vị trí bắt đầu (không chia theo byte) thì mỗi lần khớp có đúng một chủ sở hữu, nên không bị đếm hai lần. Phân rã chức năng không phù hợp vì chỉ có một chuỗi xử lý.
+Nhóm phân rã miền dữ liệu theo \emph{vị trí bắt đầu khớp}. Tác vụ nhỏ nhất $\tau_q$ kiểm tra xem có lần khớp bắt đầu tại $q$ không, với $q = 0,\dots,N-M$, và chỉ đọc $T[q..q+M)$. Vì chia theo vị trí bắt đầu chứ không theo byte, mỗi lần khớp có đúng một chủ sở hữu nên không bị đếm hai lần. Phân rã chức năng không phù hợp vì bài toán chỉ có một chuỗi xử lý.
 
 \subsection{Giao tiếp}
 \begin{itemize}
 \item \textbf{Cục bộ:} $\tau_q$ cần $M-1$ byte phía sau. Trên bộ nhớ chia sẻ đây chỉ là đọc chung, không cần khóa. Bản đọc theo khối phải đọc lại phần này từ tệp.
 \item \textbf{Toàn cục:} một lần gom kết quả ở cuối.
-\item Giao tiếp tĩnh, có cấu trúc, chỉ cần một điểm đồng bộ là barrier cuối vùng song song.
 \end{itemize}
+Giao tiếp là tĩnh và có cấu trúc, chỉ cần một điểm đồng bộ là barrier cuối vùng song song.
 
 \subsection{Gộp nhóm}
-Kiểm tra riêng từng vị trí tốn tổng cộng $O(NM)$, mất ưu thế của KMP, nên nhóm gộp $C$ vị trí liên tiếp thành một khối. Khối $c$ sở hữu $[L,R)$ với $L = cC$, $R = \min(L+C,\, N-M+1)$, và quét $T[L..E)$ với $E = \min(N,\, R+M-1)$. Tổng số byte phải quét là
-\[ W(C) \le (N-M+1) + K(M-1), \]
-tức phần việc thừa không quá khoảng $(M-1)/C$. Với $C = 1$~MiB và $M = 20$, tỉ lệ này dưới $0{,}002\%$. Chọn $C$ quá nhỏ làm tăng chi phí chia việc và số lần đọc tệp; chọn $C$ quá lớn làm $K < p$ và có luồng không có việc.
+Kiểm tra riêng từng vị trí tốn tổng cộng $O(NM)$, mất ưu thế của KMP, nên nhóm gộp $C$ vị trí liên tiếp thành một khối. Khối $c$ sở hữu $[L,R)$ và quét $T[L..E)$, trong đó
+\begin{equation}\label{ct:khoi}
+L = cC, \qquad R = \min(L+C,\; N-M+1), \qquad E = \min(N,\; R+M-1).
+\end{equation}
+Tổng số byte phải quét là
+\begin{equation}\label{ct:viecthua}
+W(C) \le (N-M+1) + K(M-1),
+\end{equation}
+tức phần việc thừa không quá khoảng $(M-1)/C$. Với $C = 1$~MiB và $M = 20$, tỉ lệ này dưới 0,002\%. Chọn $C$ quá nhỏ làm tăng chi phí chia việc và số lần đọc tệp; chọn $C$ quá lớn làm $K < p$ và có luồng không có việc.
 
 \subsection{Ánh xạ}
-$K$ khối được giao cho $\min(p,K)$ luồng bằng \ma{schedule(static)}:
+$K$ khối được giao cho $\min(p,K)$ luồng bằng \ma{schedule(static)}, vì ba lý do:
 \begin{itemize}
 \item Chi phí KMP mỗi byte gần như không đổi nên các dải bằng nhau cho tải gần đều.
 \item Dải của luồng $t$ nằm trước dải của luồng $t+1$, nên chỉ cần nối kết quả theo thứ tự luồng là được dãy tăng dần, không phải sắp xếp.
 \item Mỗi luồng truy cập một vùng nhớ liền mạch, thuận cho cơ chế đọc trước của cache.
 \end{itemize}
-Hạn chế: trên CPU lai gồm nhân hiệu năng và nhân tiết kiệm điện, việc chia đều khiến luồng trên nhân chậm về đích muộn.
+Điểm yếu nằm ở CPU lai: chia đều số khối khiến luồng chạy trên lõi yếu về đích muộn. \Ch{thucnghiem} phân tích ảnh hưởng này.
 
-\section{Tính đúng của cách chia khối}
-\begin{bode}[Không bỏ sót]
+\section{Tính đúng của cách chia khối}\label{muc:tinhdung}
+\begin{bode}[Không bỏ sót]\label{bd:khongsot}
 Nếu có lần khớp tại $q \in [L,R)$ thì $T[q..q+M)$ nằm trọn trong $T[L..E)$.
 \end{bode}
 \begin{proof}
-$q + M \le R - 1 + M$, nên $q+M \le R+M-1$. Mặt khác $q \le N-M$ nên $q+M \le N$. Vậy $q+M \le E$, và KMP bắt đầu tại $L$ với $j=0$ tìm được mọi lần khớp nằm trọn trong đoạn quét.
+Vì $q \le R-1$ nên $q+M \le R+M-1$. Mặt khác $q \le N-M$ nên $q+M \le N$. Vậy $q+M \le E$, và KMP bắt đầu tại $L$ với $j=0$ tìm được mọi lần khớp nằm trọn trong đoạn quét.
 \end{proof}
 
-\begin{bode}[Không đếm trùng]
+\begin{bode}[Không đếm trùng]\label{bd:khongtrung}
 Mỗi lần khớp được ghi đúng một lần.
 \end{bode}
 \begin{proof}
 Các dải $[L,R)$ rời nhau và phủ hết $[0, N-M+1)$, mỗi khối chỉ giữ lần khớp bắt đầu trong dải của mình.
 \end{proof}
 
-\begin{bode}[Dừng sớm an toàn]
+\begin{bode}[Dừng sớm an toàn]\label{bd:dungsom}
 Khi $i - j \ge R$, khối có thể dừng quét mà không mất kết quả.
 \end{bode}
 \begin{proof}
 Sau khi xử lý $T[L..i)$, $j$ là độ dài tiền tố dài nhất (ngắn hơn $M$) của $P$ đồng thời là hậu tố của $T[L..i)$. Một lần khớp chưa hoàn thành bắt đầu tại $q < i$ thì $T[q..i)$ là tiền tố của $P$, nên $i-q \le j$, tức $q \ge i-j$. Nếu $q \ge i$ thì hiển nhiên $q \ge i-j$. Vậy mọi lần khớp tìm thấy về sau đều bắt đầu tại vị trí $\ge i-j \ge R$, không thuộc khối này.
 \end{proof}
 
-Từ ba bổ đề, bản song song cho đúng kết quả của bản tuần tự với mọi $C \ge 1$ (kể cả $C < M$) và mọi $p \ge 1$.
+Từ \bd{khongsot}, \bd{khongtrung} và \bd{dungsom}, bản song song cho đúng kết quả của bản tuần tự với mọi $C \ge 1$ (kể cả $C < M$) và mọi $p \ge 1$.
 
-\section{Ví dụ}
-Với $N=20$, $M=3$, $C=5$ có 18 vị trí bắt đầu và $K=4$ khối.
+\subsection{Ví dụ chia khối}
+Với $N=20$, $M=3$, $C=5$ có 18 vị trí bắt đầu và $K=4$ khối. \Hinhs{chiakhoi} vẽ phần sở hữu và phần chồng lấn của từng khối; \tb{chiakhoi} ghi các chỉ số.
 
-\begin{figure}[!htbp]\centering
-\begin{tikzpicture}[x=0.66cm,y=0.6cm,font=\footnotesize]
-  \foreach \i in {0,...,19}{\draw[gray!60] (\i,0) rectangle +(1,0.8); \node[gray] at (\i+0.5,0.4) {\i};}
-  \foreach \L/\R/\E/\y/\col in {0/5/7/1.3/mau, 5/10/12/2.3/mau, 10/15/17/1.3/orange, 15/18/20/2.3/orange}{
-    \fill[\col!70] (\L,\y) rectangle (\R,\y+0.7);
-    \fill[\col!20] (\R,\y) rectangle (\E,\y+0.7);
-    \draw[\col] (\L,\y) rectangle (\E,\y+0.7);
-    \node[white,font=\footnotesize\bfseries] at ({(\L+\R)/2},\y+0.35) {$[\L,\R)$};}
-  \draw[red,thick,dashed] (18,-0.3) -- (18,3.4) node[above] {$N-M+1$};
+\begin{figure}[!htbp]
+\caption{Phần sở hữu và phần chồng lấn của bốn khối}\label{hinh:chiakhoi}
+\centering
+\begin{tikzpicture}[x=0.74cm,y=0.64cm,font=\footnotesize]
+  \foreach \i in {0,...,19}{\draw[black!30] (\i,0) rectangle +(1,0.8); \node[black!60] at (\i+0.5,0.4) {\i};}
+  \foreach \L/\R/\E/\y/\col in {0/5/7/1.3/chinh, 5/10/12/2.3/chinh, 10/15/17/1.3/cam, 15/18/20/2.3/cam}{
+    \fill[\col!85] (\L,\y) rectangle (\R,\y+0.75);
+    \fill[\col!20] (\R,\y) rectangle (\E,\y+0.75);
+    \draw[\col] (\L,\y) rectangle (\E,\y+0.75);
+    \node[white,font=\footnotesize\bfseries] at ({(\L+\R)/2},\y+0.37) {$[\L,\R)$};}
+  \draw[vien,thick,dashed] (18,-0.3) -- (18,3.5) node[above] {$N-M+1$};
 \end{tikzpicture}
-\caption{Phần sở hữu (đậm) và phần chồng lấn (nhạt); màu cho biết luồng thực hiện khi $p=2$}
+\ghichu{Phần đậm là dải sở hữu $[L,R)$, phần nhạt là vùng chồng lấn. Khi $p=2$, luồng 0 xử lý hai khối xanh, luồng 1 xử lý hai khối cam.}
 \end{figure}
 
-\begin{table}[H]\centering
-\begin{tabular}{|c|c|c|c|}
-\hline
-Khối & Sở hữu $[L,R)$ & Quét $[L,E)$ & Luồng \\ \hline
-0 & $[0,5)$ & $[0,7)$ & 0 \\ \hline
-1 & $[5,10)$ & $[5,12)$ & 0 \\ \hline
-2 & $[10,15)$ & $[10,17)$ & 1 \\ \hline
-3 & $[15,18)$ & $[15,20)$ & 1 \\
-\hline
-\end{tabular}
-\caption{Phân khối trong ví dụ}
+\begin{table}[!htbp]
+\caption{Chỉ số của từng khối khi $N=20$, $M=3$, $C=5$, $p=2$}\label{tab:chiakhoi}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+Khối & Sở hữu $[L,R)$ & Quét $[L,E)$ & Luồng\\ \midrule
+0 & $[0,5)$ & $[0,7)$ & 0\\
+1 & $[5,10)$ & $[5,12)$ & 0\\
+2 & $[10,15)$ & $[10,17)$ & 1\\
+3 & $[15,18)$ & $[15,20)$ & 1\\
+\bottomrule
+\end{tabular*}
 \end{table}
 
 \input{chuong/bs-thietke}
 
-\section{Bản đọc theo khối}
-Cách chia khối và ánh xạ giữ nguyên, chỉ khác là mỗi luồng đọc $T[L..E)$ từ tệp ngay trước khi quét.
+\section{Bản đọc theo khối}\label{muc:stream}
+Bản \ma{stream} giữ nguyên cách chia khối và ánh xạ, nhưng mỗi luồng tự đọc $T[L..E)$ ngay trước khi quét. \Hinhs{luongdulieu} đặt hai bản cạnh nhau: bản \ma{par} phải đọc xong cả tệp rồi các luồng mới bắt đầu, còn ở bản \ma{stream} việc đọc cũng được chia cho các luồng (xem thêm \tb{haibanl}).
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.2\linewidth}|>{\raggedright\arraybackslash}p{0.33\linewidth}|>{\raggedright\arraybackslash}p{0.37\linewidth}|}
+\begin{figure}[!htbp]
+\caption{Trình tự đọc và tìm của hai bản song song (sơ đồ, không theo tỉ lệ)}\label{hinh:luongdulieu}
+\centering
+\begin{tikzpicture}[x=1cm,y=0.5cm,font=\footnotesize]
+  \node[anchor=west,font=\small\bfseries] at (0,4.9) {(a) par};
+  \fill[cam!75] (1.6,3.4) rectangle (5,4) node[midway,white] {đọc cả tệp};
+  \foreach \t in {0,1,2,3}{\node[anchor=west] at (0,{3.7-\t*0.8}) {luồng \t}; \fill[chinh!85] (5.05,{3.4-\t*0.8}) rectangle (7,{4-\t*0.8}) node[midway,white] {tìm};}
+  \fill[black!55] (7.05,3.4) rectangle (7.5,4) node[midway,white,font=\tiny] {gộp};
+  \begin{scope}[xshift=8.3cm]
+  \node[anchor=west,font=\small\bfseries] at (0,4.9) {(b) stream};
+  \foreach \t in {0,1,2,3}{\node[anchor=west] at (0,{3.7-\t*0.8}) {luồng \t};
+    \foreach \k in {0,1,2}{\fill[cam!75] ({1.6+\k*0.98},{3.4-\t*0.8}) rectangle +(0.3,0.6); \fill[chinh!85] ({1.92+\k*0.98},{3.4-\t*0.8}) rectangle +(0.62,0.6);}}
+  \fill[black!55] (4.6,3.4) rectangle (5.05,4) node[midway,white,font=\tiny] {gộp};
+  \end{scope}
+  \draw[mui] (1.6,0.3)--(7.6,0.3) node[midway,below] {thời gian};
+  \draw[mui] (9.9,0.3)--(13.6,0.3) node[midway,below] {thời gian};
+\end{tikzpicture}
+\ghichu{Màu cam là đọc tệp, màu xanh là tìm.}
+\end{figure}
+
+\begin{table}[!htbp]
+\caption{So sánh bản trên RAM với bản đọc theo khối}\label{tab:haibanl}
+\small\begin{tabularx}{\linewidth}{@{}L{3.3cm}YY@{}}
 \toprule
- & \textbf{Bản trên RAM} & \textbf{Bản đọc theo khối} \\ \midrule
-Bộ nhớ cho dữ liệu & $N$ byte & $p\,(C+M-1)$ byte \\ \midrule
-Đọc tệp & Tuần tự, trước khi tìm & Song song, xen kẽ với tìm \\ \midrule
-Việc thừa & Quét phần chồng lấn & Quét và đọc lại phần chồng lấn, một lần định vị và đọc mỗi khối \\
+ & \ma{par} (trên RAM) & \ma{stream} (theo khối)\\ \midrule
+Bộ nhớ cho dữ liệu & $N$ byte & $p\,(C+M-1)$ byte\\ \addlinespace
+Đọc tệp & Tuần tự, trước khi tìm & Song song, xen kẽ với tìm\\ \addlinespace
+Việc thừa & Quét phần chồng lấn & Quét và đọc lại phần chồng lấn; một lần định vị và đọc mỗi khối\\ \addlinespace
+Nhiều mẫu & Đọc tệp một lần & Đọc lại tệp cho từng mẫu\\
 \bottomrule
-\caption{So sánh hai cách đọc dữ liệu}
-\end{longtable}
+\end{tabularx}
+\end{table}
 
-\section{PCAM cho tích vô hướng}
-Cần tính $s = \sum_{i=0}^{n-1} A_i B_i$. Mỗi phép nhân là một tác vụ độc lập; giao tiếp toàn cục duy nhất là phép rút gọn (reduction); gộp $n/p$ phần tử liên tiếp cho mỗi luồng; ánh xạ tĩnh. Mỗi phần tử cần đọc 16 byte để làm 2 phép tính, tức $0{,}125$ FLOP/byte, nên dự đoán speedup sẽ bị chặn bởi băng thông bộ nhớ chứ không phải số lõi.
+\section{Thiết kế tích vô hướng theo PCAM}\label{muc:pcamdot}
+Bài chung A1 cần tính
+\begin{equation}\label{ct:dot}
+s = \sum_{i=0}^{n-1} A_i B_i .
+\end{equation}
+\begin{itemize}
+\item \textbf{Phân hoạch:} mỗi phép nhân $A_iB_i$ là một tác vụ độc lập.
+\item \textbf{Giao tiếp:} một phép rút gọn (reduction) toàn cục để cộng các tích.
+\item \textbf{Gộp nhóm:} mỗi luồng cộng khoảng $n/p$ phần tử liên tiếp vào tổng riêng.
+\item \textbf{Ánh xạ:} tĩnh, mỗi luồng một dải.
+\end{itemize}
+Mỗi phần tử cần đọc 16 byte để làm 2 phép tính, tức cường độ tính toán $I = 0{,}125$ FLOP/byte. Theo \ct{roofline}, nhóm dự đoán speedup sẽ bị chặn bởi băng thông bộ nhớ chứ không phải số lõi. Dự đoán này được kiểm tra ở \muc{tndot}.

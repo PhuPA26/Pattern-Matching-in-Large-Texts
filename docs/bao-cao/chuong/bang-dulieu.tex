@@ -1,0 +1,18 @@
+% Tệp sinh tự động bởi sinh_so_lieu.py, không sửa tay
+\begin{table}[!htbp]
+\caption{Ảnh hưởng của loại dữ liệu và số mẫu trên máy B}\label{tab:dulieu}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\ma{seq}} & \multicolumn{3}{c}{Speedup, 12 luồng} & \multicolumn{2}{c}{RAM đỉnh (MiB)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}
+Dữ liệu & Đọc (s) & Tìm (s) & $f$ & \ma{par}, tìm & \ma{par}, tổng & \ma{stream} & \ma{par} & \ma{stream} \\
+\midrule
+english, 1 mẫu & 0,088 & 0,612 & 0,12 & 7,30 & 4,00 & 7,48 & 236 & 49 \\
+english, 10 mẫu & 0,094 & 3,625 & 0,03 & 7,53 & 6,52 & 6,22 & 238 & 58 \\
+dna & 0,087 & 0,841 & 0,09 & 7,61 & 4,47 & 7,11 & 206 & 18 \\
+sources & 0,107 & 0,141 & 0,42 & 4,77 & 1,91 & 5,73 & 208 & 20 \\
+enwik9 & 0,566 & 1,393 & 0,28 & 10,77 & 3,18 & 10,72 & 964 & 21 \\
+\bottomrule
+\end{tabular*}
+\ghichu{$C = 1$~MiB; $f$ là tỉ lệ thời gian đọc tệp trong tổng thời gian của bản \ma{seq}.}
+\end{table}

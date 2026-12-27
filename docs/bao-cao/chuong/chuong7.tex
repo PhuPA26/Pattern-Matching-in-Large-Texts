@@ -1,28 +1,28 @@
-\chapter{Kết luận}
+\chapter{Kết luận}\label{ch:ketluan}
 
 \section{Kết quả đạt được}
 \begin{itemize}
-\item Ba phiên bản KMP trả về cùng một dãy vị trí trên cả 218 cấu hình đã đo. Cách chia theo vị trí bắt đầu, chồng lấn $M-1$ byte và dừng sớm được chứng minh đúng và được kiểm thử ép ranh giới.
-\item Bản đọc theo khối nhanh nhất: speedup 7,48 trên english 200 MiB và 10,72 trên enwik9 954 MiB với 12 luồng (con số sau được mốc tuần tự chậm làm tăng), chỉ dùng khoảng 18--58 MiB bộ nhớ đỉnh trên các tệp lớn.
-\item Bản trên RAM bị giới hạn bởi phần đọc tệp tuần tự đúng như định luật Amdahl: speedup tổng 4,0 trong khi phần tìm đạt 7,3.
-\item Kích thước khối phù hợp trên máy đo là 64 KiB--1 MiB, với điều kiện $K \ge p$.
-\item Tích vô hướng bị giới hạn bởi băng thông RAM, speedup không vượt quá 1,65.
+\item \textbf{Đúng.} Ba phiên bản KMP trả về cùng một dãy vị trí trên mọi cấu hình đã đo (164 trên máy A, 218 trên máy B). Cách chia theo vị trí bắt đầu, chồng lấn $M-1$ byte và dừng sớm được chứng minh và được kiểm thử ép ranh giới.
+\item \textbf{Nhanh nhất là bản đọc theo khối.} Trên máy A với english 200~MiB và 12 luồng, bản này nhanh hơn bản tuần tự 8,69 lần với $C = 256$~KiB. Bộ nhớ đỉnh khoảng 36–37~MiB, so với 236~MiB của bản trên RAM.
+\item \textbf{Bản trên RAM bị phần đọc tệp tuần tự giữ lại}, đúng như định luật Amdahl: speedup tổng 3,93 trong khi phần tìm đạt 7,22. Máy B cho kết quả tương tự (4,00 và 7,30).
+\item \textbf{Kích thước khối} phù hợp trên máy A là 256~KiB–1~MiB, với điều kiện $K \ge p$.
+\item \textbf{Tích vô hướng bị giới hạn bởi băng thông RAM}, speedup cao nhất 3,18 trên máy A và 1,65 trên máy B.
 \end{itemize}
 
 \section{Hạn chế}
 \begin{itemize}
-\item Đo trên một laptop, chế độ Balanced, cache nóng; chưa đo đọc đĩa lạnh.
-\item Số liệu chương 6 đo ngày 20/12/2026, trước khi thêm phần bắt ngoại lệ vào bản \ma{par} (25/12/2026); nhóm chưa đo lại với mã mới.
-\item Chỉ thay đổi số luồng, chưa thử nghiệm riêng theo số lõi (giới hạn affinity).
-\item Mỗi cấu hình chỉ có 5 lượt đo; enwik9 có độ phân tán lớn ở một số cấu hình.
-\item Không ghim luồng vào lõi nên chưa tách được ảnh hưởng của P-core và E-core.
+\item Số liệu đo ngày 20–23/12/2026, trước khi thêm phần bắt ngoại lệ vào bản \ma{par} (25/12/2026). Tính đúng của mã mới đã được kiểm thử lại, nhưng hiệu năng chưa được đo lại.
+\item Mọi phép đo đều là cache nóng, chế độ nguồn Balanced; chưa đo đọc đĩa lạnh.
+\item Chỉ thay đổi số luồng. Nhóm chưa ghim luồng vào lõi nên chưa đo riêng theo số lõi và chưa tách được ảnh hưởng của P-core và E-core.
+\item Máy A chỉ đo một loại dữ liệu và một mẫu; kết luận cho dữ liệu khác dựa trên máy B.
+\item Mỗi cấu hình chỉ có 5 lượt đo; tệp nhỏ và enwik9 có độ phân tán lớn ở một số cấu hình.
 \item Nhiều mẫu được xử lý bằng cách chạy KMP lần lượt từng mẫu.
 \end{itemize}
 
 \section{Hướng phát triển}
 \begin{itemize}
-\item Dùng Aho--Corasick \cite{aho1975} để tìm nhiều mẫu trong một lần quét.
-\item Thử \ma{schedule(dynamic)} và lưu kết quả theo khối để cân bằng tải trên CPU lai mà vẫn giữ thứ tự.
+\item Dùng thuật toán Aho–Corasick để tìm nhiều mẫu trong một lần quét.
+\item Thử \ma{schedule(dynamic)} và lưu kết quả theo khối để cân bằng tải trên CPU lai mà vẫn giữ thứ tự; ghim luồng để đo riêng từng loại lõi.
 \item Nối kết quả song song bằng tổng tiền tố số lần khớp.
 \item Ánh xạ tệp vào bộ nhớ để bỏ bước sao chép.
 \end{itemize}

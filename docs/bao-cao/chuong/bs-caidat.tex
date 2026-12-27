@@ -1,16 +1,20 @@
-\begin{lstlisting}[caption={Phần lõi của searchKMPStreaming}]
+\section{KMP đọc theo khối}
+Trong \dm{stream}, mỗi luồng tạo một \ma{FileRangeReader} riêng và một bộ đệm dùng lại giữa các khối. Vì mỗi luồng có handle tệp riêng nên vị trí đọc không bị luồng khác thay đổi. Với mỗi khối, luồng gọi \ma{readAt} rồi chạy \ma{kmpScan} trên bộ đệm với \ma{base = start}. Hàm kiểm tra số byte đọc được đúng bằng số byte cần, để không bỏ sót kết quả khi tệp bị thay đổi giữa chừng.
+
+\needspace{18\baselineskip}
+\begin{lstlisting}[caption={Phần lõi của searchKMPStreaming, rút gọn (src/search/KMPStreaming.cpp)},label={ma:stream}]
 #pragma omp parallel num_threads(threads)
 {
     std::vector<size_t>& local = parts[omp_get_thread_num()];
-    std::vector<char> buffer;               // dung lai giua cac khoi
-    std::optional<FileRangeReader> reader;  // handle tep rieng
+    std::vector<char> buffer;               // dùng lại giữa các khối
+    std::optional<FileRangeReader> reader;  // handle tệp riêng
     bool ok = true;
     try { reader.emplace(filename); }
     catch (const std::exception& e) { recordError(e.what()); ok = false; }
 #pragma omp for schedule(static)
     for (uint64_t c = 0; c < numChunks; ++c) {
-        if (!ok) continue;                  // khong duoc break
-        try {                               // tinh start, end, want
+        if (!ok) continue;
+        try {                               // start, end, want tính như bản trên RAM
             reader->readAt(start, want, buffer);
             kmpScan(buffer.data(), 0, buffer.size(), end - start,
                     start, pattern, lps, local);
@@ -19,11 +23,13 @@
 }
 \end{lstlisting}
 
+Hàm \ma{recordError} lưu thông báo lỗi đầu tiên trong vùng \ma{critical}; sau vùng song song, luồng chính ném lại dưới dạng \ma{std::runtime_error}.
+
 \section{Chương trình đo hiệu năng}
 \begin{itemize}
 \item Thời gian đo bằng \ma{std::chrono::steady_clock}, đồng hồ đơn điệu không bị ảnh hưởng khi đổi giờ hệ thống.
 \item Mỗi hàm tìm kiếm có thể tự báo thời gian xây LPS, tìm và gộp qua cấu trúc \ma{SearchTimings}.
 \item Bộ nhớ đỉnh lấy từ \ma{PeakWorkingSetSize} của Windows.
-\item Dãy vị trí được băm bằng FNV-1a để so nhanh giữa các lượt; lượt đầu được so từng vị trí với đáp án.
-\item Kết quả ghi ra CSV, sau đó \maurl{scripts/plot_results.py} tính trung vị, speedup, efficiency và vẽ biểu đồ.
+\item Dãy vị trí được băm bằng FNV-1a 64 bit để so nhanh giữa các lượt; khi có tệp đáp án, dãy vị trí được so từng phần tử.
+\item Kết quả ghi ra CSV, sau đó \maurl{scripts/plot_results.py} tính trung vị, độ phân tán, speedup, efficiency và vẽ biểu đồ.
 \end{itemize}

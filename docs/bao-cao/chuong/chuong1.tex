@@ -1,29 +1,32 @@
-\chapter{Giới thiệu đề tài}
+\chapter{Giới thiệu đề tài}\label{ch:gioithieu}
 
 \section{Bài toán}
-Cho văn bản $T$ dài $N$ byte và mẫu $P$ dài $M$ byte. Cần tìm \textbf{mọi} vị trí $q$, $0 \le q \le N-M$, sao cho $T[q..q+M) = P$. Đề bài mở rộng cho một hoặc nhiều mẫu trên tệp lớn.
-
-Quy ước đầu ra, áp dụng chung cho mọi phiên bản:
+Cho văn bản $T$ dài $N$ byte và mẫu $P$ dài $M$ byte. Cần tìm \emph{mọi} vị trí $q$ thỏa mãn
+\begin{equation}\label{ct:baitoan}
+0 \le q \le N-M \quad\text{và}\quad T[q\,..\,q+M) = P.
+\end{equation}
+Đề bài mở rộng cho một hoặc nhiều mẫu trên tệp lớn. Mọi phiên bản chương trình dùng chung các quy ước đầu ra sau:
 \begin{itemize}
 \item So khớp theo byte, phân biệt chữ hoa và chữ thường; vị trí tính từ 0.
 \item Kết quả sắp tăng dần và gồm cả các lần khớp chồng lấn, ví dụ \ma{ABA} trong \ma{ABABABA} cho các vị trí 0, 2, 4.
-\item Mẫu rỗng, số luồng nhỏ hơn 1 hoặc kích thước khối nhỏ hơn 1 là đầu vào không hợp lệ (ném \ma{invalid_argument}).
+\item Mẫu rỗng, số luồng nhỏ hơn 1 hoặc kích thước khối nhỏ hơn 1 là đầu vào không hợp lệ, hàm ném \ma{std::invalid_argument}.
 \end{itemize}
 
-\section{Yêu cầu và mục tiêu}
+\section{Mục tiêu và yêu cầu}
 \begin{enumerate}
 \item Cài đặt KMP tuần tự làm mốc so sánh.
 \item Song song hóa bằng OpenMP, xử lý đúng trường hợp mẫu nằm vắt qua ranh giới khối.
 \item So sánh hai cách đọc dữ liệu: nạp toàn bộ tệp vào RAM và đọc theo khối.
 \item Kiểm chứng kết quả đến từng vị trí, không chỉ số lần xuất hiện.
-\item Đo speedup, efficiency theo số luồng, kích thước khối và kích thước dữ liệu; giải thích các yếu tố giới hạn.
-\item Bài chung A1: tích vô hướng hai vector, bản tuần tự và song song.
+\item Đo speedup và efficiency theo cách cài đặt, số luồng, kích thước khối và kích thước dữ liệu; giải thích các yếu tố giới hạn.
+\item Làm bài chung A1: tích vô hướng hai vector, bản tuần tự và song song.
 \end{enumerate}
+Phần đối chiếu đầy đủ với yêu cầu của đồ án nằm ở cuối chương.
 
 \section{Phạm vi}
-Chương trình chạy trên một máy, mô hình bộ nhớ chia sẻ. Nhóm không xét tìm kiếm xấp xỉ, biểu thức chính quy, hay song song phân tán (MPI) và GPU. Với nhiều mẫu, chương trình chạy KMP lần lượt cho từng mẫu.
+Chương trình chạy trên một máy, mô hình bộ nhớ chia sẻ, chỉ dùng CPU. Nhóm không xét tìm kiếm xấp xỉ, biểu thức chính quy, song song phân tán (MPI) hay GPU. Với nhiều mẫu, chương trình chạy KMP lần lượt cho từng mẫu.
 
-\section{Cách tiếp cận}
-Nhóm thống nhất giao diện hàm trong thư mục \maurl{include/} trước, dùng các bản tạm (stub) để ba người làm song song, rồi thay dần bằng cài đặt thật. Bản tìm vét cạn chỉ dùng làm đáp án đối chiếu. Mã nguồn, dữ liệu mẫu, số liệu thô và biểu đồ được lưu trên kho GitHub \maurl{PhuPA26/Pattern-Matching-in-Large-Texts}.
+\section{Cách tổ chức công việc}
+Nhóm thống nhất giao diện hàm trong thư mục \maurl{include/} trước, dùng các bản tạm (stub) để ba người làm song song, rồi thay dần bằng cài đặt thật. Bản tìm vét cạn chỉ dùng làm đáp án đối chiếu. Mã nguồn, dữ liệu mẫu, số liệu thô và biểu đồ được lưu trên \href{\KhoMa}{kho GitHub của nhóm}.
 
 \input{chuong/bs-nguon}

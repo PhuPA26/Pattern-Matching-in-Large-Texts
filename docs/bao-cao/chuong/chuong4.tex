@@ -1,55 +1,82 @@
-\chapter{Cài đặt}
+\chapter{Cài đặt}\label{ch:caidat}
 
 \section{Công nghệ và cấu trúc mã nguồn}
-Chương trình viết bằng C++ với OpenMP, biên dịch bằng MinGW-w64 GCC qua CMake trên Windows; biểu đồ vẽ bằng Python (matplotlib).
+Chương trình viết bằng C++17 với OpenMP, biên dịch bằng MinGW-w64 GCC qua CMake trên Windows; biểu đồ vẽ bằng Python. \Tb{cautruc} mô tả các thư mục chính, \hinhs{kientruc} cho thấy các mô-đun gọi nhau thế nào.
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3\linewidth}|>{\raggedright\arraybackslash}p{0.62\linewidth}|}
+\begin{table}[!htbp]
+\caption{Cấu trúc kho mã nguồn}\label{tab:cautruc}
+\small\begin{tabularx}{\linewidth}{@{}L{3.6cm}Y@{}}
 \toprule
-\textbf{Thành phần} & \textbf{Nội dung} \\ \midrule\endhead
-\maurl{include/} & Giao diện các mô-đun đã thống nhất \\ \midrule
-\maurl{src/search/} & KMP tuần tự, song song trên RAM, song song đọc theo khối \\ \midrule
-\maurl{src/vector/} & Tích vô hướng tuần tự và song song \\ \midrule
-\maurl{src/io/} & Đọc toàn bộ và đọc theo vùng (offset 64-bit, tên tệp Unicode) \\ \midrule
-\maurl{src/benchmark/} & Đo nhiều lượt, đối chiếu đáp án, ghi CSV, đo bộ nhớ đỉnh \\ \midrule
-\maurl{tests/} & Bốn chương trình kiểm thử \\ \midrule
-\maurl{scripts/} & Tải dữ liệu, biên dịch, kiểm thử, benchmark, vẽ biểu đồ \\
+Thành phần & Nội dung\\ \midrule
+\maurl{include/} & Giao diện các mô-đun đã thống nhất\\
+\maurl{src/search/} & KMP tuần tự, song song trên RAM, song song đọc theo khối\\
+\maurl{src/vector/} & Tích vô hướng tuần tự và song song\\
+\maurl{src/io/} & Đọc toàn bộ và đọc theo vùng\\
+\maurl{src/benchmark/} & Đo nhiều lượt, đối chiếu đáp án, ghi CSV, đo bộ nhớ đỉnh\\
+\maurl{tests/} & Bốn chương trình kiểm thử\\
+\maurl{scripts/} & Tải dữ liệu, biên dịch, kiểm thử, benchmark, vẽ biểu đồ\\
+\maurl{data/}, \maurl{results/} & Mẫu, đáp án, dữ liệu mẫu nhỏ; số liệu thô và tổng hợp\\
 \bottomrule
-\caption{Cấu trúc kho mã nguồn}
-\end{longtable}
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\caption{Quan hệ giữa các mô-đun tìm kiếm}\label{hinh:kientruc}
+\centering
+\begin{tikzpicture}[every node/.append style={font=\small}]
+  \node[hop,minimum width=8.4cm] (bench) at (0,0) {\ma{pts_search}, \ma{pts_bench}, \maurl{tests/}};
+  \node[hop,minimum width=3.6cm] (seq) at (-4.6,-1.7) {\ma{searchKMP}\\ (tuần tự)};
+  \node[hop,minimum width=3.6cm] (par) at (0,-1.7) {\ma{searchKMPParallel}\\ (trên RAM)};
+  \node[hop,minimum width=3.6cm] (str) at (4.6,-1.7) {\ma{searchKMPStreaming}\\ (theo khối)};
+  \node[hopcam,minimum width=6.2cm] (core) at (-2.4,-3.7) {\ma{buildLPS}, \ma{kmpScan}\\ (dùng chung cho cả ba bản)};
+  \node[hopcam,minimum width=3.6cm] (io) at (4.6,-3.7) {\ma{FileRangeReader}\\ (mỗi luồng một bộ đọc)};
+  \draw[mui] (bench)--(seq); \draw[mui] (bench)--(par); \draw[mui] (bench)--(str);
+  \draw[mui] (seq)--(core); \draw[mui] (par)--(core); \draw[mui] (str)--(core); \draw[mui] (str)--(io);
+\end{tikzpicture}
+\end{figure}
 
 \section{Vòng quét KMP dùng chung}
-Cả ba phiên bản gọi cùng một hàm \ma{kmpScan} trong \maurl{include/search/KMPCore.h}. Tham số \ma{ownEnd} giới hạn vị trí bắt đầu được giữ, \ma{base} đổi vị trí trong bộ đệm thành vị trí trong tệp.
+Cả ba phiên bản gọi cùng một hàm \ma{kmpScan} (\dm{kmpscan}). Tham số \ma{ownEnd} giới hạn vị trí bắt đầu được giữ, \ma{base} đổi vị trí trong bộ đệm thành vị trí trong tệp. Bản tuần tự truyền \ma{ownEnd} bằng $N$ nên không bao giờ dừng sớm.
 
-\begin{lstlisting}[caption={Vòng quét KMP có dừng sớm}]
+\needspace{14\baselineskip}
+\begin{lstlisting}[caption={Vòng quét KMP có dừng sớm (include/search/KMPCore.h)},label={ma:kmpscan}]
 size_t j = 0;
 for (size_t i = begin; i < end; ++i) {
-    if (i - j >= ownEnd) break;              // dung som
+    if (i - j >= ownEnd) break;              // dừng sớm (bổ đề 3.3)
     while (j > 0 && text[i] != pattern[j])
         j = static_cast<size_t>(lps[j - 1]);
     if (text[i] == pattern[j]) ++j;
-    if (j == m) {                            // khop du m ky tu
+    if (j == m) {                            // khớp đủ m ký tự
         const size_t start = i + 1 - m;
         if (start < ownEnd) out.push_back(base + start);
-        j = static_cast<size_t>(lps[j - 1]); // giu khop chong lan
+        j = static_cast<size_t>(lps[j - 1]); // giữ khớp chồng lấn
     }
 }
 \end{lstlisting}
 
-\Needspace{32\baselineskip}
 \section{KMP song song trên RAM}
-\begin{lstlisting}[caption={Phần lõi của searchKMPParallel}]
-std::vector<std::vector<size_t>> parts(threads);  // ket qua rieng moi luong
-std::exception_ptr error;                         // loi dau tien, neu co
+\Dm{par} là phần lõi của \ma{searchKMPParallel}. Mỗi luồng ghi vào vector riêng \ma{parts[tid]}, luồng chính nối các vector sau vùng song song.
+
+Hai chi tiết cần chú ý:
+\begin{itemize}
+\item \textbf{Tràn số.} Biến \ma{end} được tính bằng \ma{start + min(chunkSize, totalPositions - start)}, và số khối được tính bằng phép chia lấy nguyên rồi cộng 1 nếu còn dư. Cách viết quen thuộc \ma{(a + chunkSize - 1) / chunkSize} sẽ tràn khi người dùng truyền kích thước khối rất lớn.
+\item \textbf{Ngoại lệ.} Ngoại lệ thoát khỏi vùng song song OpenMP sẽ làm chương trình dừng bằng \ma{std::terminate}, trong khi \ma{push_back} có thể ném \ma{std::bad_alloc} khi hết bộ nhớ. Vì vậy mỗi luồng tự bắt lỗi, ghi lỗi đầu tiên trong vùng \ma{critical}, bỏ qua các khối còn lại, và luồng chính ném lại lỗi sau vùng song song.
+\end{itemize}
+
+\needspace{22\baselineskip}
+\begin{lstlisting}[caption={Phần lõi của searchKMPParallel (src/search/KMPParallel.cpp)},label={ma:par}]
+std::vector<std::vector<size_t>> parts(threads);  // kết quả riêng của mỗi luồng
+std::exception_ptr error;                         // lỗi đầu tiên, nếu có
 #pragma omp parallel num_threads(threads)
 {
     std::vector<size_t>& local = parts[omp_get_thread_num()];
     bool ok = true;
 #pragma omp for schedule(static)
     for (size_t c = 0; c < numChunks; ++c) {
-        if (!ok) continue;                        // khong duoc break
+        if (!ok) continue;                        // không được break khỏi omp for
         const size_t start = c * chunkSize;
         const size_t end = start + std::min(chunkSize, totalPositions - start);
-        const size_t scanEnd = std::min(end + m - 1, n);  // overlap M - 1
+        const size_t scanEnd = std::min(end + m - 1, n);  // chồng lấn M - 1 byte
         try {
             kmpScan(text.data(), start, scanEnd, end, 0, pattern, lps, local);
         } catch (...) {
@@ -59,43 +86,39 @@ std::exception_ptr error;                         // loi dau tien, neu co
         }
     }
 }
-if (error) std::rethrow_exception(error);         // nem lai o luong chinh
-for (const auto& p : parts)                       // noi theo thu tu luong
+if (error) std::rethrow_exception(error);         // ném lại ở luồng chính
+for (const auto& p : parts)                       // nối theo thứ tự luồng
     result.insert(result.end(), p.begin(), p.end());
 \end{lstlisting}
-Biến \ma{end} được tính bằng \ma{start + min(chunkSize, totalPositions - start)} để không tràn số khi người dùng truyền kích thước khối rất lớn. Số khối cũng được tính bằng phép chia lấy nguyên rồi cộng 1 nếu còn dư, thay vì cộng \ma{chunkSize - 1} trước khi chia.
-
-Ngoại lệ không được thoát khỏi vùng song song OpenMP (chương trình sẽ bị \ma{std::terminate}), trong khi \ma{push_back} có thể ném \ma{std::bad_alloc} khi hết bộ nhớ. Vì vậy mỗi luồng tự bắt lỗi, ghi lỗi đầu tiên trong \texttt{\#pragma omp critical}, bỏ qua các khối còn lại bằng \ma{continue}, và luồng chính ném lại lỗi sau vùng song song.
 
 \section{Mô-đun đọc tệp}
 \begin{itemize}
 \item Tệp được mở ở chế độ nhị phân nên ký tự CRLF và byte 0 giữ nguyên, vị trí byte không bị lệch.
-\item Định vị và lấy kích thước dùng \ma{_fseeki64}, \ma{_ftelli64} để xử lý tệp lớn hơn 2 GB.
+\item Định vị và lấy kích thước dùng \ma{_fseeki64}, \ma{_ftelli64} để xử lý tệp lớn hơn 2~GB.
 \item Trên Windows, đường dẫn UTF-8 được đổi sang UTF-16 và mở bằng \ma{_wfopen}, nhờ đó đọc được tên tệp tiếng Việt.
-\item Mỗi lần \ma{fread} tối đa 64 MiB; đọc thiếu do lỗi thì ném ngoại lệ kèm tên tệp.
+\item Mỗi lần \ma{fread} tối đa 64~MiB; đọc thiếu do lỗi thì ném ngoại lệ kèm tên tệp.
 \item \ma{FileRangeReader} đóng tệp trong hàm hủy, cấm sao chép nhưng cho phép di chuyển, và không được chia sẻ giữa các luồng.
 \item Mẫu được lưu dạng hex (mỗi dòng một mẫu) nên chứa được cả ký tự xuống dòng và byte không phải UTF-8.
 \end{itemize}
 
-\section{KMP đọc theo khối}
-Mỗi luồng tạo một \ma{FileRangeReader} riêng (handle tệp riêng nên vị trí đọc không bị luồng khác thay đổi) và một bộ đệm dùng lại giữa các khối. Với mỗi khối, luồng gọi \ma{readAt(start, want, buffer)} rồi chạy \ma{kmpScan} trên bộ đệm với \ma{base = start}.
-
-Lỗi mở hoặc đọc tệp được xử lý theo cùng cách với bản trên RAM; bản này lưu thông báo lỗi và ném lại dưới dạng \ma{std::runtime_error}.
-
-\Needspace{22\baselineskip}
 \input{chuong/bs-caidat}
 
-\Needspace{12\baselineskip}
-\section{Tích vô hướng}
-\begin{lstlisting}[caption={Tích vô hướng song song}]
+\section{Tích vô hướng}\label{muc:cddot}
+Bản tuần tự là một vòng lặp cộng dồn. Bản song song (\dm{dot}) thêm một chỉ thị OpenMP.
+
+\needspace{8\baselineskip}
+\begin{lstlisting}[caption={Tích vô hướng song song (src/vector/DotProductParallel.cpp)},label={ma:dot}]
 double sum = 0.0;
 #pragma omp parallel for schedule(static) reduction(+ : sum)
 for (long long i = 0; i < n; ++i)
     sum += a[i] * b[i];
 \end{lstlisting}
-Không dùng \ma{atomic} hay \ma{critical} trong vòng lặp vì sẽ tuần tự hóa phép cộng. Phép cộng số thực không có tính kết hợp nên kết quả song song có thể lệch vài bit cuối so với bản tuần tự.
+
+Không dùng \ma{atomic} hay \ma{critical} trong vòng lặp vì sẽ tuần tự hóa phép cộng. Phép cộng số thực không có tính kết hợp nên kết quả song song có thể lệch vài bit cuối so với bản tuần tự. Hai vector khác kích thước bị từ chối trước khi vào vùng song song.
 
 \section{Độ phức tạp}
 Bản song song trên RAM có thời gian
-\[ T_p = O\!\left(M + \frac{N + K(M-1)}{p} + R_k\right), \]
-trong đó $O(M)$ là xây bảng LPS và $O(R_k)$ là bước nối kết quả tuần tự.
+\begin{equation}\label{ct:phuctap}
+T_p = O\!\left(M + \frac{N + K(M-1)}{p} + R_k\right),
+\end{equation}
+trong đó $O(M)$ là xây bảng LPS và $O(R_k)$ là bước nối kết quả tuần tự. Bộ nhớ là $O(N + R_k)$ cho bản \ma{par} và $O(p(C+M) + R_k)$ cho bản \ma{stream}. Tích vô hướng có thời gian $O(n/p + p)$ nếu bỏ qua giới hạn băng thông.

@@ -1,0 +1,17 @@
+% Tệp sinh tự động bởi sinh_so_lieu.py, không sửa tay
+\begin{table}[!htbp]
+\caption{Thời gian tổng và speedup theo kích thước khối trên máy A}\label{tab:khoi}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\ma{par}, 8 luồng} & \multicolumn{2}{c}{\ma{par}, 12 luồng} & \multicolumn{2}{c}{\ma{stream}, 8 luồng} & \multicolumn{2}{c}{\ma{stream}, 12 luồng} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+$C$ & $K$ & $T$ (s) & $S_8$ & $T$ (s) & $S_{12}$ & $T$ (s) & $S_8$ & $T$ (s) & $S_{12}$ \\
+\midrule
+64 KiB & 3\,200 & 0,177 & 3,75 & 0,164 & 4,04 & 0,095 & 7,00 & 0,081 & 8,23 \\
+256 KiB & 800 & 0,182 & 3,65 & 0,159 & 4,17 & 0,094 & 7,02 & 0,076 & 8,69 \\
+1 MiB & 200 & 0,178 & 3,72 & 0,169 & 3,93 & 0,093 & 7,09 & 0,078 & 8,50 \\
+4 MiB & 50 & 0,181 & 3,66 & 0,174 & 3,82 & 0,104 & 6,34 & 0,089 & 7,48 \\
+\bottomrule
+\end{tabular*}
+\ghichu{english 200~MiB, một mẫu. $K$ là số khối.}
+\end{table}

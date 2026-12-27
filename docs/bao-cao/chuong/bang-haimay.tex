@@ -1,0 +1,22 @@
+% Tệp sinh tự động bởi sinh_so_lieu.py, không sửa tay
+\begin{table}[!htbp]
+\caption{Cùng một thực nghiệm trên hai máy (english 200 MiB, một mẫu)}\label{tab:haimay}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{Máy A (Ultra 7 155H)} & \multicolumn{4}{c}{Máy B (i5-12450HX)} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Chế độ & $p$ & $T$ (s) & $S_p$ & $E_p$ & RAM & $T$ (s) & $S_p$ & $E_p$ & RAM \\
+\midrule
+\ma{seq} & 1 & 0,663 & 1,00 & 1,00 & 223 & 0,706 & 1,00 & 1,00 & 222 \\
+\ma{par} & 2 & 0,379 & 1,75 & 0,87 & 236 & 0,419 & 1,69 & 0,84 & 236 \\
+\ma{par} & 4 & 0,239 & 2,77 & 0,69 & 236 & 0,271 & 2,61 & 0,65 & 235 \\
+\ma{par} & 8 & 0,178 & 3,72 & 0,47 & 236 & 0,197 & 3,59 & 0,45 & 236 \\
+\ma{par} & 12 & 0,169 & 3,93 & 0,33 & 236 & 0,177 & 4,00 & 0,33 & 236 \\
+\ma{stream} & 2 & 0,304 & 2,18 & 1,09 & 35 & 0,315 & 2,24 & 1,12 & 49 \\
+\ma{stream} & 4 & 0,161 & 4,13 & 1,03 & 36 & 0,174 & 4,07 & 1,02 & 49 \\
+\ma{stream} & 8 & 0,093 & 7,09 & 0,89 & 36 & 0,105 & 6,70 & 0,84 & 49 \\
+\ma{stream} & 12 & 0,078 & 8,50 & 0,71 & 37 & 0,094 & 7,48 & 0,62 & 49 \\
+\bottomrule
+\end{tabular*}
+\ghichu{Thời gian tổng, $C = 1$~MiB; RAM là bộ nhớ đỉnh của tiến trình (MiB). Speedup của mỗi máy so với bản \ma{seq} của chính máy đó.}
+\end{table}

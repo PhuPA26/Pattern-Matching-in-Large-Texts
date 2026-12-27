@@ -1,0 +1,17 @@
+% Tệp sinh tự động bởi sinh_so_lieu.py, không sửa tay
+\begin{table}[!htbp]
+\caption{Speedup tổng với 12 luồng trên tệp nhỏ (máy A)}\label{tab:tepnho}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Tệp 1 MiB} & \multicolumn{3}{c}{Tệp 10 MiB} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$C$ & $K$ & \ma{par} & \ma{stream} & $K$ & \ma{par} & \ma{stream} \\
+\midrule
+64 KiB & 16 & 2,33 & 2,33 & 160 & 3,38 & 4,87 \\
+256 KiB & 4 & 2,23 & 2,48 & 40 & 3,37 & 5,16 \\
+1 MiB & 1 & 0,95 & 0,95 & 10 & 3,53 & 5,24 \\
+4 MiB & 1 & 0,95 & 0,95 & 3 & 1,86 & 2,18 \\
+\bottomrule
+\end{tabular*}
+\ghichu{Chương trình dùng $\min(p, K)$ luồng, nên khi $K = 1$ chỉ có một luồng làm việc.}
+\end{table}

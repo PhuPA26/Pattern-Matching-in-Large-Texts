@@ -1,15 +1,19 @@
-\begin{table}[H]\centering\footnotesize
-\begin{tabular}{|c|cccc|cccc|}
-\hline
- & \multicolumn{4}{c|}{\ma{par}} & \multicolumn{4}{c|}{\ma{stream}} \\
-$p$ & $T$ (s) & $S_p$ & $E_p$ & MiB/s & $T$ (s) & $S_p$ & $E_p$ & MiB/s \\ \hline
-seq & 3,723 & 1 & 1 & 537 & -- & -- & -- & -- \\ \hline
-1 & 3,814 & 0,98 & 0,98 & 524 & 3,777 & 0,99 & 0,99 & 530 \\
-2 & 2,050 & 1,82 & 0,91 & 975 & 1,949 & 1,91 & 0,96 & 1026 \\
-4 & 1,164 & 3,20 & 0,80 & 1719 & 1,048 & 3,55 & 0,89 & 1909 \\
-8 & 0,720 & 5,17 & 0,65 & 2777 & 0,686 & 5,43 & 0,68 & 2917 \\
-12 & 0,571 & 6,52 & 0,54 & 3500 & 0,598 & 6,22 & 0,52 & 3342 \\
-\hline
-\end{tabular}
-\caption{english 200 MiB, 10 mẫu, thời gian tổng, $C = 1$ MiB}
+% Tệp sinh tự động bởi sinh_so_lieu.py, không sửa tay
+\begin{table}[!htbp]
+\caption{Kết quả khi tìm 10 mẫu trên english 200 MiB (máy B)}\label{tab:multi}
+\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{\ma{par}} & \multicolumn{5}{c}{\ma{stream}} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+$p$ & $T$ (s) & IQR & $S_p$ & $E_p$ & MiB/s & $T$ (s) & IQR & $S_p$ & $E_p$ & MiB/s \\
+\midrule
+seq & 3,723 & 0,084 & 1,00 & 1,00 & 537 & -- & -- & -- & -- & -- \\
+1 & 3,814 & 0,016 & 0,98 & 0,98 & 524 & 3,777 & 0,023 & 0,99 & 0,99 & 530 \\
+2 & 2,050 & 0,067 & 1,82 & 0,91 & 975 & 1,949 & 0,020 & 1,91 & 0,96 & 1026 \\
+4 & 1,164 & 0,022 & 3,20 & 0,80 & 1719 & 1,048 & 0,019 & 3,55 & 0,89 & 1909 \\
+8 & 0,720 & 0,010 & 5,17 & 0,65 & 2777 & 0,686 & 0,025 & 5,43 & 0,68 & 2917 \\
+12 & 0,571 & 0,026 & 6,52 & 0,54 & 3500 & 0,598 & 0,027 & 6,22 & 0,52 & 3342 \\
+\bottomrule
+\end{tabular*}
+\ghichu{Thời gian tổng, $C = 1$~MiB; MiB/s là lượng văn bản quét được mỗi giây, nhân với số mẫu.}
 \end{table}

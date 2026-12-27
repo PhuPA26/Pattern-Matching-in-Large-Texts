@@ -1,18 +1,22 @@
 \subsection{Cách chia vòng lặp}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.2\linewidth}|>{\raggedright\arraybackslash}p{0.72\linewidth}|}
+Mệnh đề \ma{schedule} quyết định luồng nào thực hiện vòng lặp nào. Ba kiểu chính nằm ở \tb{schedule}.
+
+\begin{table}[!htbp]
+\caption{Các kiểu lập lịch vòng lặp của OpenMP}\label{tab:schedule}
+\small\begin{tabularx}{\linewidth}{@{}L{2.2cm}Y@{}}
 \toprule
-\textbf{Kiểu} & \textbf{Ý nghĩa} \\ \midrule\endhead
-\ma{static} & Chia trước khi chạy; không ghi kích thước thì mỗi luồng nhận một dải liên tiếp. Chi phí thấp nhất \\ \midrule
-\ma{dynamic} & Luồng rảnh lấy tiếp phần việc mới. Cân bằng tải tốt hơn nhưng tốn chi phí đồng bộ và không biết trước luồng nào làm khối nào \\ \midrule
-\ma{guided} & Như \ma{dynamic} nhưng kích thước phần việc giảm dần \\
+Kiểu & Ý nghĩa\\ \midrule
+\ma{static} & Chia trước khi chạy; không ghi kích thước thì mỗi luồng nhận một dải liên tiếp. Chi phí thấp nhất\\ \addlinespace
+\ma{dynamic} & Luồng rảnh lấy tiếp phần việc mới. Cân bằng tải tốt hơn nhưng tốn chi phí đồng bộ và không biết trước luồng nào làm khối nào\\ \addlinespace
+\ma{guided} & Như \ma{dynamic} nhưng kích thước phần việc giảm dần\\
 \bottomrule
-\caption{Các kiểu lập lịch vòng lặp của OpenMP}
-\end{longtable}
+\end{tabularx}
+\end{table}
 
 \subsection{Các yếu tố phần cứng}
 \begin{itemize}
-\item \textbf{Băng thông bộ nhớ:} các nhân dùng chung đường tới RAM. Bài toán đọc nhiều mà tính ít sẽ sớm chạm trần này.
-\item \textbf{Bộ nhớ đệm:} truy cập tuần tự một vùng liên tiếp được phần cứng đọc trước, nhanh hơn truy cập rải rác.
-\item \textbf{False sharing:} hai luồng ghi hai biến khác nhau nhưng nằm chung một dòng cache 64 byte sẽ làm dòng đó liên tục bị vô hiệu.
-\item \textbf{CPU lai và Hyper-Threading:} số luồng logic lớn hơn số nhân vật lý, và các nhân không mạnh như nhau, nên không thể kỳ vọng speedup bằng số luồng.
+\item \textbf{Băng thông bộ nhớ.} Các lõi dùng chung đường tới RAM. Bài toán đọc nhiều mà tính ít sẽ sớm chạm trần này.
+\item \textbf{Bộ nhớ đệm.} Phần cứng đọc trước được khi truy cập tuần tự một vùng liên tiếp, nên cách này nhanh hơn truy cập rải rác.
+\item \textbf{False sharing.} Hai luồng ghi hai biến khác nhau nhưng nằm chung một dòng cache 64 byte sẽ làm dòng đó liên tục bị vô hiệu.
+\item \textbf{CPU lai và Hyper-Threading.} Số luồng logic lớn hơn số lõi vật lý, và các lõi không mạnh như nhau, nên không thể kỳ vọng speedup bằng số luồng.
 \end{itemize}

@@ -1,40 +1,35 @@
-\section{Kết quả theo từng bộ dữ liệu}
-\begin{table}[H]\centering
-\begin{tabular}{|l|r|l|c|r|}
-\hline
-Bộ dữ liệu & Kích thước & Mẫu đo & $M$ (byte) & Số khớp \\ \hline
-english & 200 MiB & dấu cách + \ma{the} + dấu cách & 5 & 1\,885\,635 \\
-dna & 200 MiB & \ma{ACGTACGT} & 8 & 142 \\
-sources & 200 MiB & \texttt{\#include} & 8 & 80\,134 \\
-enwik9 & 954 MiB & \ma{<title>} & 7 & 243\,426 \\ \hline
-\end{tabular}
-\caption{Dữ liệu và mẫu dùng khi đo một mẫu}
-\end{table}
+\section{Ảnh hưởng của loại dữ liệu và số mẫu}\label{muc:dulieu}
+Mục này dùng số liệu máy B vì máy A chỉ đo dữ liệu english. \Tb{dulieu} so sánh năm trường hợp ở 12 luồng, \hinhs{speedupb} vẽ speedup theo số luồng.
+
+\input{chuong/bang-dulieu}
+\bieudo{speedup-b}{speedupb}{Speedup tổng theo loại dữ liệu và số mẫu trên máy B}{Tối đa 12 luồng, $C = 1$~MiB. Đường chấm xám là trường hợp lý tưởng.}
 
 \subsection{Dữ liệu DNA}
+Theo \tb{dna}, bản tuần tự mất 0,931~s, trong đó phần tìm chiếm khoảng 90\%. Tìm trên dna chậm hơn trên english dù mẫu chỉ xuất hiện 142 lần. Có thể do bảng chữ cái chỉ 4 ký tự làm khớp một phần thường xuyên và nhánh rẽ khó dự đoán. Phần tìm lớn nên song song hóa tốt: speedup phần tìm của \ma{par} là 7,61.
+
 \input{chuong/bang-dna}
-\bieudo{speedup_vs_threads_dna200_p1.png}{Speedup trên dữ liệu DNA}
-\bieudo{read_all_vs_stream_dna200_p1.png}{Đọc toàn bộ so với đọc theo khối, dữ liệu DNA}
-Mẫu chỉ xuất hiện 142 lần nên chi phí ghi kết quả không đáng kể. Phần tìm chiếm khoảng 90\% thời gian tuần tự, vì vậy bản \ma{par} làm tốt ở phần này: speedup phần tìm đạt 7,61. Ở một luồng, \ma{stream} chậm hơn bản tuần tự (1,018 s so với 0,931 s) với IQR lớn (0,215 s), nên mốc này nhiễu và không nên dùng để suy ra chi phí của việc đọc theo khối.
 
 \subsection{Dữ liệu mã nguồn}
+Ở \tb{sources}, quét tuần tự chỉ mất 0,141~s, có thể do ký tự đầu của mẫu hiếm nên $j$ thường bằng 0 và nhánh rẽ dễ đoán. Đọc tệp vì vậy chiếm tới $f = 0{,}42$, và theo \ct{amdahl}, \ma{par} không thể vượt khoảng 2,4 lần; số đo là 1,91. Bản \ma{stream} đạt 5,73 lần. Đây là trường hợp thấy rõ nhất lợi ích của đọc theo khối.
+
 \input{chuong/bang-sources}
-\bieudo{speedup_vs_threads_sources200_p1.png}{Speedup trên dữ liệu mã nguồn}
-\bieudo{read_all_vs_stream_sources200_p1.png}{Đọc toàn bộ so với đọc theo khối, mã nguồn}
-Quét tuần tự chỉ mất 0,141 s, thấp hơn nhiều so với \ma{english}; có thể do ký tự đầu của mẫu hiếm nên $j$ thường bằng 0 và nhánh rẽ dễ đoán. Phần đọc tệp 0,107 s trở thành thành phần lớn, khiến \ma{par} tăng rất chậm từ 4 luồng (speedup tổng 1,67 đến 1,91). Bản \ma{stream} tăng tới 8 luồng rồi bão hòa (0,0448 s ở 8 luồng, 0,0445 s ở 12 luồng).
 
 \subsection{Dữ liệu lớn enwik9}
+\Tb{enwik} là tệp lớn nhất, 954~MiB trên máy có 11,7~GiB RAM. Bản \ma{par} cần khoảng 964~MiB bộ nhớ và riêng việc đọc mất 0,47–0,57~s, trong khi \ma{stream} hoàn tất cả đọc lẫn tìm trong 0,19~s ở 12 luồng và chỉ dùng 21~MiB.
+
+Các speedup trong bảng này cần đọc thận trọng. Mốc \ma{seq} chậm bất thường: phần tìm mất 1,39~s trong khi \ma{par} một luồng chỉ mất 1,11~s. Vì vậy speedup phần tìm 10,77 (\tb{dulieu}) và các efficiency lớn hơn 1 là do mốc so sánh. So với \ma{par} một luồng, speedup phần tìm ở 12 luồng là khoảng 8,6.
+
 \input{chuong/bang-enwik}
-\bieudo{speedup_vs_threads_enwik9_p1.png}{Speedup trên enwik9}
-\bieudo{read_all_vs_stream_enwik9_p1.png}{Đọc toàn bộ so với đọc theo khối, enwik9}
-\bieudo{time_vs_chunk_enwik9_p1.png}{Ảnh hưởng kích thước khối trên enwik9}
-Đây là tệp lớn nhất. Đọc toàn bộ cần khoảng 964 MiB bộ nhớ và riêng việc đọc mất 0,47--0,57 s, trong khi \ma{stream} hoàn tất cả đọc lẫn tìm trong 0,19 s ở 12 luồng và dùng 21 MiB. Speedup 4,39 của \ma{stream} ở 2 luồng vượt số luồng là do mốc tuần tự chậm; mốc \ma{stream} một luồng cũng nhiễu (trung vị 1,507 s, IQR 0,93 s). Khối 4 MiB chậm hơn khối 1 MiB ở \ma{stream} (0,209 s so với 0,191 s với 12 luồng).
 
 \subsection{Tìm 10 mẫu}
-\input{chuong/bang-multi}
-\bieudo{speedup_vs_threads_english200_p10.png}{Speedup khi tìm 10 mẫu}
-Chương trình chạy KMP một lần cho mỗi mẫu nên thời gian tuần tự tăng lên 3,72 s. Phần tính toán lớn làm tỉ lệ đọc tệp nhỏ đi, hai bản song song cho kết quả gần nhau: \ma{par} 6,52 và \ma{stream} 6,22 ở 12 luồng. Aho--Corasick là hướng phù hợp hơn khi số mẫu tăng.
+Chương trình chạy KMP một lần cho mỗi mẫu nên thời gian tuần tự tăng lên 3,72~s (\tb{multi}). Bản \ma{par} chỉ đọc tệp một lần cho cả 10 mẫu nên $f$ giảm còn 0,03 và speedup tổng đạt 6,52. Bản \ma{stream} phải đọc lại tệp cho từng mẫu nên thấp hơn một chút, 6,22. Khi số mẫu tăng thêm, thuật toán \textcite{aho1975} phù hợp hơn vì chỉ quét văn bản một lần.
 
-\section{Độ phân tán của phép đo}
-\input{chuong/bang-phantan}
-Với english 200 MiB, IQR của cấu hình tuần tự dưới 0,2\% trung vị; một số cấu hình nhiều luồng dao động lớn hơn, có thể do hệ điều hành xếp luồng vào các nhân khác nhau giữa các lượt. Vì vậy chênh lệch vài phần trăm giữa hai cấu hình song song không đủ để kết luận cấu hình nào tốt hơn.
+\input{chuong/bang-multi}
+
+\section{So sánh hai máy}\label{muc:haimay}
+Cả hai máy đều đo english 200~MiB với cùng ma trận cấu hình (\tb{haimay}, \hinhs{haimay}).
+
+\input{chuong/bang-haimay}
+\bieudo{haimay}{haimay}{Speedup tổng trên hai máy}{english 200~MiB, một mẫu, $C = 1$~MiB.}
+
+Bản \ma{par} cho speedup gần như nhau trên hai máy (3,93 và 4,00) vì cả hai có cùng tỉ lệ đọc tệp $f \approx 0{,}12$. Đây là một bằng chứng nữa cho thấy phần đọc tuần tự mới là giới hạn, không phải CPU. Bản \ma{stream} thì hưởng lợi từ số lõi: 8,50 lần trên máy A (16 lõi) so với 7,48 lần trên máy B (8 lõi, 12 luồng logic). Kết luận chính, \ma{stream} nhanh hơn \ma{par} khoảng hai lần và tốn ít bộ nhớ hơn, giữ nguyên trên cả hai máy.

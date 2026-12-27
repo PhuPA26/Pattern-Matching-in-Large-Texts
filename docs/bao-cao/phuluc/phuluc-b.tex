@@ -1,15 +1,32 @@
-\chapter{Khai báo sử dụng AI}
-Bảng dưới tóm tắt \maurl{AI_USAGE.md} trong kho mã nguồn.
+\chapter{Khai báo sử dụng AI}\label{pl:ai}
+Nhóm có dùng ChatGPT \parencite{chatgpt} và Claude Code \parencite{claudecode}. \Tb{ai} tóm tắt các lần sử dụng; prompt và chi tiết từng lần nằm trong \maurl{AI_USAGE.md} của kho mã nguồn. Hai cuộc trò chuyện có liên kết chia sẻ làm minh chứng, ghi ở \tb{ailink}.
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.14\linewidth}|>{\raggedright\arraybackslash}p{0.2\linewidth}|>{\raggedright\arraybackslash}p{0.56\linewidth}|}
-\toprule
-\textbf{Ngày} & \textbf{Công cụ} & \textbf{Mục đích} \\ \midrule\endhead
-17/11/2026 & ChatGPT & Lập kế hoạch, chia việc, gợi ý thiết kế và cấu trúc thư mục \\ \midrule
-05/12/2026 & Claude Code & Hỗ trợ mô-đun đọc tệp, kiểm thử, sinh dữ liệu, benchmark, script và README \\ \midrule
-15/12/2026 & Claude Code & Ghép mã KMP song song do thành viên tự viết vào kho, tích vô hướng song song, kiểm tra race condition, tài liệu PCAM và OpenMP \\ \midrule
-26/12/2026 & Claude Code & Soạn bản thảo báo cáo này từ mã nguồn, tài liệu và số liệu có sẵn của nhóm \\ \midrule
-27/12/2026 & Claude Code & Rà soát báo cáo theo yêu cầu đồ án, bổ sung bảng thời gian theo phạm vi, độ phân tán tích vô hướng, nguồn và giấy phép, bảng đối chiếu; cập nhật chương 4, 5 theo mã mới và chạy lại kiểm thử \\
-\bottomrule
-\caption{Các lần sử dụng công cụ AI}
+\begingroup\footnotesize\linespread{1.08}\selectfont
+\begin{longtable}{@{}L{2.5cm}L{2.3cm}L{5.2cm}L{4.6cm}@{}}
+\caption{Các lần sử dụng công cụ AI}\label{tab:ai}\\
+\toprule Ngày, người dùng & Công cụ & Mục đích và kết quả & Kiểm chứng\\ \midrule\endfirsthead
+\toprule Ngày, người dùng & Công cụ & Mục đích và kết quả & Kiểm chứng\\ \midrule\endhead
+\bottomrule\endfoot
+17/11/2026\newline Bùi Tiến Đạt & ChatGPT & Lập kế hoạch, chia việc, gợi ý thiết kế PCAM, giao diện hàm và cấu trúc thư mục & Phát hiện một ví dụ sai trong kế hoạch (vị trí 2, 5, 11; đúng là 2, 5, 12) và sửa trong bộ kiểm thử\\ \addlinespace
+05/12/2026\newline Trần Văn Quyết & Claude Code (Opus 5.5) & Mô-đun đọc tệp, bộ kiểm thử, sinh dữ liệu, benchmark, script, README & Biên dịch không cảnh báo, kiểm thử qua; cố ý bỏ chồng lấn thì kiểm thử bắt được lỗi; so với đáp án của 15 mẫu trên english\\ \addlinespace
+15/12/2026\newline Phạm Anh Phú & Claude Code (Opus 5.5) & Ghép mã KMP song song do thành viên tự viết vào kho; tích vô hướng song song; kiểm tra race condition; tài liệu PCAM và OpenMP & Ba chương trình kiểm thử qua; 4/4 đột biến bị phát hiện\\ \addlinespace
+20/12/2026\newline Bùi Tiến Đạt & Claude Code (Sonnet 5.6) & Nội dung trao đổi xem ở liên kết trong \tb{ailink} & Xem liên kết\\ \addlinespace
+26/12/2026 & Claude Code & Soạn bản thảo báo cáo từ mã nguồn, tài liệu và số liệu có sẵn của nhóm & Xem lần rà soát 27/12\\ \addlinespace
+27/12/2026 & Claude Code (Sonnet 5.6) & Rà soát báo cáo theo đề bài; bổ sung các bảng số liệu; cập nhật chương 4, 5 theo mã mới & Bảng số sinh bằng script từ CSV; chạy lại bốn chương trình kiểm thử\\ \addlinespace
+27/12/2026\newline Bùi Tiến Đạt & Claude Code (Opus 5.6) & Trình bày lại báo cáo theo APA; viết lại và bổ sung nội dung các chương; đưa số liệu máy A vào chương 6; viết script sinh bảng và biểu đồ từ CSV; bổ sung tài liệu tham khảo; soạn bảng đóng góp của hai thành viên từ lịch sử Git; điền kết quả vào tài liệu PCAM và race condition & Đối chiếu số trong lời văn với CSV; kiểm tra tài liệu tham khảo qua DOI hoặc trang gốc; chạy lại bốn chương trình kiểm thử và phép thử đột biến\\
 \end{longtable}
-Nhóm chịu trách nhiệm về tính đúng đắn và mọi nội dung đã nộp. Mọi số liệu thực nghiệm lấy từ tệp CSV do chương trình ghi khi chạy thật.
+\endgroup
+
+\clearpage
+\begin{table}[H]
+\caption{Liên kết minh chứng sử dụng AI}\label{tab:ailink}
+\footnotesize\begin{tabularx}{\linewidth}{@{}L{1.9cm}L{2.4cm}Y@{}}
+\toprule
+Ngày & Công cụ & Liên kết chia sẻ\\ \midrule
+17/11/2026 & ChatGPT & \url{https://chatgpt.com/share/6afc746f-f93c-83ec-986c-9e08010c7d9d}\\ \addlinespace
+20/12/2026 & Claude Code & \url{https://claude.ai/share/c99b06f2-4915-4aa2-a5f8-9616b28c1239}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+AI không tạo ra số liệu thực nghiệm. Mọi con số về hiệu năng lấy từ tệp CSV do chương trình ghi khi chạy thật trên máy của nhóm; AI có hỗ trợ viết script tổng hợp và vẽ biểu đồ từ các tệp đó. Nhóm chịu trách nhiệm về tính đúng đắn và mọi nội dung đã nộp.

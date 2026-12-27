@@ -1,27 +1,6 @@
-\section{Thời gian theo phạm vi}
-Bảng dưới tách thời gian thành đọc tệp (I/O), khởi tạo (xây bảng LPS), tìm và gộp kết quả. Cột \emph{tìm} đã gồm LPS và gộp; hai cột đó chỉ cho biết phần đóng góp của chúng. Bản \ma{stream} đọc tệp xen kẽ với tìm trong cùng vùng song song nên không tách được I/O. Mỗi cột là trung vị riêng của 5 lượt, vì vậy tổng các cột có thể lệch nhẹ so với cột tổng.
+\section{Thời gian theo phạm vi}\label{muc:phamvi}
+\Tb{phamvi} tách thời gian thành đọc tệp (I/O), khởi tạo (dựng bảng LPS), tìm và gộp kết quả. Bản \ma{stream} đọc xen kẽ với tìm trong cùng vùng song song nên không tách được phần đọc.
 
-\begin{table}[H]\centering\footnotesize
-\begin{tabular}{|l|l|c|c|c|c|c|}
-\hline
-Dữ liệu & Chế độ & Đọc (s) & LPS (ms) & Tìm (s) & Gộp (ms) & Tổng (s) \\ \hline
-english & \ma{seq} & 0,088 & 0,003 & 0,612 & -- & 0,706 \\
- & \ma{par} & 0,084 & 0,003 & 0,084 & 3,32 & 0,177 \\
- & \ma{stream} & trong tìm & 0,001 & 0,094 & 3,34 & 0,094 \\ \hline
-english, 10 mẫu & \ma{seq} & 0,094 & 0,021 & 3,625 & -- & 3,723 \\
- & \ma{par} & 0,080 & 0,018 & 0,481 & 5,16 & 0,571 \\
- & \ma{stream} & trong tìm & 0,016 & 0,598 & 5,90 & 0,598 \\ \hline
-dna & \ma{seq} & 0,087 & 0,003 & 0,841 & -- & 0,931 \\
- & \ma{par} & 0,093 & 0,003 & 0,111 & 0,00 & 0,208 \\
- & \ma{stream} & trong tìm & 0,001 & 0,131 & 0,01 & 0,131 \\ \hline
-sources & \ma{seq} & 0,107 & 0,003 & 0,141 & -- & 0,255 \\
- & \ma{par} & 0,097 & 0,003 & 0,030 & 0,17 & 0,134 \\
- & \ma{stream} & trong tìm & 0,000 & 0,044 & 0,32 & 0,044 \\ \hline
-enwik9 & \ma{seq} & 0,566 & 0,003 & 1,393 & -- & 2,043 \\
- & \ma{par} & 0,474 & 0,002 & 0,129 & 0,48 & 0,642 \\
- & \ma{stream} & trong tìm & 0,001 & 0,190 & 0,71 & 0,190 \\ \hline
-\end{tabular}
-\caption{Thời gian theo phạm vi; \ma{par} và \ma{stream} dùng 12 luồng, $C = 1$ MiB}
-\end{table}
+\input{chuong/bang-phamvi}
 
-Khởi tạo bảng LPS và gộp kết quả chỉ ở mức micro giây đến vài mili giây. Phần quyết định là tìm và đọc tệp: ở bản \ma{par} 12 luồng, thời gian đọc bằng hoặc lớn hơn thời gian tìm trên \ma{english} một mẫu, \ma{sources} và \ma{enwik9}.
+Dựng bảng LPS chỉ mất vài micro giây vì mẫu ngắn, còn gộp kết quả mất khoảng 3,5~ms ở 12 luồng, chừng 4\% thời gian tìm. Phần quyết định là đọc và tìm. Ở bản \ma{par} 12 luồng, thời gian đọc (0,083~s) đã lớn hơn thời gian tìm (0,080~s), nên tăng thêm luồng cho phần tìm không còn nhiều tác dụng.

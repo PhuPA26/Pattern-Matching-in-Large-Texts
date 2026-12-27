@@ -1,15 +1,19 @@
-\begin{table}[H]\centering\footnotesize
-\begin{tabular}{|c|cccc|cccc|}
-\hline
- & \multicolumn{4}{c|}{\ma{par}} & \multicolumn{4}{c|}{\ma{stream}} \\
-$p$ & $T$ (s) & $S_p$ & $E_p$ & MiB/s & $T$ (s) & $S_p$ & $E_p$ & MiB/s \\ \hline
-seq & 0,931 & 1 & 1 & 215 & -- & -- & -- & -- \\ \hline
-1 & 0,937 & 0,99 & 0,99 & 214 & 1,018 & 0,91 & 0,91 & 196 \\
-2 & 0,522 & 1,78 & 0,89 & 383 & 0,440 & 2,11 & 1,06 & 454 \\
-4 & 0,332 & 2,80 & 0,70 & 602 & 0,255 & 3,65 & 0,91 & 785 \\
-8 & 0,240 & 3,88 & 0,48 & 833 & 0,153 & 6,07 & 0,76 & 1305 \\
-12 & 0,208 & 4,47 & 0,37 & 961 & 0,131 & 7,11 & 0,59 & 1528 \\
-\hline
-\end{tabular}
-\caption{dna 200 MiB, thời gian tổng, $C = 1$ MiB}
+% Tệp sinh tự động bởi sinh_so_lieu.py, không sửa tay
+\begin{table}[!htbp]
+\caption{Kết quả trên dữ liệu dna 200 MiB (máy B)}\label{tab:dna}
+\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{\ma{par}} & \multicolumn{5}{c}{\ma{stream}} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+$p$ & $T$ (s) & IQR & $S_p$ & $E_p$ & MiB/s & $T$ (s) & IQR & $S_p$ & $E_p$ & MiB/s \\
+\midrule
+seq & 0,931 & 0,008 & 1,00 & 1,00 & 215 & -- & -- & -- & -- & -- \\
+1 & 0,937 & 0,003 & 0,99 & 0,99 & 214 & 1,018 & 0,215 & 0,91 & 0,91 & 196 \\
+2 & 0,522 & 0,008 & 1,78 & 0,89 & 383 & 0,440 & 0,011 & 2,11 & 1,06 & 454 \\
+4 & 0,332 & 0,021 & 2,80 & 0,70 & 602 & 0,255 & 0,029 & 3,65 & 0,91 & 785 \\
+8 & 0,240 & 0,015 & 3,88 & 0,48 & 833 & 0,153 & 0,013 & 6,07 & 0,76 & 1305 \\
+12 & 0,208 & 0,008 & 4,47 & 0,37 & 961 & 0,131 & 0,010 & 7,11 & 0,59 & 1528 \\
+\bottomrule
+\end{tabular*}
+\ghichu{Thời gian tổng, $C = 1$~MiB; MiB/s là lượng văn bản quét được mỗi giây.}
 \end{table}

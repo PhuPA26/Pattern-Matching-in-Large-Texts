@@ -1,35 +1,40 @@
-\section{Minh họa lỗi ở ranh giới}
-Xét $T$ = \ma{xyABCzw}, $P$ = \ma{ABC}, cắt sau vị trí 3. Nếu không chồng lấn, khối đầu dừng khi mới khớp \ma{AB} ($j = 2$), khối sau bắt đầu lại với $j = 0$ từ ký tự \ma{C}, nên lần khớp tại vị trí 2 bị mất. Với vùng chồng lấn $M - 1 = 2$ byte, khối đầu đọc thêm \ma{C} và \ma{z}, hoàn thành lần khớp và giữ lại vì $2 < R = 4$. Khối sau không thể báo trùng vì nó không thấy phần đầu \ma{AB}.
+\subsection{Minh họa lỗi ở ranh giới}\label{muc:ranhgioi}
+Xét $T$ = \ma{xyABCzw}, $P$ = \ma{ABC}, khối đầu sở hữu các vị trí $[0,4)$. Nếu không chồng lấn, khối đầu dừng khi mới khớp \ma{AB} ($j = 2$), khối sau bắt đầu lại với $j = 0$ từ ký tự \ma{C}, nên lần khớp tại vị trí 2 bị mất. Với vùng chồng lấn $M - 1 = 2$ byte, khối đầu được đọc thêm \ma{C} và \ma{z}, hoàn thành lần khớp và giữ lại vì $2 < R = 4$. Khối sau không thể báo trùng vì nó không thấy phần đầu \ma{AB}.
 
 \section{Các phương án đã cân nhắc}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.34\linewidth}|>{\raggedright\arraybackslash}p{0.58\linewidth}|}
-\toprule
-\textbf{Phương án} & \textbf{Nhận xét} \\ \midrule\endhead
-Truyền trạng thái $j$ từ khối trước sang khối sau & Đúng nhưng các khối phải chạy lần lượt, mất tính song song \\ \midrule
-Chia theo byte, mỗi khối giữ mọi lần khớp thấy được & Phải khử trùng sau khi gộp \\ \midrule
-Một vector kết quả chung, bảo vệ bằng \ma{critical} & Tranh chấp khóa khi số khớp lớn, thứ tự kết quả ngẫu nhiên \\ \midrule
-\ma{schedule(dynamic)} & Cân bằng tải tốt hơn trên CPU lai nhưng phải lưu kết quả theo khối hoặc sắp xếp lại \\ \midrule
-Vector riêng mỗi luồng, \ma{schedule(static)} (chọn) & Không khóa, kết quả tăng dần sau khi nối \\
-\bottomrule
-\caption{Các phương án thiết kế}
-\end{longtable}
+Nhóm xét năm cách xử lý ranh giới và gom kết quả (\tb{phuongan}). Phương án được chọn tránh được cả khóa lẫn bước sắp xếp, đổi lại là chấp nhận lệch tải trên CPU lai. \Dm{giama} là giả mã của phương án này.
 
-\Needspace{20\baselineskip}
-\section{Giả mã}
-\begin{lstlisting}[language={},caption={Giả mã của KMP song song}]
-lps <- buildLPS(P)
-K   <- ceil((N - M + 1) / C)
-for c = 0 .. K-1  (chia tinh cho cac luong)
-    L <- c * C
-    R <- min(L + C, N - M + 1)
-    E <- min(N, R + M - 1)
-    quet T[L..E) bang KMP voi j = 0
-        dung neu i - j >= R
-        ghi vi tri q neu khop va q < R
-noi ket qua theo thu tu luong
+\begin{table}[!htbp]
+\caption{Các phương án thiết kế}\label{tab:phuongan}
+\small\begin{tabularx}{\linewidth}{@{}L{6cm}Y@{}}
+\toprule
+Phương án & Nhận xét\\ \midrule
+Truyền trạng thái $j$ từ khối trước sang khối sau & Đúng nhưng các khối phải chạy lần lượt, mất tính song song\\ \addlinespace
+Chia theo byte, mỗi khối giữ mọi lần khớp thấy được & Phải khử trùng sau khi gộp\\ \addlinespace
+Một vector kết quả chung, bảo vệ bằng \ma{critical} & Tranh chấp khóa khi số khớp lớn, thứ tự kết quả ngẫu nhiên\\ \addlinespace
+\ma{schedule(dynamic)} & Cân bằng tải tốt hơn trên CPU lai nhưng phải lưu kết quả theo khối hoặc sắp xếp lại\\ \addlinespace
+\textbf{Vector riêng mỗi luồng, \ma{schedule(static)}} (chọn) & Không khóa, kết quả tăng dần sau khi nối\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\needspace{13\baselineskip}
+\begin{lstlisting}[language={},texcl=false,mathescape=true,escapeinside={(*}{*)},caption={Giả mã của KMP song song},label={ma:giama}]
+lps $\leftarrow$ buildLPS(P)
+K $\leftarrow \lceil (N-M+1)/C \rceil$
+(*\textrm{\textbf{song song} với mọi khối}*) c = 0 .. K-1 (*\textrm{(chia tĩnh cho các luồng):}*)
+    L $\leftarrow$ c * C
+    R $\leftarrow$ min(L + C, N - M + 1)
+    E $\leftarrow$ min(N, R + M - 1)
+    (*\textrm{quét}*) T[L..E) (*\textrm{bằng KMP, bắt đầu với}*) j = 0:
+        (*\textrm{dừng nếu}*) i - j >= R
+        (*\textrm{ghi vị trí}*) q (*\textrm{vào vector riêng của luồng nếu khớp và}*) q < R
+(*\textrm{nối các vector theo thứ tự số hiệu luồng}*)
 \end{lstlisting}
 
 \section{Mô hình thời gian}
 Thời gian bản trên RAM có thể viết thành
-\[ T_p \approx T_{\text{đọc}} + T_{\text{LPS}} + \max_{t} \sum_{c \in K_t} c_b\,(E_c - L_c) + T_{\text{gộp}}, \]
-trong đó $K_t$ là tập khối của luồng $t$ và $c_b$ là chi phí mỗi byte. Công thức cho thấy ba nguồn làm speedup thấp hơn $p$: phần đọc và gộp tuần tự; số khối không chia hết cho số luồng; và $c_b$ khác nhau giữa các nhân.
+\begin{equation}\label{ct:mohinh}
+T_p \approx T_{\text{đọc}} + T_{\text{LPS}} + \max_{t} \sum_{c \in K_t} \beta_t\,(E_c - L_c) + T_{\text{gộp}},
+\end{equation}
+trong đó $K_t$ là tập khối của luồng $t$ và $\beta_t$ là chi phí mỗi byte trên lõi đang chạy luồng $t$. \Ct{mohinh} cho thấy ba nguồn làm speedup thấp hơn $p$: phần đọc và gộp tuần tự; số khối không chia hết cho số luồng; và $\beta_t$ khác nhau giữa các lõi.

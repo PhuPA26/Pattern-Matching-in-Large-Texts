@@ -1,15 +1,19 @@
-\begin{table}[H]\centering\footnotesize
-\begin{tabular}{|c|cccc|cccc|}
-\hline
- & \multicolumn{4}{c|}{\ma{par}} & \multicolumn{4}{c|}{\ma{stream}} \\
-$p$ & $T$ (s) & $S_p$ & $E_p$ & MiB/s & $T$ (s) & $S_p$ & $E_p$ & MiB/s \\ \hline
-seq & 2,043 & 1 & 1 & 467 & -- & -- & -- & -- \\ \hline
-1 & 1,715 & 1,19 & 1,19 & 556 & 1,507 & 1,36 & 1,36 & 633 \\
-2 & 1,257 & 1,62 & 0,81 & 759 & 0,466 & 4,39 & 2,19 & 2048 \\
-4 & 0,796 & 2,57 & 0,64 & 1199 & 0,249 & 8,21 & 2,05 & 3834 \\
-8 & 0,674 & 3,03 & 0,38 & 1415 & 0,199 & 10,25 & 1,28 & 4784 \\
-12 & 0,642 & 3,18 & 0,27 & 1485 & 0,190 & 10,72 & 0,89 & 5007 \\
-\hline
-\end{tabular}
-\caption{enwik9 954 MiB, thời gian tổng, $C = 1$ MiB}
+% Tệp sinh tự động bởi sinh_so_lieu.py, không sửa tay
+\begin{table}[!htbp]
+\caption{Kết quả trên dữ liệu enwik9 954 MiB (máy B)}\label{tab:enwik}
+\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{\ma{par}} & \multicolumn{5}{c}{\ma{stream}} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+$p$ & $T$ (s) & IQR & $S_p$ & $E_p$ & MiB/s & $T$ (s) & IQR & $S_p$ & $E_p$ & MiB/s \\
+\midrule
+seq & 2,043 & 0,154 & 1,00 & 1,00 & 467 & -- & -- & -- & -- & -- \\
+1 & 1,715 & 0,147 & 1,19 & 1,19 & 556 & 1,507 & 0,930 & 1,36 & 1,36 & 633 \\
+2 & 1,257 & 0,389 & 1,62 & 0,81 & 759 & 0,466 & 0,003 & 4,39 & 2,19 & 2048 \\
+4 & 0,796 & 0,194 & 2,57 & 0,64 & 1199 & 0,249 & 0,003 & 8,21 & 2,05 & 3834 \\
+8 & 0,674 & 0,098 & 3,03 & 0,38 & 1415 & 0,199 & 0,005 & 10,25 & 1,28 & 4784 \\
+12 & 0,642 & 0,036 & 3,18 & 0,27 & 1485 & 0,190 & 0,001 & 10,72 & 0,89 & 5007 \\
+\bottomrule
+\end{tabular*}
+\ghichu{Thời gian tổng, $C = 1$~MiB; MiB/s là lượng văn bản quét được mỗi giây.}
 \end{table}

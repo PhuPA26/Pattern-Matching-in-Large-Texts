@@ -1,50 +1,66 @@
-\chapter{Kiểm thử và kiểm chứng}
+\chapter{Kiểm thử và kiểm chứng}\label{ch:kiemthu}
 
 \section{Bộ kiểm thử}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3\linewidth}|>{\raggedright\arraybackslash}p{0.62\linewidth}|}
-\toprule
-\textbf{Chương trình} & \textbf{Nội dung} \\ \midrule\endhead
-\maurl{test_file_reader} & Đọc toàn bộ và theo vùng, cắt ở cuối tệp, giữ nguyên CRLF và byte 0, nhiều luồng đọc đồng thời, tên tệp tiếng Việt \\ \midrule
-\maurl{test_search_correctness} & Ba bản KMP so với ca viết tay, bộ ca cố định và 600 chuỗi ngẫu nhiên, đối chiếu tìm vét cạn; kích thước khối quanh $M$ để ép mẫu cắt qua ranh giới; khối cực lớn và hết bộ nhớ giả lập; 1--8 luồng \\ \midrule
-\maurl{test_dot_product} & Kết quả chính xác với số nguyên, sai số tương đối $\le 10^{-9}$ với số thực, 1--12 luồng \\ \midrule
-\maurl{test_race_condition} & Chạy lặp tới 64 luồng (256 luồng cho ca ít khối), dữ liệu khớp dày đặc, so chính xác với bản tuần tự \\
-\bottomrule
-\caption{Các chương trình kiểm thử}
-\end{longtable}
+Bộ kiểm thử gồm bốn chương trình, chạy bằng CTest (\tb{test}). Cả bốn đều qua trên máy A ngày 22/12/2026. Sau khi mã được sửa ngày 25/12/2026, bộ kiểm thử được chạy lại ngày 27/12/2026 trên mã của commit \ma{3c66091} (GCC 13.2.0) và vẫn qua toàn bộ.
 
-Cả bốn chương trình đều qua. Số kiểm tra in ra lần lượt là 74, 30\,446, 30 và 2401.
+\begin{table}[!htbp]
+\caption{Các chương trình kiểm thử}\label{tab:test}
+\small\begin{tabularx}{\linewidth}{@{}L{5.2cm}Yr@{}}
+\toprule
+Chương trình & Nội dung & Số kiểm tra\\ \midrule
+\maurl{test_file_reader} & Đọc toàn bộ và theo vùng, cắt ở cuối tệp, giữ nguyên CRLF và byte 0, nhiều luồng đọc đồng thời, tên tệp tiếng Việt & 74\\ \addlinespace
+\maurl{test_search_correctness} & Ba bản KMP so với ca viết tay, bộ ca cố định và 600 chuỗi ngẫu nhiên; khối quanh $M$ để ép mẫu cắt qua ranh giới; khối cực lớn; hết bộ nhớ giả lập; 1–8 luồng & 30\,446\\ \addlinespace
+\maurl{test_dot_product} & Kết quả chính xác với số nguyên, sai số tương đối $\le 10^{-9}$ với số thực, 1–12 luồng & 30\\ \addlinespace
+\maurl{test_race_condition} & Chạy lặp tới 64 luồng (256 luồng cho ca ít khối), dữ liệu khớp dày đặc, so chính xác với bản tuần tự & 2\,401\\
+\bottomrule
+\end{tabularx}
+\ghichu{Số kiểm tra do chương trình in ra trong lần chạy ngày 27/12/2026.}
+\end{table}
 
 \input{chuong/bs-kiemthu}
 
-\section{Phân tích race condition}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.34\linewidth}|>{\raggedright\arraybackslash}p{0.58\linewidth}|}
+\section{Phân tích race condition}\label{muc:race}
+Race condition xảy ra khi ít nhất hai luồng cùng truy cập một vùng nhớ, có luồng ghi, và không có đồng bộ. Nhóm liệt kê mọi biến dùng trong các vùng song song và xếp vào ba loại: chỉ đọc, riêng từng luồng, ghi chung có đồng bộ. \Tb{race} cho thấy không có biến nào ghi chung mà thiếu đồng bộ.
+
+\begin{table}[!htbp]
+\caption{Phân loại dữ liệu trong các vùng song song}\label{tab:race}
+\small\begin{tabularx}{\linewidth}{@{}L{4.8cm}L{3.3cm}Y@{}}
 \toprule
-\textbf{Dữ liệu} & \textbf{Cách bảo đảm an toàn} \\ \midrule\endhead
-\ma{text}, \ma{pattern}, \ma{lps}, \ma{A}, \ma{B} & Chỉ đọc trong vùng song song \\ \midrule
-\ma{parts[tid]} & Cấp phát đủ phần tử trước vùng song song, mỗi luồng chỉ ghi phần tử của mình \\ \midrule
-\ma{reader}, \ma{buffer} & Khai báo trong vùng song song, riêng từng luồng \\ \midrule
-\ma{error}, \ma{failed}, \ma{errorMessage} & Trong vùng song song chỉ đọc và ghi bên trong \ma{critical} \\ \midrule
-\ma{ok} & Khai báo trong vùng song song, riêng từng luồng \\ \midrule
-\ma{sum} & \ma{reduction} \\
+Dữ liệu & Loại & Cách bảo đảm an toàn\\ \midrule
+\ma{text}, \ma{pattern}, \ma{lps}, \ma{A}, \ma{B} & Chỉ đọc & Không luồng nào ghi trong vùng song song\\ \addlinespace
+\ma{parts[tid]}, \ma{ioSeconds[tid]} & Riêng từng luồng & Cấp phát đủ phần tử trước vùng song song, mỗi luồng chỉ ghi phần tử của mình\\ \addlinespace
+\ma{reader}, \ma{buffer}, \ma{ok} & Riêng từng luồng & Khai báo trong vùng song song\\ \addlinespace
+\ma{error}, \ma{failed}, \ma{errorMessage} & Ghi chung & Chỉ đọc và ghi bên trong \ma{critical}\\ \addlinespace
+\ma{sum} & Ghi chung & \ma{reduction}\\
 \bottomrule
-\caption{Phân loại dữ liệu trong các vùng song song}
-\end{longtable}
-Barrier ngầm ở cuối vùng song song bảo đảm mọi luồng đã ghi xong trước khi luồng chính nối kết quả. Các đối tượng vector trong \ma{parts} nằm sát nhau nên có thể xảy ra \emph{false sharing} khi số lần khớp rất lớn; kết quả vẫn đúng, chỉ chậm hơn.
+\end{tabularx}
+\end{table}
+
+Barrier ngầm ở cuối vùng song song bảo đảm mọi luồng đã ghi xong trước khi luồng chính nối kết quả. Các đối tượng vector trong \ma{parts} nằm sát nhau nên có thể xảy ra false sharing khi số lần khớp rất lớn; kết quả vẫn đúng, chỉ chậm hơn.
 
 \section{Cài lỗi có chủ đích}
-Để chứng minh bộ kiểm thử đủ nhạy, script \maurl{scripts/run_race_mutants.ps1} sửa một dòng trong bản sao của mã rồi chạy lại kiểm thử. Cả 4 đột biến đều bị phát hiện.
+Script \maurl{scripts/run_race_mutants.ps1} kiểm tra độ nhạy của bộ kiểm thử: nó sửa một dòng trong bản sao của mã rồi chạy lại \maurl{test_race_condition}. Cả bốn đột biến đều bị phát hiện (\tb{dotbien}).
 
-\begin{longtable}{|c|>{\raggedright\arraybackslash}p{0.52\linewidth}|>{\raggedright\arraybackslash}p{0.33\linewidth}|}
+\begin{table}[!htbp]
+\caption{Các đột biến và kết quả phát hiện}\label{tab:dotbien}
+\small\begin{tabularx}{\linewidth}{@{}lYL{3.4cm}L{4.4cm}@{}}
 \toprule
-\textbf{\#} & \textbf{Đột biến} & \textbf{Loại lỗi} \\ \midrule\endhead
-M1 & Mọi luồng ghi vào chung \ma{parts[0]} & Data race trên vector \\ \midrule
-M2 & Đổi \ma{schedule(static)} thành \ma{schedule(dynamic)} & Sai thứ tự kết quả \\ \midrule
-M3 & Khai báo bộ đệm \ma{static}, dùng chung & Data race trên bộ đệm \\ \midrule
-M4 & Bỏ \ma{reduction}, để \ma{sum} dùng chung & Mất phép cộng \\
+ & Đột biến & Loại lỗi & Biểu hiện\\ \midrule
+M1 & Mọi luồng ghi vào chung \ma{parts[0]} & Data race trên vector & Dừng đột ngột, mã \ma{0xC0000374} (hỏng heap)\\ \addlinespace
+M2 & \ma{schedule(static)} thành \ma{schedule(dynamic)} & Sai thứ tự kết quả & Không kết thúc trong 180 s\\ \addlinespace
+M3 & Khai báo bộ đệm \ma{static}, dùng chung & Data race trên bộ đệm & Dừng đột ngột, mã \ma{0xC0000409}\\ \addlinespace
+M4 & Bỏ \ma{reduction}, để \ma{sum} dùng chung & Mất phép cộng & 278 trên 2\,401 kiểm tra sai\\
 \bottomrule
-\caption{Các đột biến dùng để kiểm tra bộ kiểm thử}
-\end{longtable}
-Kiểm thử stress chỉ giảm rủi ro chứ không chứng minh tuyệt đối không có race; lập luận chính vẫn là bảng phân loại dữ liệu ở trên. Nhóm chưa chạy công cụ ThreadSanitizer.
+\end{tabularx}
+\ghichu{Lần chạy ngày 27/12/2026. M1, M3, M4 là lỗi tranh chấp nên biểu hiện có thể khác nhau giữa các lần chạy. Script coi việc chạy quá 180 s là phát hiện được, vì vậy lần chạy này chưa trực tiếp cho thấy M2 làm sai thứ tự.}
+\end{table}
 
-\section{Đối chiếu trong lúc đo}
-Lượt khởi động của cả 218 cấu hình được so với đáp án tạo độc lập (\maurl{data/ground_truth}); 1\,090 lượt đo sau đó được so mã băm vị trí với lượt đầu. Không cấu hình nào sai.
+Kiểm thử stress chỉ giảm rủi ro chứ không chứng minh tuyệt đối không có race; lập luận chính vẫn là \tb{race}. Nhóm chưa chạy công cụ phát hiện race tự động như ThreadSanitizer \parencite{tsan} vì các máy Windows của nhóm chưa có môi trường phù hợp.
+
+\section{Đối chiếu trong lúc đo}\label{muc:doichieudo}
+Mỗi cấu hình có một lượt khởi động và 5 lượt đo. Chương trình băm dãy vị trí của từng lượt và so với lượt khởi động.
+\begin{itemize}
+\item \textbf{Máy B:} lượt khởi động của cả 218 cấu hình được so từng vị trí với đáp án tạo độc lập; cả 218 đều đúng. Mã băm của 1\,090 lượt đo trùng với lượt khởi động.
+\item \textbf{Máy A:} khi đo không có tệp đáp án nên lượt khởi động không được so trực tiếp. Mã băm của 820 lượt đo trùng với lượt khởi động, và ở cả bốn kích thước, số lần khớp cùng mã băm trùng với kết quả đã đối chiếu trên máy B.
+\item \textbf{Nguồn bên ngoài:} chương trình tìm được 243\,426 lần xuất hiện của \ma{<title>} trong enwik9, đúng bằng số tiêu đề bài viết mà \textcite{mahoney2011} công bố.
+\end{itemize}

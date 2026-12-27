@@ -1,199 +1,122 @@
-\usepackage[titles]{tocloft}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T5]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{lmodern}
-\else
-  \usepackage{fontspec}
-\fi
-\usepackage[vietnamese]{babel}
-\usepackage{textcomp}
-
-\usepackage{xcolor}
-\definecolor{mau}{HTML}{0269AB}
-\usepackage{graphicx}
-\usepackage[export]{adjustbox}
-\usepackage{tikz}
-\usetikzlibrary{positioning,fit,arrows.meta,shapes.symbols,shapes.geometric,calc}
-\usepackage{array,longtable,booktabs}
-\usepackage{etoolbox}
-\usepackage{float}
-\usepackage{flafter}
-\usepackage[section]{placeins}
-\usepackage{enumitem}
-\usepackage{indentfirst}
-\usepackage{fancyhdr}
-\usepackage{titlesec}
-\usepackage[font=normalsize,labelfont=normalfont,labelsep=colon,skip=10pt]{caption}
-\PassOptionsToPackage{obeyspaces,spaces}{url}
-\usepackage[hidelinks,unicode]{hyperref}
-
-% Tên tệp, hàm: chỉ ngắt dòng sau dấu, không ngắt giữa từ
-\DeclareUrlCommand\maurl{\urlstyle{tt}\def\UrlBreaks{\do\/\do\_\do\.\do\,\do\(\do\-\do\{}\def\UrlBigBreaks{}}
-\setlength{\tabcolsep}{4.5pt}
-
-\setlength{\parindent}{14.5pt}
-\setlength{\parskip}{6pt}
-\setlength{\LTcapwidth}{\linewidth}
-\setlength{\tabcolsep}{4pt}
-% Bảng kẻ ô, chú thích đặt dưới bảng
-\captionsetup[table]{position=below}
-\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
-\setlength{\heavyrulewidth}{0.4pt}\setlength{\lightrulewidth}{0.4pt}
-\renewcommand{\arraystretch}{1.25}
-\setlength{\LTpre}{10pt}
-\setlength{\LTpost}{12pt}
-
-% Tên gọi tiếng Việt
-\addto\captionsvietnamese{%
-  \renewcommand{\contentsname}{Mục lục}%
-  \renewcommand{\listfigurename}{Danh sách hình vẽ}%
-  \renewcommand{\listtablename}{Danh sách bảng}%
-  \renewcommand{\figurename}{Hình}%
-  \renewcommand{\tablename}{Bảng}%
-  \renewcommand{\bibname}{Tài liệu tham khảo}%
-  \renewcommand{\appendixname}{Phụ lục}%
-  \renewcommand{\chaptername}{Chương}}
-
-% Tên bảng, cột, tệp, hàm trong mã nguồn (gõ dấu gạch dưới bình thường)
-\newcommand{\ma}[1]{\texttt{\detokenize{#1}}}
-% Bảng hai cột cho đặc tả use case
-\newenvironment{dacta}[1]{\gdef\tendacta{#1}\Needspace{8\baselineskip}%
-\begin{longtable}{|>{\bfseries\raggedright\arraybackslash}p{0.165\linewidth}|>{\raggedright\arraybackslash}p{0.775\linewidth}|}
-\toprule}{\bottomrule\nopagebreak
-\caption[]{\tendacta}\end{longtable}}
-
-% Ô thông tin chờ điền
-\newcommand{\dienvao}[1]{\textcolor{gray}{\itshape[#1]}}
-
-% Danh sách
-\setlist{itemsep=7pt,topsep=7pt,parsep=0pt,partopsep=0pt}
-\setlist[itemize]{label=\textcolor{mau}{\textbullet},leftmargin=30pt,labelsep=8pt}
-\setlist[enumerate]{label=\textcolor{mau}{\bfseries\arabic*.},leftmargin=30pt,labelsep=7pt}
-
-% Tiêu đề chương: hình thoi chứa số chương, tên chương và đường kẻ dưới
-\newcommand{\chapbanner}[2]{%
-  \begin{tikzpicture}[baseline=(ten.north)]
-    \node[anchor=north west,inner xsep=0pt,inner ysep=5.5pt,text width=363bp,align=left,minimum height=34.5bp,
-          font=\sffamily\bfseries\fontsize{17.28}{26}\selectfont] (ten) at (51.5bp,0) {\strut #2\strut};
-    \draw[mau,line width=0.8pt] (ten.south west) -- (ten.south east);
-    \fill[mau] (0,0 |- ten.west) -- (19bp,0 |- ten.north) -- (38bp,0 |- ten.west) -- (19bp,0 |- ten.south) -- cycle;
-    \node[text=white,font=\sffamily\bfseries\fontsize{17.28}{20}\selectfont,inner sep=0pt] at (19bp,0 |- ten.west) {#1};
-  \end{tikzpicture}}
-\titleformat{\chapter}[block]{\normalfont}{}{0pt}{\chapbanner{\thechapter}}
-\titleformat{name=\chapter,numberless}[block]{\normalfont}{}{0pt}{\chapbanner{}}
-\titlespacing*{\chapter}{0pt}{0pt}{8pt}
-\titleformat{\section}{\color{mau}\bfseries\fontsize{14.4}{18}\selectfont}{\thesection}{0.5em}{}
-\titleformat{\subsection}{\color{mau}\bfseries\normalsize}{\thesubsection}{0.6em}{}
-\titleformat{\subsubsection}{\bfseries\normalsize}{\thesubsubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{20pt plus 4pt minus 4pt}{11pt}
-\titlespacing*{\subsection}{0pt}{16pt plus 4pt minus 3pt}{8pt}
-\titlespacing*{\subsubsection}{0pt}{12pt plus 2pt}{5pt}
-\setcounter{secnumdepth}{3}
-\setcounter{tocdepth}{2}
-\setlength{\cftbeforechapskip}{0.8em}
-\setlength{\cftbeforesecskip}{-0.8pt}
-\setlength{\cftbeforesubsecskip}{-0.8pt}
-\usepackage{needspace}
+% ===== Khổ giấy, phông chữ =====
+\usepackage[a4paper,margin=2.54cm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{DejaVuSansMono}[Path=fonts/,Extension=.ttf,Scale=0.8,
+  BoldFont=*-Bold,ItalicFont=*-Oblique,BoldItalicFont=*-BoldOblique]
+\usepackage{graphicx,xcolor}
+\usepackage{ragged2e}
+\linespread{1.4}
+\setlength{\RaggedRightRightskip}{0pt plus 5em}\setlength{\RaggedRightParindent}{1.27cm}
+\RaggedRight
+\hyphenpenalty=10000 \exhyphenpenalty=1000 \binoppenalty=10000 \relpenalty=10000
+\setlength{\parskip}{0pt}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
 \raggedbottom
-\setlength{\emergencystretch}{2.5em}
-\widowpenalty=10000
-\clubpenalty=10000
-\renewcommand{\topfraction}{0.95}
-\renewcommand{\bottomfraction}{0.95}
-\renewcommand{\textfraction}{0.05}
-\renewcommand{\floatpagefraction}{0.75}
-\setcounter{topnumber}{4}\setcounter{bottomnumber}{4}\setcounter{totalnumber}{6}
-\setlength{\textfloatsep}{12pt plus 4pt}\setlength{\floatsep}{10pt plus 4pt}\setlength{\intextsep}{10pt plus 4pt}
 
-% Tiêu đề đoạn không đánh số
-\newcommand{\tieude}[1]{\par\addvspace{6pt}\noindent{\bfseries #1}\par\nopagebreak\vspace{2pt}}
+\definecolor{chinh}{HTML}{1F4E79}   % xanh đậm: liên kết, tên đề tài
+\definecolor{vien}{HTML}{8B1A2B}    % đỏ đậm: khung bìa
+\definecolor{nenma}{HTML}{F6F7F9}
+\definecolor{cam}{HTML}{C55A11}
 
-% Chân trang theo mẫu: dải mũi tên chứa số trang ở mép ngoài, đường kẻ và dòng chữ; không có đầu trang
-\newcommand{\sotrang}{\sffamily\bfseries\color{white}\thepage}
-\newcommand{\chanle}{\begin{tikzpicture}[remember picture,overlay]
-  \coordinate (p) at ([yshift=54.5bp]current page.south east);
-  \fill[mau] (p) ++(0,8.6bp) -- ++(-91bp,0) -- ++(-8bp,-8.6bp) -- ++(8bp,-8.6bp) -- ++(91bp,0) -- cycle;
-  \draw[mau,line width=1pt] (p) ++(-98bp,0) -- ([xshift=2.5cm,yshift=54.5bp]current page.south west);
-  \node[inner sep=0pt] at ([xshift=-84bp]p) {\sotrang};
-  \node[anchor=base west,inner sep=0pt,text=mau,font=\sffamily\bfseries] at ([xshift=2.5cm,yshift=38.5bp]current page.south west) {\ChanTrangLe};
-\end{tikzpicture}}
-\newcommand{\chanchan}{\begin{tikzpicture}[remember picture,overlay]
-  \coordinate (p) at ([yshift=54.5bp]current page.south west);
-  \fill[mau] (p) ++(0,8.6bp) -- ++(91bp,0) -- ++(8bp,-8.6bp) -- ++(-8bp,-8.6bp) -- ++(-91bp,0) -- cycle;
-  \draw[mau,line width=1pt] (p) ++(98bp,0) -- ([xshift=-2.5cm,yshift=54.5bp]current page.south east);
-  \node[inner sep=0pt] at ([xshift=84bp]p) {\sotrang};
-  \node[anchor=base east,inner sep=0pt,text=mau,font=\sffamily\bfseries] at ([xshift=-2.5cm,yshift=38.5bp]current page.south east) {\ChanTrangChan};
-\end{tikzpicture}}
+% ===== Đầu trang: chỉ số trang ở góc phải =====
+\usepackage{fancyhdr}
+\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
 \pagestyle{fancy}
-\fancyhf{}
-\fancyfoot[LO]{\chanle}
-\fancyfoot[LE]{\chanchan}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-% Trang đầu chương dùng cùng kiểu với các trang khác trong phần hiện tại
-\makeatletter\renewcommand{\ps@plain}{}\makeatother
 
-% Hình lấy từ tệp hinh.pdf (mỗi trang của hinh.pdf là một sơ đồ)
-\newcommand{\caohinh}{0.42\textheight} % chiều cao tối đa của hình, đổi được theo từng mục
-\newcommand{\hinh}[2]{%
-  \begin{figure}[!htbp]
-  \centering
-  \IfFileExists{hinh.pdf}{%
-    \includegraphics[page=#1,width=\linewidth,height=\caohinh,keepaspectratio]{hinh.pdf}}{%
-    \fbox{\parbox[c][3cm][c]{0.8\linewidth}{\centering Chưa tải tệp \texttt{hinh.pdf} (sơ đồ số #1)}}}
-  \caption{#2}
-  \end{figure}}
+% ===== Tiêu đề kiểu APA =====
+\usepackage{titlesec}
+\renewcommand{\chaptername}{Chương}\renewcommand{\appendixname}{Phụ lục}
+\titleformat{\chapter}[block]{\centering\bfseries\large}{\chaptertitlename\ \thechapter.}{0.5em}{}
+\titlespacing{\chapter}{0pt}{-18pt}{10pt}
+\titleformat{\section}{\RaggedRight\bfseries}{\thesection}{0.6em}{}
+\titlespacing{\section}{0pt}{12pt plus 3pt}{3pt}
+\titleformat{\subsection}{\RaggedRight\bfseries\itshape}{\thesubsection}{0.6em}{}
+\titlespacing{\subsection}{0pt}{9pt plus 2pt}{2pt}
+\setcounter{secnumdepth}{2}\setcounter{tocdepth}{2}
 
-% Lệnh phụ nếu muốn xoay ngang một vài hình trong hinh.pdf
-\newcommand{\hinhngang}[2]{%
-  \begin{figure}[!htbp]
-  \centering
-  \IfFileExists{hinh.pdf}{%
-    \includegraphics[page=#1, angle=90,width=\linewidth,height=0.86\textheight,keepaspectratio]{hinh.pdf}}{%
-    \fbox{\parbox[c][3cm][c]{0.8\linewidth}{\centering Chưa tải tệp \texttt{hinh.pdf} (sơ đồ số #1)}}}
-  \caption{#2}
-  \end{figure}}
-
-% Từ điển dữ liệu (Phụ lục C)
-\newcommand{\bangdl}[1]{\par\addvspace{8pt}\Needspace{9\baselineskip}\noindent{\color{mau}\ttfamily\bfseries #1}\par\nopagebreak}
-\newenvironment{rangbuoc}{\par\vspace{-2pt}\begingroup\footnotesize\ttfamily\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{1pt}}{\par\endgroup\vspace{4pt}}
-% Hai hình đặt cạnh nhau
-\newcommand{\hinhdoi}[4]{%
-  \begin{figure}[!htbp]
-  \begin{minipage}[b]{0.48\linewidth}\centering
-    \includegraphics[page=#1,max width=\linewidth,max height=0.4\textheight]{hinh.pdf}\caption{#2}
-  \end{minipage}\hfill
-  \begin{minipage}[b]{0.48\linewidth}\centering
-    \includegraphics[page=#3,max width=\linewidth,max height=0.4\textheight]{hinh.pdf}\caption{#4}
-  \end{minipage}
-  \end{figure}}
-
-% Hình đặt đúng chỗ, không trôi
-\newcommand{\hinhtai}[2]{\begin{figure}[H]\centering\includegraphics[page=#1,width=\linewidth,height=\caohinh,keepaspectratio]{hinh.pdf}\caption{#2}\end{figure}}
-
-% Ảnh chụp màn hình và sơ đồ để riêng trong thư mục anh/
-\newcommand{\anh}[2]{\begin{figure}[!htbp]\centering{\setlength{\fboxsep}{0pt}\color{mau!40}\fbox{\includegraphics[width=0.86\linewidth,height=\caohinh,keepaspectratio]{anh/#1}}}\caption{#2}\end{figure}}
-\newcommand{\anhtai}[2]{\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=\caohinh,keepaspectratio]{anh/#1}\caption{#2}\end{figure}}
-% Hai ảnh điện thoại cạnh nhau: tệp 1, chú thích 1, tệp 2, chú thích 2
-\newcommand{\anhdoi}[4]{\begin{figure}[!htbp]\centering
-  \begin{minipage}[t]{0.47\linewidth}\centering{\setlength{\fboxsep}{0pt}\color{mau!40}\fbox{\includegraphics[width=0.8\linewidth,height=0.42\textheight,keepaspectratio]{anh/#1}}}\caption{#2}\end{minipage}\hfill
-  \begin{minipage}[t]{0.47\linewidth}\centering{\setlength{\fboxsep}{0pt}\color{mau!40}\fbox{\includegraphics[width=0.8\linewidth,height=0.42\textheight,keepaspectratio]{anh/#3}}}\caption{#4}\end{minipage}
-  \end{figure}}
-
-% Chữ trong bảng nhỏ hơn chữ thường (10pt so với 12pt)
-\newcommand{\cobang}{\footnotesize}
-\AtBeginEnvironment{longtable}{\cobang}
-
-% Bốn ảnh điện thoại trên một hàng
-\newcommand{\khunganh}[2]{{\setlength{\fboxsep}{0pt}\color{mau!40}\fbox{\includegraphics[width=#1\linewidth]{anh/#2}}}}
-\newcommand{\anhbon}[5]{\begin{figure}[!htbp]\centering\khunganh{0.225}{#1}\hfill\khunganh{0.225}{#2}\hfill\khunganh{0.225}{#3}\hfill\khunganh{0.225}{#4}\caption{#5}\end{figure}}
-
-% Không cho ngắt trang giữa đường kẻ cuối bảng và chú thích
+% Các trang danh sách: tự đặt tiêu đề và đưa vào mục lục
 \makeatletter
-\renewcommand{\bottomrule}{\noalign{\nobreak}\multispan\LT@cols\unskip\leaders\hrule height\heavyrulewidth\hfill\cr\noalign{\nobreak\vskip\belowrulesep}}
+\newcommand{\chuongdau}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\danhsach}[2]{\chuongdau{#1}\begingroup\linespread{1.15}\selectfont
+  \renewcommand{\chapter}{\@gobbletwo}\let\@mkboth\@gobbletwo #2\endgroup}
+\renewcommand*\l@figure{\@dottedtocline{1}{0em}{2.6em}}
+\let\l@table\l@figure\AtBeginDocument{\let\l@lstlisting\l@figure}
 \makeatother
 
-% Như \hinh nhưng cắt dòng tiêu đề in sẵn ở mép trên của sơ đồ
-\newcommand{\hinhcat}[2]{\begin{figure}[!htbp]\centering\includegraphics[page=#1,trim=0 0 0 21,clip,width=\linewidth,height=\caohinh,keepaspectratio]{hinh.pdf}\caption{#2}\end{figure}}
+% ===== Danh sách, bảng, hình =====
+\usepackage{enumitem}
+\setlist{leftmargin=1.27cm,itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlist[itemize,1]{label=\textbullet}
+\usepackage{booktabs,tabularx,longtable,array,float,needspace}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\newcommand{\otrai}{\setlength{\RaggedRightParindent}{0pt}\RaggedRight\arraybackslash}
+\newcolumntype{L}[1]{>{\otrai}p{#1}}
+\newcolumntype{Y}{>{\otrai}X}
+\AtBeginEnvironment{tabular}{\linespread{1.08}\selectfont}
+\AtBeginEnvironment{tabular*}{\linespread{1.08}\selectfont}
+\AtBeginEnvironment{tabularx}{\linespread{1.08}\selectfont}
+\setlength{\intextsep}{14pt plus 4pt}\setlength{\textfloatsep}{16pt plus 4pt}\setlength{\floatsep}{14pt plus 4pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+
+% Chú thích APA: số in đậm, tên in nghiêng ở dòng dưới, đặt phía trên bảng/hình
+\usepackage{caption}
+\DeclareCaptionLabelSeparator{xuong}{\\[1pt]}
+\captionsetup{labelfont=bf,textfont=it,labelsep=xuong,justification=RaggedRight,singlelinecheck=false,
+  position=above,skip=5pt,font={stretch=1.1}}
+\renewcommand{\figurename}{Hình}\renewcommand{\tablename}{Bảng}
+\newcommand{\ghichu}[1]{\par\vspace{4pt}{\RaggedRight\footnotesize\linespread{1.1}\selectfont\noindent\emph{Ghi chú.} #1\par}}
+% \bieudo{tệp}{nhãn}{tên}{ghi chú}
+\newcommand{\bieudo}[4]{\begin{figure}[!htbp]\caption{#3}\label{hinh:#2}
+  \includegraphics[width=\linewidth]{hinh/#1}\ghichu{#4}\end{figure}}
+
+% ===== Mã nguồn =====
+\usepackage{listings}
+\lstset{language=C++,basicstyle=\ttfamily\footnotesize\linespread{1.1}\selectfont,
+  keywordstyle=\color{chinh}\bfseries,commentstyle=\color{black!55}\itshape\rmfamily,texcl=true,
+  morekeywords={size_t,uint64_t},
+  numbers=left,numberstyle=\tiny\color{black!45},numbersep=8pt,
+  backgroundcolor=\color{nenma},frame=single,rulecolor=\color{black!20},framesep=5pt,
+  xleftmargin=22pt,xrightmargin=6pt,breaklines=true,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,aboveskip=10pt,belowskip=12pt,captionpos=t}
+\renewcommand{\lstlistingname}{Đoạn mã}
+\renewcommand{\lstlistlistingname}{Danh sách đoạn mã}
+\DeclareRobustCommand{\ma}[1]{\texttt{\detokenize{#1}}}
+
+% ===== Sơ đồ =====
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\tikzset{hop/.style={draw=chinh,rounded corners=2pt,fill=chinh!8,align=center,font=\small\linespread{1}\selectfont,inner sep=5pt},
+  hopcam/.style={hop,draw=cam,fill=cam!10},mui/.style={-{Stealth[length=5pt]},draw=black!65,semithick}}
+
+% ===== Trích dẫn APA 7 =====
+\usepackage{csquotes}
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{tailieu.bib}
+\DefineBibliographyStrings{english}{and={và},andothers={và cộng sự}}
+\setlength{\bibhang}{1.27cm}\setlength{\bibitemsep}{4pt}
+
+% ===== Liên kết và tham chiếu chéo =====
+\usepackage[unicode,colorlinks=true,allcolors=chinh,bookmarksnumbered,pdftitle={Tìm kiếm mẫu trong văn bản lớn}]{hyperref}
+% Đường dẫn: phông mã, chỉ ngắt dòng sau dấu /
+\ExplSyntaxOn
+\NewDocumentCommand{\maurl}{m}{\tl_set:Ne \l_tmpa_tl {\tl_to_str:n{#1}}\tl_replace_all:Nnn \l_tmpa_tl {/}{/\allowbreak}\texttt{\l_tmpa_tl}}
+\ExplSyntaxOff
+\urlstyle{same}
+\newcommand{\thamchieu}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\newcommand{\tb}[1]{\thamchieu{bảng}{tab:#1}}   \newcommand{\Tb}[1]{\thamchieu{Bảng}{tab:#1}}
+\newcommand{\hinhs}[1]{\thamchieu{hình}{hinh:#1}} \newcommand{\Hinhs}[1]{\thamchieu{Hình}{hinh:#1}}
+\newcommand{\dm}[1]{\thamchieu{đoạn mã}{ma:#1}}  \newcommand{\Dm}[1]{\thamchieu{Đoạn mã}{ma:#1}}
+\newcommand{\muc}[1]{\thamchieu{mục}{muc:#1}}    \newcommand{\ch}[1]{\thamchieu{chương}{ch:#1}} \newcommand{\Ch}[1]{\thamchieu{Chương}{ch:#1}}
+\newcommand{\pl}[1]{\thamchieu{phụ lục}{pl:#1}}  \newcommand{\Pl}[1]{\thamchieu{Phụ lục}{pl:#1}}
+\newcommand{\ct}[1]{\hyperref[ct:#1]{công thức~(\ref*{ct:#1})}}
+\newcommand{\Ct}[1]{\hyperref[ct:#1]{Công thức~(\ref*{ct:#1})}}
+\newcommand{\bd}[1]{\thamchieu{bổ đề}{bd:#1}}
+
+\newtheoremstyle{bode}{8pt}{4pt}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{bode}\newtheorem{bode}{Bổ đề}[chapter]
+\renewcommand{\proofname}{Chứng minh}

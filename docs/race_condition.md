@@ -95,12 +95,16 @@ Vì sao các lựa chọn này giúp lộ race:
 
 ### Kết quả
 
-Chạy trên máy ghi trong `results/environment.md` rồi dán nguyên văn kết quả vào đây
-(nên chạy ít nhất 3 lần liên tiếp):
+Chạy 3 lần liên tiếp ngày 27/12/2026 trên mã ở commit 3c66091, GCC 13.2.0, laptop Intel Core i9-10885H
+(16 CPU logic, không phải hai máy đo hiệu năng). Cả 3 lần in ra giống nhau:
 
 ```
-(dán kết quả của .\build\test_race_condition.exe)
+Da chay 2398 lan ham song song (toi da 64 luong, may co 16 CPU logic)
+[PASS] test_race_condition: 2401 kiểm tra
 ```
+
+Trên máy Ultra 7 155H, test này cũng qua ngày 22/12/2026, trước lần sửa mã 25/12
+(`results/ultra7-155h/ctest.txt`).
 
 Kết quả đạt yêu cầu khi mọi lần chạy đều in `[PASS] test_race_condition: 2401 kiểm tra`.
 
@@ -113,12 +117,14 @@ rồi chạy. Code trong repo không bị sửa. Script tự làm toàn bộ cá
 powershell -ExecutionPolicy Bypass -File scripts/run_race_mutants.ps1
 ```
 
-| # | Đột biến | Loại lỗi | Kết quả mong đợi | Kết quả khi chạy (điền) |
+| # | Đột biến | Loại lỗi | Kết quả mong đợi | Kết quả khi chạy |
 |---|---|---|---|---|
-| M1 | KMPParallel: mọi luồng `push_back` vào **cùng** `parts[0]` | Data race trên vector | Crash (hỏng bộ nhớ) hoặc FAIL | |
-| M2 | KMPParallel: `schedule(static)` → `schedule(dynamic)` | Sai thứ tự kết quả | FAIL: đủ số vị trí nhưng sai thứ tự | |
-| M3 | KMPStreaming: `buffer` thành `static` (mọi luồng dùng chung) | Data race trên bộ đệm | FAIL: thừa/thiếu vị trí, có thể kèm lỗi đọc | |
-| M4 | DotProduct: `reduction(+ : sum)` → `shared(sum)` | Lost update | FAIL: tổng lệch so với bản tuần tự | |
+| M1 | KMPParallel: mọi luồng `push_back` vào **cùng** `parts[0]` | Data race trên vector | Crash (hỏng bộ nhớ) hoặc FAIL | Crash, mã thoát 0xC0000374 (hỏng heap) |
+| M2 | KMPParallel: `schedule(static)` → `schedule(dynamic)` | Sai thứ tự kết quả | FAIL: đủ số vị trí nhưng sai thứ tự | Không xong trong 180 s, bị dừng và tính là phát hiện; chưa quan sát được FAIL do sai thứ tự |
+| M3 | KMPStreaming: `buffer` thành `static` (mọi luồng dùng chung) | Data race trên bộ đệm | FAIL: thừa/thiếu vị trí, có thể kèm lỗi đọc | Crash, mã thoát 0xC0000409 |
+| M4 | DotProduct: `reduction(+ : sum)` → `shared(sum)` | Lost update | FAIL: tổng lệch so với bản tuần tự | FAIL: 278/2401 kiểm tra sai |
+
+Chạy ngày 27/12/2026 trên cùng laptop i9-10885H: phát hiện 4/4.
 
 Nếu cả 4 đột biến đều bị phát hiện thì test đủ nhạy với các kiểu race có thể xảy ra
 trong code này. Chi tiết từng lần chạy nằm ở `build/mutants/mutant*.out.txt` và `*.err.txt`.
@@ -126,8 +132,8 @@ trong code này. Chi tiết từng lần chạy nằm ở `build/mutants/mutant*
 ## 4. Kết luận
 
 - Phân tích không tìm thấy biến nào bị nhiều luồng ghi mà không có đồng bộ.
-- Test stress: (điền số lần chạy và kết quả).
-- Cài lỗi có chủ đích: (điền số đột biến bị phát hiện / 4).
+- Test stress: chạy 3 lần, mỗi lần 2401 kiểm tra, đều qua.
+- Cài lỗi có chủ đích: phát hiện 4/4 đột biến, trong đó M2 được tính do chạy quá 180 s.
 
 Giới hạn: test stress chỉ giảm rủi ro chứ không chứng minh tuyệt đối là không có race.
 Một race có thể chỉ lộ ra trên máy hoặc trình biên dịch khác. Phần phân tích ở mục 1

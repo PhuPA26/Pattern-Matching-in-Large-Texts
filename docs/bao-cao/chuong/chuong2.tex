@@ -1,41 +1,49 @@
-\chapter{Cơ sở lý thuyết}
+\chapter{Cơ sở lý thuyết}\label{ch:lythuyet}
 
-\section{Thuật toán Knuth--Morris--Pratt}
-Tìm vét cạn thử từng vị trí và tốn $O(NM)$ trong trường hợp xấu. KMP \cite{kmp1977} tránh so sánh lại nhờ bảng LPS của mẫu: $\mathrm{lps}[i]$ là độ dài tiền tố thực sự dài nhất của $P[0..i]$ đồng thời là hậu tố của nó.
+\section{Thuật toán Knuth–Morris–Pratt}
+Tìm vét cạn thử từng vị trí và tốn $O(NM)$ trong trường hợp xấu. Thuật toán của \textcite{kmp1977} tránh so sánh lại nhờ bảng LPS của mẫu: $\mathrm{lps}[i]$ là độ dài tiền tố thực sự dài nhất của $P[0..i]$ đồng thời là hậu tố của nó. \Tb{lps} cho một ví dụ.
 
-\begin{table}[H]\centering
-\begin{tabular}{|c|ccccccccc|}
-\hline
-$i$ & 0&1&2&3&4&5&6&7&8\\ \hline
-$P[i]$ & A&B&A&B&C&A&B&A&B\\ \hline
+\begin{table}[!htbp]
+\caption{Bảng LPS của mẫu ABABCABAB}\label{tab:lps}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\toprule
+$i$ & 0&1&2&3&4&5&6&7&8\\ \midrule
+$P[i]$ & A&B&A&B&C&A&B&A&B\\
 $\mathrm{lps}[i]$ & 0&0&1&2&0&1&2&3&4\\
-\hline
-\end{tabular}
-\caption{Bảng LPS của mẫu ABABCABAB}
+\bottomrule
+\end{tabular*}
 \end{table}
 
-Khi quét, $j$ là số ký tự đầu của mẫu đang khớp. Gặp ký tự không khớp thì $j \gets \mathrm{lps}[j-1]$, còn con trỏ văn bản không bao giờ lùi. Sau một lần khớp đủ, $j \gets \mathrm{lps}[M-1]$ (không về 0) nên vẫn bắt được các lần khớp chồng lấn. Xây bảng LPS tốn $O(M)$, quét tốn $O(N)$ với tối đa $2N$ phép so sánh.
-
-Các thuật toán khác cho cùng bài toán là Rabin--Karp \cite{karp1987} (so bằng hàm băm) và Aho--Corasick \cite{aho1975} (nhiều mẫu trong một lần quét). Nhóm chọn KMP vì thời gian trường hợp xấu là tuyến tính và trạng thái chỉ gồm một số nguyên.
+Khi quét, $j$ là số ký tự đầu của mẫu đang khớp. Gặp ký tự không khớp thì $j \gets \mathrm{lps}[j-1]$, còn con trỏ văn bản không bao giờ lùi. Sau một lần khớp đủ, $j \gets \mathrm{lps}[M-1]$ thay vì về 0, nên thuật toán vẫn bắt được các lần khớp chồng lấn.
 
 \input{chuong/bs-lythuyet}
 
 \section{OpenMP}
-OpenMP \cite{openmp52} là giao diện lập trình song song cho bộ nhớ chia sẻ, dùng chỉ thị biên dịch theo mô hình fork--join. Các thành phần nhóm sử dụng:
+OpenMP là giao diện lập trình song song cho bộ nhớ chia sẻ, dùng chỉ thị biên dịch theo mô hình fork–join \parencite{dagum1998}. Trình biên dịch của nhóm hỗ trợ bản 4.5 \parencite{openmp45}; các chỉ thị nhóm dùng vẫn giữ nguyên trong bản 5.2 \parencite{openmp52}:
 \begin{itemize}
-\item \texttt{\#pragma omp parallel}: tạo một nhóm luồng.
-\item \texttt{\#pragma omp for schedule(static)}: chia các vòng lặp thành các dải liên tiếp theo thứ tự số hiệu luồng.
-\item \ma{reduction(+:sum)}: mỗi luồng cộng vào bản sao riêng, gộp một lần ở cuối.
-\item \texttt{\#pragma omp critical}: đoạn mã mỗi lúc chỉ một luồng chạy.
+\item \texttt{\#pragma omp parallel} tạo một nhóm luồng.
+\item \texttt{\#pragma omp for schedule(static)} chia các vòng lặp thành các dải liên tiếp theo thứ tự số hiệu luồng.
+\item \ma{reduction(+:sum)} cho mỗi luồng cộng vào một bản sao riêng, gộp một lần ở cuối.
+\item \texttt{\#pragma omp critical} đánh dấu đoạn mã mỗi lúc chỉ một luồng chạy.
 \end{itemize}
 
 \input{chuong/bs-openmp}
 
 \section{Phương pháp thiết kế PCAM}
-Foster \cite{foster1995} chia việc thiết kế chương trình song song thành bốn bước: phân hoạch (Partitioning), giao tiếp (Communication), gộp nhóm (Agglomeration) và ánh xạ (Mapping). Chương 3 đi theo đúng trình tự này.
+\textcite{foster1995} chia việc thiết kế chương trình song song thành bốn bước: phân hoạch (Partitioning), giao tiếp (Communication), gộp nhóm (Agglomeration) và ánh xạ (Mapping). Hai bước đầu tìm mức song song tối đa của bài toán, hai bước sau điều chỉnh theo máy thật để giảm chi phí. \Ch{thietke} đi theo đúng trình tự này.
 
 \section{Các độ đo hiệu năng}
-Với $T_{\text{seq}}$ là thời gian bản tuần tự và $T_p$ là thời gian bản song song trên $p$ luồng:
-\[ S_p = \frac{T_{\text{seq}}}{T_p}, \qquad E_p = \frac{S_p}{p}. \]
-Nếu phần không song song hóa được chiếm tỉ lệ $f$ của thời gian tuần tự thì định luật Amdahl cho chặn trên
-\[ S_p \le \frac{1}{f + (1-f)/p} \le \frac{1}{f}. \]
+Với $T_{\text{seq}}$ là thời gian bản tuần tự và $T_p$ là thời gian bản song song trên $p$ luồng, speedup và efficiency là
+\begin{equation}\label{ct:speedup}
+S_p = \frac{T_{\text{seq}}}{T_p}, \qquad E_p = \frac{S_p}{p}.
+\end{equation}
+Nếu phần không song song hóa được chiếm tỉ lệ $f$ của thời gian tuần tự, định luật \textcite{amdahl1967} cho chặn trên
+\begin{equation}\label{ct:amdahl}
+S_p \le \frac{1}{f + (1-f)/p} \le \frac{1}{f}.
+\end{equation}
+Chặn này xét bài toán có kích thước cố định. \textcite{gustafson1988} chỉ ra rằng khi kích thước bài toán tăng theo số bộ xử lý, tỉ lệ phần tuần tự thường giảm và speedup có thể tiếp tục tăng. Vì vậy \ch{thucnghiem} đo theo cả số luồng lẫn kích thước dữ liệu.
+
+Với bài toán đọc nhiều mà tính ít, băng thông bộ nhớ mới là giới hạn. Mô hình Roofline của \textcite{williams2009} diễn đạt điều đó bằng cường độ tính toán $I$ (số phép tính trên mỗi byte đọc từ bộ nhớ):
+\begin{equation}\label{ct:roofline}
+\text{hiệu năng đạt được} \le \min(\text{hiệu năng tính đỉnh},\; I \times \text{băng thông bộ nhớ}).
+\end{equation}

@@ -113,7 +113,7 @@ Lý do chọn ánh xạ tĩnh:
 
 Số luồng thực dùng là min(p, K): không tạo luồng không có việc.
 
-Hạn chế: máy thực nghiệm dùng CPU lai i5-12450HX gồm 4 P-core và 4 E-core, tổng 12 luồng.
+Hạn chế: cả hai máy thực nghiệm đều dùng CPU lai: Core Ultra 7 155H (6 P-core, 8 E-core, 2 LP E-core; 22 luồng logic) và i5-12450HX (4 P-core, 4 E-core; 12 luồng logic).
 Ánh xạ tĩnh chia việc **bằng nhau**, nên luồng chạy trên E-core (chậm hơn) sẽ về đích sau,
 và thời gian chung bằng thời gian của luồng chậm nhất. `schedule(dynamic)` sẽ cân bằng tốt
 hơn nhưng làm mất thứ tự kết quả: khi đó phải sắp xếp, hoặc lưu kết quả theo từng khối rồi
@@ -277,55 +277,64 @@ khi tệp đã nằm trong page cache.
 
 **Tích vô hướng.** Speedup bị chặn bởi băng thông bộ nhớ (mục 5).
 
-Bảng số liệu dưới đây **điền từ** `results/summary_search.csv` và `results/summary_dot.csv`
-(do `scripts/plot_results.py` tạo từ `results/raw/*.csv`). Biểu đồ nằm trong `results/charts/`.
+Số liệu dưới đây đo trên máy Core Ultra 7 155H, là trung vị của 5 lượt đo, lấy từ
+`results/ultra7-155h/summary_search.csv` và `summary_dot.csv` (do `scripts/plot_results.py` tạo từ số liệu thô).
+Biểu đồ nằm trong `results/ultra7-155h/charts/`. Phân tích đầy đủ ở chương 6 của báo cáo (`docs/bao-cao/main.pdf`).
 
 ### 7.1 KMP: speedup theo số luồng
 
-Corpus (điền), tệp (điền) MB, C = 1 MiB, (điền) mẫu. Biểu đồ: `speedup_vs_threads_*.png`,
-`efficiency_vs_threads_*.png`.
+Corpus english, tệp 200 MiB, C = 1 MiB, 1 mẫu. Biểu đồ: `speedup_vs_threads_english200_p1.png`,
+`efficiency_vs_threads_english200_p1.png`.
 
 | Luồng | `par` search_s | speedup_search | efficiency | `par` total_s | speedup_total | `stream` total_s | speedup_total |
 |---|---|---|---|---|---|---|---|
-| 1 (seq) | | 1 | 1 | | 1 | | |
-| 2 | | | | | | | |
-| 4 | | | | | | | |
-| 8 | | | | | | | |
-| 12 | | | | | | | |
+| seq | 0,577 | 1 | 1 | 0,663 | 1 | – | – |
+| 1 | 0,590 | 0,98 | 0,98 | 0,677 | 0,98 | 0,610 | 1,09 |
+| 2 | 0,294 | 1,96 | 0,98 | 0,379 | 1,75 | 0,304 | 2,18 |
+| 4 | 0,156 | 3,70 | 0,93 | 0,239 | 2,77 | 0,161 | 4,13 |
+| 8 | 0,092 | 6,31 | 0,79 | 0,178 | 3,72 | 0,093 | 7,09 |
+| 12 | 0,080 | 7,22 | 0,60 | 0,169 | 3,93 | 0,078 | 8,50 |
 
 ### 7.2 KMP: ảnh hưởng của chunkSize
 
-p = (điền). Biểu đồ: `time_vs_chunk_*.png`.
+p = 12. Biểu đồ: `time_vs_chunk_english200_p1.png`.
 
 | C | `par` search_s | `stream` total_s |
 |---|---|---|
-| 64 KiB | | |
-| 1 MiB | | |
-| 4 MiB | | |
+| 64 KiB | 0,075 | 0,081 |
+| 256 KiB | 0,072 | 0,076 |
+| 1 MiB | 0,080 | 0,078 |
+| 4 MiB | 0,089 | 0,089 |
 
 ### 7.3 RAM so với đọc theo khối
 
-Biểu đồ: `read_all_vs_stream_*.png`. Ghi rõ đây là cache nóng (tệp đã nằm trong page cache
-của Windows), không phải đọc đĩa lạnh.
+Ở 12 luồng, C = 1 MiB, `stream` mất 0,078 s so với 0,169 s của `par`. Biểu đồ:
+`read_all_vs_stream_english200_p1.png`. Đây là cache nóng (tệp đã nằm trong page cache của Windows),
+không phải đọc đĩa lạnh.
 
 ### 7.4 Tích vô hướng
 
 Biểu đồ: `dot_speedup_vs_threads.png`, `dot_time_vs_n.png`.
 
-| n | Luồng | compute_s (median) | speedup | efficiency | rel_err |
+| n | Luồng | compute_s (median) | speedup | efficiency | rel_err lớn nhất |
 |---|---|---|---|---|---|
-| | 1 (seq) | | 1 | 1 | |
-| | 2 | | | | |
-| | 4 | | | | |
-| | 8 | | | | |
+| 5·10⁷ | seq | 0,0344 | 1,00 | 1,00 | 3.6e−13 |
+| 5·10⁷ | 1 | 0,0363 | 0,95 | 0,95 | 3.6e−13 |
+| 5·10⁷ | 2 | 0,0226 | 1,52 | 0,76 | 1.0e−13 |
+| 5·10⁷ | 4 | 0,0158 | 2,18 | 0,55 | 6.4e−14 |
+| 5·10⁷ | 8 | 0,0123 | 2,79 | 0,35 | 6.0e−14 |
+| 5·10⁷ | 12 | 0,0108 | 3,18 | 0,26 | 6.0e−14 |
 
-### 7.5 Câu hỏi cần trả lời khi phân tích
+### 7.5 Nhận xét
 
-1. Speedup KMP tăng tuyến tính tới bao nhiêu luồng? Sau 4 luồng (hết P-core) tăng chậm lại
-   bao nhiêu? Ánh xạ tĩnh trên CPU lai có phải nguyên nhân không (mục 2.4)?
-2. `speedup_total` thấp hơn `speedup_search` bao nhiêu? Phần đọc tệp tuần tự chiếm bao
-   nhiêu phần trăm (Amdahl)?
-3. C nào cho thời gian tốt nhất? C quá nhỏ làm chậm streaming bao nhiêu (nhiều lời gọi đọc)?
-4. Tích vô hướng bão hòa ở mấy luồng? Ước lượng băng thông đạt được: 16n / compute_s
-   (byte/s), so với băng thông lý thuyết của RAM trong `results/environment.md`.
-5. Sai số tương đối (`rel_err`) của bản song song so với bản tuần tự.
+1. Speedup phần tìm gần tuyến tính tới 4 luồng (efficiency 0,93), rồi giảm còn 0,79 ở 8 luồng và
+   0,60 ở 12 luồng. Máy có 6 P-core, nên phần tăng thêm phải đến từ E-core hoặc Hyper-Threading.
+   Ánh xạ tĩnh trên CPU lai (mục 2.4) là lời giải thích hợp lý, nhưng nhóm chưa ghim luồng để kiểm chứng.
+2. Ở 12 luồng, `speedup_total` của `par` là 3,93, còn `speedup_search` là 7,22. Đọc tệp chiếm
+   f ≈ 12,3% thời gian tuần tự, nên theo Amdahl speedup tổng ở 12 luồng không quá 5,1.
+3. Ở 12 luồng, C = 256 KiB nhanh nhất cho cả hai bản. Với `stream`, C = 64 KiB chỉ chậm hơn
+   khoảng 6%, còn C = 4 MiB chậm hơn khoảng 16%.
+4. Tích vô hướng với n = 5·10⁷ vẫn tăng tới 12 luồng nhưng efficiency chỉ còn 0,26. Băng thông đạt được
+   16n / compute_s ≈ 74 GB/s. Kết quả phù hợp với dự đoán bị giới hạn bởi băng thông bộ nhớ (mục 5).
+5. Sai số tương đối lớn nhất so với tổng tham chiếu ở n = 5·10⁷ là 3.6e-13 với bản tuần tự và 6.0e-14 với 12 luồng,
+   thấp hơn nhiều so với ngưỡng 1e-9 của bộ kiểm thử.

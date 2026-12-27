@@ -1,32 +1,42 @@
 \section{Dữ liệu, thư viện ngoài và giấy phép}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.2\linewidth}|>{\raggedright\arraybackslash}p{0.3\linewidth}|>{\raggedright\arraybackslash}p{0.42\linewidth}|}
+\Tb{nguon} liệt kê các thành phần không do nhóm viết. Chi tiết nguồn dữ liệu, đường dẫn tải và mã băm nằm trong \maurl{data/SOURCES.md} và \maurl{data/manifest.json}.
+
+\begin{table}[!htbp]
+\caption{Dữ liệu, thư viện ngoài và điều kiện sử dụng}\label{tab:nguon}
+\small\begin{tabularx}{\linewidth}{@{}L{3.1cm}L{4.6cm}Y@{}}
 \toprule
-\textbf{Thành phần} & \textbf{Nguồn} & \textbf{Điều kiện sử dụng} \\ \midrule\endhead
-\ma{english}, \ma{dna}, \ma{sources} & Pizza\&Chili \cite{pizzachili} & Tổng hợp từ nhiều nguồn có điều khoản riêng, trang không công bố giấy phép chung; nhóm ghi công, không phân phối lại trong kho \\ \midrule
-\ma{enwik9} & M. Mahoney, \maurl{mattmahoney.net/dc/textdata.html} & Ảnh chụp Wikipedia tiếng Anh 3/2006, thời kỳ giấy phép GFDL \\ \midrule
-OpenMP, libgomp & GCC \cite{openmp52} & GPL v3 kèm ngoại lệ GCC Runtime Library \\ \midrule
-matplotlib, numpy & Gói Python, chỉ dùng trong script & Giấy phép mã nguồn mở (matplotlib License, BSD-3-Clause) \\
+Thành phần & Nguồn & Điều kiện sử dụng\\ \midrule
+\ma{english}, \ma{dna}, \ma{sources} & Pizza\&Chili \parencite{pizzachili,ferragina2009} & Tổng hợp từ nhiều nguồn có điều khoản riêng, trang không công bố giấy phép chung; nhóm ghi công và không phân phối lại trong kho\\ \addlinespace
+\ma{enwik9} & \textcite{mahoney2011} & Ảnh chụp Wikipedia tiếng Anh tháng 3/2006, thời kỳ giấy phép GFDL\\ \addlinespace
+libgomp (OpenMP) & \textcite{libgomp} & GPL v3 kèm ngoại lệ thư viện chạy của GCC \parencite{gccexception}\\ \addlinespace
+Matplotlib, NumPy & \textcite{hunter2007}; \textcite{harris2020} & Giấy phép nguồn mở (Matplotlib License, BSD-3-Clause); chỉ dùng trong script\\
 \bottomrule
-\caption{Thành phần bên ngoài}
-\end{longtable}
-Chi tiết nguồn dữ liệu nằm trong \maurl{data/SOURCES.md}.
+\end{tabularx}
+\end{table}
 
 \section{Đối chiếu với yêu cầu đồ án}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.56\linewidth}|>{\raggedright\arraybackslash}p{0.36\linewidth}|}
+\Tb{doichieu} liệt kê các yêu cầu của đồ án và nơi trình bày trong báo cáo.
+
+\begin{table}[!htbp]
+\caption{Yêu cầu của đồ án và vị trí trong báo cáo}\label{tab:doichieu}
+\small\begin{tabularx}{\linewidth}{@{}YL{5.4cm}@{}}
 \toprule
-\textbf{Yêu cầu} & \textbf{Vị trí} \\ \midrule\endhead
-A1. Tích vô hướng hai vector & Chương 3, 4, 6 \\ \midrule
-Chủ đề 7: tìm mọi vị trí của một hoặc nhiều mẫu, KMP theo khối & Chương 1--4 \\ \midrule
-Xử lý mẫu cắt qua ranh giới khối, kiểm chứng vị trí & Chương 3, 5 \\ \midrule
-So sánh đọc toàn bộ với đọc theo khối & Chương 3, 6 \\ \midrule
-Thiết kế theo PCAM & Chương 3 \\ \midrule
-Phiên bản tuần tự và song song & Chương 4 \\ \midrule
-Thời gian tổng và theo phạm vi; speedup, efficiency & Chương 6 \\ \midrule
-Từ 3 kích thước dữ liệu, mỗi cấu hình từ 5 lượt, trung vị và độ phân tán & Chương 6, phụ lục C \\ \midrule
-Môi trường thực nghiệm & Chương 6 \\ \midrule
-Script, bộ kiểm thử, cách tái lập & Chương 5, phụ lục A \\ \midrule
-Khai báo sử dụng AI & Phụ lục B \\ \midrule
-Đóng góp thành viên & Phân công và đánh giá thành viên \\
+Yêu cầu & Vị trí\\ \midrule
+A1. Tích vô hướng hai vector & \muc{pcamdot}, \muc{cddot}, \muc{tndot}\\
+Chủ đề 7: tìm mọi vị trí của một hoặc nhiều mẫu, KMP theo khối & \ch{thietke}, \ch{caidat}, \muc{dulieu}\\
+Xử lý mẫu cắt qua ranh giới khối & \muc{tinhdung}, \muc{ranhgioi}\\
+Kiểm chứng vị trí & \ch{kiemthu}\\
+So sánh đọc toàn bộ với đọc theo khối & \muc{stream}, \muc{doctep}\\
+Thiết kế theo PCAM & \muc{pcam}, \muc{pcamdot}\\
+Phiên bản tuần tự và song song & \ch{caidat}\\
+Thời gian tổng và theo phạm vi (tính toán, khởi tạo, I/O) & \muc{phamvi}, \muc{tndot}\\
+Speedup, efficiency theo cách cài đặt, số luồng, quy mô dữ liệu & \muc{luong} đến \muc{dulieu}\\
+Từ 3 kích thước dữ liệu, mỗi cấu hình từ 5 lượt, trung vị và độ phân tán & \muc{ppdo}, \muc{phantan}, \pl{solieu}\\
+Môi trường thực nghiệm & \muc{moitruong}\\
+Script, bộ kiểm thử, cách tái lập & \ch{kiemthu}, \pl{chay}\\
+Nguồn và giấy phép thư viện ngoài & \tb{nguon}\\
+Khai báo sử dụng AI & \pl{ai}\\
+Đóng góp thành viên, lịch sử Git & \tb{phancong}, \maurl{CONTRIBUTIONS.md}\\
 \bottomrule
-\caption{Đối chiếu yêu cầu và nội dung báo cáo}
-\end{longtable}
+\end{tabularx}
+\end{table}

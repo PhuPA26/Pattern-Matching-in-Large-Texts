@@ -1,10 +1,33 @@
 # Đóng góp của từng thành viên
 
-Mỗi thành viên commit bằng tài khoản GitHub riêng và tự viết mục của mình.
+Mỗi thành viên commit bằng tài khoản GitHub riêng và chịu trách nhiệm về mục của mình.
 
-## TV1 — (TV1 tự điền)
+## TV1 — Bùi Tiến Đạt, MSSV 202418866 - tài khoản Git `datbui0977`
 
-## TV2 — (TV2 tự điền)
+Vai trò: thuật toán tuần tự, số liệu benchmark trên máy i5-12450HX, slide.
+
+| Sản phẩm | Commit |
+|---|---|
+| `include/search/KMPCore.h`: vòng quét KMP dùng chung cho bản tuần tự và song song | f161fa2 |
+| `src/search/KMPSequential.cpp`: bảng LPS và KMP tuần tự | 87bc4ae |
+| `src/vector/DotProductSequential.cpp`: tích vô hướng tuần tự | a283383 |
+| `src/search/KMPParallel.cpp`: sửa tràn số khi tính số khối với `chunkSize` lớn | e48e4e8 |
+| `results/environment.md`, biểu đồ benchmark trên i5-12450HX | 9218c14, 2893b3c, d721b2a |
+| Slide: `slide-chu-de-7-ban-sua/` | 9393f47, ddfa1b5, 5a5b0c2, 9ef497d |
+
+## TV2 — Phạm Anh Phú, MSSV 202418960 - tài khoản Git `PhuPA26`
+
+Vai trò: thuật toán song song với OpenMP, thiết kế PCAM, kiểm tra race condition, báo cáo.
+
+| Sản phẩm | Commit |
+|---|---|
+| `src/search/KMPParallel.cpp`: KMP song song trên RAM; `src/search/KMPStreaming.cpp`: KMP song song đọc theo khối; dừng sớm trong `include/search/KMPCore.h` | 5fc74ea |
+| `src/vector/DotProductParallel.cpp`: tích vô hướng song song | 0c0069f |
+| `tests/test_race_condition.cpp`, `scripts/run_race_mutants.ps1` | 9142e34 |
+| `docs/bao_cao_TV2_PCAM.md`, `docs/openmp_phan_hoach.md`, `docs/race_condition.md` | 9142e34 |
+| Xử lý ngoại lệ trong `searchKMPParallel`, kiểm tra tham số `--chunk`, bổ sung test | a5ec1d8 |
+| Sửa slide, bổ sung test với C = 6 và 3 luồng; xuất lại PDF slide | ab624ea, 3745027 |
+| Báo cáo LaTeX: `docs/bao-cao/` | a823fce, 3c66091 |
 
 ## TV3 — Trần Văn Quyết, MSSV 202418976 — tài khoản Git `tranvanquyet-06`
 

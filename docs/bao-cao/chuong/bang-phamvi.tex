@@ -1,0 +1,16 @@
+% Tệp sinh tự động bởi sinh_so_lieu.py, không sửa tay
+\begin{table}[!htbp]
+\caption{Thời gian theo phạm vi trên máy A (english 200 MiB, một mẫu)}\label{tab:phamvi}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Chế độ & $p$ & Đọc tệp (s) & Dựng LPS (ms) & Tìm (s) & Gộp (ms) & Tổng (s) \\
+\midrule
+\ma{seq} & 1 & 0,082 & 0,0042 & 0,577 & -- & 0,663 \\
+\ma{par} & 1 & 0,081 & 0,0040 & 0,590 & 2,78 & 0,677 \\
+\ma{par} & 12 & 0,083 & 0,0041 & 0,080 & 3,53 & 0,169 \\
+\ma{stream} & 1 & trong tìm & 0,0005 & 0,610 & 2,77 & 0,610 \\
+\ma{stream} & 12 & trong tìm & 0,0004 & 0,078 & 3,59 & 0,078 \\
+\bottomrule
+\end{tabular*}
+\ghichu{$C = 1$~MiB. Cột \emph{Tìm} đã gồm dựng LPS và gộp. Mỗi ô là trung vị riêng của 5 lượt đo nên tổng các cột có thể lệch nhẹ so với cột \emph{Tổng}.}
+\end{table}

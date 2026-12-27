@@ -1,15 +1,19 @@
-\begin{table}[H]\centering\footnotesize
-\begin{tabular}{|c|cccc|cccc|}
-\hline
- & \multicolumn{4}{c|}{\ma{par}} & \multicolumn{4}{c|}{\ma{stream}} \\
-$p$ & $T$ (s) & $S_p$ & $E_p$ & MiB/s & $T$ (s) & $S_p$ & $E_p$ & MiB/s \\ \hline
-seq & 0,255 & 1 & 1 & 784 & -- & -- & -- & -- \\ \hline
-1 & 0,248 & 1,03 & 1,03 & 806 & 0,177 & 1,44 & 1,44 & 1129 \\
-2 & 0,178 & 1,43 & 0,72 & 1122 & 0,093 & 2,74 & 1,37 & 2146 \\
-4 & 0,153 & 1,67 & 0,42 & 1310 & 0,051 & 4,98 & 1,24 & 3902 \\
-8 & 0,142 & 1,80 & 0,22 & 1411 & 0,045 & 5,70 & 0,71 & 4466 \\
-12 & 0,134 & 1,91 & 0,16 & 1496 & 0,044 & 5,73 & 0,48 & 4497 \\
-\hline
-\end{tabular}
-\caption{sources 200 MiB, thời gian tổng, $C = 1$ MiB}
+% Tệp sinh tự động bởi sinh_so_lieu.py, không sửa tay
+\begin{table}[!htbp]
+\caption{Kết quả trên dữ liệu sources 200 MiB (máy B)}\label{tab:sources}
+\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{\ma{par}} & \multicolumn{5}{c}{\ma{stream}} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+$p$ & $T$ (s) & IQR & $S_p$ & $E_p$ & MiB/s & $T$ (s) & IQR & $S_p$ & $E_p$ & MiB/s \\
+\midrule
+seq & 0,255 & 0,001 & 1,00 & 1,00 & 784 & -- & -- & -- & -- & -- \\
+1 & 0,248 & 0,007 & 1,03 & 1,03 & 806 & 0,177 & 0,000 & 1,44 & 1,44 & 1129 \\
+2 & 0,178 & 0,004 & 1,43 & 0,72 & 1122 & 0,093 & 0,001 & 2,74 & 1,37 & 2146 \\
+4 & 0,153 & 0,011 & 1,67 & 0,42 & 1310 & 0,051 & 0,003 & 4,98 & 1,24 & 3902 \\
+8 & 0,142 & 0,003 & 1,80 & 0,22 & 1411 & 0,045 & 0,002 & 5,70 & 0,71 & 4466 \\
+12 & 0,134 & 0,002 & 1,91 & 0,16 & 1496 & 0,044 & 0,001 & 5,73 & 0,48 & 4497 \\
+\bottomrule
+\end{tabular*}
+\ghichu{Thời gian tổng, $C = 1$~MiB; MiB/s là lượng văn bản quét được mỗi giây.}
 \end{table}
