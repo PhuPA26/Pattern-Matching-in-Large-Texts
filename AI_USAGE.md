@@ -49,10 +49,10 @@
 - Công cụ/mô hình: Claude Code (Claude Sonnet 5.6)
 - Mục đích: Rà soát và sửa báo cáo theo yêu cầu đồ án.
 - Prompt hoặc tóm tắt prompt: "Dựa vào file yêu cầu sửa lại báo cáo" (kèm tệp đề bài).
-- Kết quả: Thêm bảng thời gian theo phạm vi, bảng độ phân tán và efficiency của tích vô hướng, thư viện và phiên bản, nguồn và giấy phép, bảng đối chiếu yêu cầu trong `docs/bao-cao`.
+- Kết quả: Thêm bảng thời gian theo phạm vi, bảng độ phân tán và efficiency của tích vô hướng, thư viện và phiên bản, nguồn và giấy phép, bảng đối chiếu yêu cầu trong `docs/bao-cao`; cập nhật chương 4, 5 theo code ở a5ec1d8.
 - Phần đã sử dụng: (điền)
 - Chỉnh sửa của nhóm: (điền)
-- Kiểm chứng: Bảng số sinh bằng script từ `results/summary_*.csv`. (Bổ sung phần nhóm tự kiểm tra.)
+- Kiểm chứng: Bảng số sinh bằng script từ `results/summary_*.csv`; build lại và chạy 4 chương trình kiểm thử, đều qua (74, 30446, 30, 2401 kiểm tra). (Bổ sung phần nhóm tự kiểm tra.)
 - Commit/issue liên quan: (điền)
 
 ## Tuyên bố

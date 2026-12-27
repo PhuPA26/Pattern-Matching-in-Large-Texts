@@ -35,33 +35,57 @@ for (size_t i = begin; i < end; ++i) {
 }
 \end{lstlisting}
 
-\Needspace{26\baselineskip}
+\Needspace{32\baselineskip}
 \section{KMP song song trên RAM}
 \begin{lstlisting}[caption={Phần lõi của searchKMPParallel}]
 std::vector<std::vector<size_t>> parts(threads);  // ket qua rieng moi luong
+std::exception_ptr error;                         // loi dau tien, neu co
 #pragma omp parallel num_threads(threads)
 {
     std::vector<size_t>& local = parts[omp_get_thread_num()];
+    bool ok = true;
 #pragma omp for schedule(static)
     for (size_t c = 0; c < numChunks; ++c) {
+        if (!ok) continue;                        // khong duoc break
         const size_t start = c * chunkSize;
         const size_t end = start + std::min(chunkSize, totalPositions - start);
         const size_t scanEnd = std::min(end + m - 1, n);  // overlap M - 1
-        kmpScan(text.data(), start, scanEnd, end, 0, pattern, lps, local);
+        try {
+            kmpScan(text.data(), start, scanEnd, end, 0, pattern, lps, local);
+        } catch (...) {
+#pragma omp critical(kmp_parallel_error)
+            { if (!error) error = std::current_exception(); }
+            ok = false;
+        }
     }
 }
+if (error) std::rethrow_exception(error);         // nem lai o luong chinh
 for (const auto& p : parts)                       // noi theo thu tu luong
     result.insert(result.end(), p.begin(), p.end());
 \end{lstlisting}
-Biến \ma{end} được tính bằng \ma{start + min(chunkSize, totalPositions - start)} để không tràn số khi người dùng truyền kích thước khối rất lớn.
+Biến \ma{end} được tính bằng \ma{start + min(chunkSize, totalPositions - start)} để không tràn số khi người dùng truyền kích thước khối rất lớn. Số khối cũng được tính bằng phép chia lấy nguyên rồi cộng 1 nếu còn dư, thay vì cộng \ma{chunkSize - 1} trước khi chia.
+
+Ngoại lệ không được thoát khỏi vùng song song OpenMP (chương trình sẽ bị \ma{std::terminate}), trong khi \ma{push_back} có thể ném \ma{std::bad_alloc} khi hết bộ nhớ. Vì vậy mỗi luồng tự bắt lỗi, ghi lỗi đầu tiên trong \texttt{\#pragma omp critical}, bỏ qua các khối còn lại bằng \ma{continue}, và luồng chính ném lại lỗi sau vùng song song.
+
+\section{Mô-đun đọc tệp}
+\begin{itemize}
+\item Tệp được mở ở chế độ nhị phân nên ký tự CRLF và byte 0 giữ nguyên, vị trí byte không bị lệch.
+\item Định vị và lấy kích thước dùng \ma{_fseeki64}, \ma{_ftelli64} để xử lý tệp lớn hơn 2 GB.
+\item Trên Windows, đường dẫn UTF-8 được đổi sang UTF-16 và mở bằng \ma{_wfopen}, nhờ đó đọc được tên tệp tiếng Việt.
+\item Mỗi lần \ma{fread} tối đa 64 MiB; đọc thiếu do lỗi thì ném ngoại lệ kèm tên tệp.
+\item \ma{FileRangeReader} đóng tệp trong hàm hủy, cấm sao chép nhưng cho phép di chuyển, và không được chia sẻ giữa các luồng.
+\item Mẫu được lưu dạng hex (mỗi dòng một mẫu) nên chứa được cả ký tự xuống dòng và byte không phải UTF-8.
+\end{itemize}
 
 \section{KMP đọc theo khối}
 Mỗi luồng tạo một \ma{FileRangeReader} riêng (handle tệp riêng nên vị trí đọc không bị luồng khác thay đổi) và một bộ đệm dùng lại giữa các khối. Với mỗi khối, luồng gọi \ma{readAt(start, want, buffer)} rồi chạy \ma{kmpScan} trên bộ đệm với \ma{base = start}.
 
-Ngoại lệ không được thoát khỏi vùng song song OpenMP (chương trình sẽ bị \ma{std::terminate}). Vì vậy mỗi luồng tự bắt lỗi, ghi lỗi đầu tiên trong \texttt{\#pragma omp critical}, bỏ qua các khối còn lại bằng \ma{continue}, và luồng chính ném lại lỗi sau vùng song song.
+Lỗi mở hoặc đọc tệp được xử lý theo cùng cách với bản trên RAM; bản này lưu thông báo lỗi và ném lại dưới dạng \ma{std::runtime_error}.
 
+\Needspace{22\baselineskip}
 \input{chuong/bs-caidat}
 
+\Needspace{12\baselineskip}
 \section{Tích vô hướng}
 \begin{lstlisting}[caption={Tích vô hướng song song}]
 double sum = 0.0;

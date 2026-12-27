@@ -1,5 +1,5 @@
 \section{Các ca viết tay}
-Mỗi ca chạy trên cả ba phiên bản, với kích thước khối 1, 2, 3, 4, 5, 7, 64, $2^{20}$ và 1, 2, 4 luồng.
+Mỗi ca chạy trên cả ba phiên bản, với kích thước khối 1, 2, 3, 4, 5, 6, 7, 64, $2^{20}$ và 1, 2, 3, 4 luồng.
 
 \begin{longtable}{|l|l|l|>{\raggedright\arraybackslash}p{0.3\linewidth}|}
 \toprule
@@ -16,6 +16,12 @@ Mỗi ca chạy trên cả ba phiên bản, với kích thước khối 1, 2, 3,
 \caption{Một số ca kiểm thử viết tay}
 \end{longtable}
 Ngoài ra có ca chứa byte 0, ca chứa CRLF, kiểm tra bảng LPS của bốn mẫu và kiểm tra đầu vào không hợp lệ.
+
+\section{Khối cực lớn và hết bộ nhớ}
+\begin{itemize}
+\item \textbf{Khối cực lớn:} kích thước khối gần giới hạn của \ma{size_t} (\ma{SIZE_MAX}, \ma{SIZE_MAX - 1}, \ma{SIZE_MAX - 17}, \ma{SIZE_MAX / 2 + 1}) với 1, 2, 4 luồng. Ca này phát hiện lỗi tràn số khi tính số khối.
+\item \textbf{Hết bộ nhớ:} chương trình kiểm thử thay \ma{operator new} để từ chối mọi yêu cầu lớn hơn 64 KiB, rồi tìm mẫu \ma{a} trong 256 KiB ký tự \ma{a} với 1, 2, 4, 8 luồng. Hai bản song song phải ném ngoại lệ về nơi gọi thay vì làm dừng chương trình, và lần gọi sau đó phải cho kết quả đúng.
+\end{itemize}
 
 \section{Kiểm thử ngẫu nhiên}
 Chương trình sinh 600 cặp văn bản và mẫu với hạt giống cố định \ma{20261029}: bảng chữ cái 1 đến 4 ký tự, văn bản dài 0--300, mẫu dài 1--8. Bảng chữ nhỏ làm xuất hiện nhiều lần khớp và khớp một phần. Mỗi cặp được chạy với kích thước khối $1$, $M-1$, $M$, $M+1$, $M+3$, 37 và với 1, 2, 3, 8 luồng, so với tìm vét cạn.

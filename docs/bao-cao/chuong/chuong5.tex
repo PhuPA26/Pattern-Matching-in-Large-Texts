@@ -5,14 +5,14 @@
 \toprule
 \textbf{Chương trình} & \textbf{Nội dung} \\ \midrule\endhead
 \maurl{test_file_reader} & Đọc toàn bộ và theo vùng, cắt ở cuối tệp, giữ nguyên CRLF và byte 0, nhiều luồng đọc đồng thời, tên tệp tiếng Việt \\ \midrule
-\maurl{test_search_correctness} & Ba bản KMP so với ca viết tay, bộ ca cố định và 600 chuỗi ngẫu nhiên, đối chiếu tìm vét cạn; kích thước khối quanh $M$ để ép mẫu cắt qua ranh giới; 1--8 luồng \\ \midrule
+\maurl{test_search_correctness} & Ba bản KMP so với ca viết tay, bộ ca cố định và 600 chuỗi ngẫu nhiên, đối chiếu tìm vét cạn; kích thước khối quanh $M$ để ép mẫu cắt qua ranh giới; khối cực lớn và hết bộ nhớ giả lập; 1--8 luồng \\ \midrule
 \maurl{test_dot_product} & Kết quả chính xác với số nguyên, sai số tương đối $\le 10^{-9}$ với số thực, 1--12 luồng \\ \midrule
 \maurl{test_race_condition} & Chạy lặp tới 64 luồng (256 luồng cho ca ít khối), dữ liệu khớp dày đặc, so chính xác với bản tuần tự \\
 \bottomrule
 \caption{Các chương trình kiểm thử}
 \end{longtable}
 
-Cả bốn chương trình đều qua. Số kiểm tra in ra lần lượt là 74, 30\,117, 30 và 2401.
+Cả bốn chương trình đều qua. Số kiểm tra in ra lần lượt là 74, 30\,446, 30 và 2401.
 
 \input{chuong/bs-kiemthu}
 
@@ -23,7 +23,8 @@ Cả bốn chương trình đều qua. Số kiểm tra in ra lần lượt là 7
 \ma{text}, \ma{pattern}, \ma{lps}, \ma{A}, \ma{B} & Chỉ đọc trong vùng song song \\ \midrule
 \ma{parts[tid]} & Cấp phát đủ phần tử trước vùng song song, mỗi luồng chỉ ghi phần tử của mình \\ \midrule
 \ma{reader}, \ma{buffer} & Khai báo trong vùng song song, riêng từng luồng \\ \midrule
-\ma{failed}, \ma{errorMessage} & Chỉ ghi trong \ma{critical} \\ \midrule
+\ma{error}, \ma{failed}, \ma{errorMessage} & Trong vùng song song chỉ đọc và ghi bên trong \ma{critical} \\ \midrule
+\ma{ok} & Khai báo trong vùng song song, riêng từng luồng \\ \midrule
 \ma{sum} & \ma{reduction} \\
 \bottomrule
 \caption{Phân loại dữ liệu trong các vùng song song}
