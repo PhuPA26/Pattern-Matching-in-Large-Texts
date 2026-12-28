@@ -1,5 +1,5 @@
 \chapter{Khai báo sử dụng AI}\label{pl:ai}
-Nhóm có dùng ChatGPT \parencite{chatgpt} và Claude Code \parencite{claudecode}. \Tb{ai} tóm tắt các lần sử dụng; prompt và chi tiết từng lần nằm trong \maurl{AI_USAGE.md} của kho mã nguồn. Hai cuộc trò chuyện có liên kết chia sẻ làm minh chứng, ghi ở \tb{ailink}.
+Nhóm có dùng ChatGPT \parencite{chatgpt} và Claude Code \parencite{claudecode}. \Tb{ai} tóm tắt các lần sử dụng; prompt và chi tiết từng lần nằm trong \maurl{AI_USAGE.md} của kho mã nguồn. Ba cuộc trò chuyện có liên kết chia sẻ làm minh chứng, ghi ở \tb{ailink}.
 
 \begingroup\footnotesize\linespread{1.08}\selectfont
 \begin{longtable}{@{}L{2.5cm}L{2.3cm}L{5.2cm}L{4.6cm}@{}}
@@ -8,11 +8,11 @@ Nhóm có dùng ChatGPT \parencite{chatgpt} và Claude Code \parencite{claudecod
 \toprule Ngày, người dùng & Công cụ & Mục đích và kết quả & Kiểm chứng\\ \midrule\endhead
 \bottomrule\endfoot
 17/11/2026\newline Bùi Tiến Đạt & ChatGPT & Lập kế hoạch, chia việc, gợi ý thiết kế PCAM, giao diện hàm và cấu trúc thư mục & Phát hiện một ví dụ sai trong kế hoạch (vị trí 2, 5, 11; đúng là 2, 5, 12) và sửa trong bộ kiểm thử\\ \addlinespace
-05/12/2026\newline Trần Văn Quyết & Claude Code (Opus 5.5) & Mô-đun đọc tệp, bộ kiểm thử, sinh dữ liệu, benchmark, script, README & Biên dịch không cảnh báo, kiểm thử qua; cố ý bỏ chồng lấn thì kiểm thử bắt được lỗi; so với đáp án của 15 mẫu trên english\\ \addlinespace
+05/12/2026\newline Trần Văn Quyết & Claude Code (Opus 5.5) & Tìm kiếm dữ liệu phù hợp với bài toán, cấu trúc kho giai đoạn đầu; kết quả là bộ dữ liệu trong \maurl{data/} và các script tải, chuẩn bị, kiểm tra dữ liệu & Xem liên kết ở \tb{ailink}\\ \addlinespace
 15/12/2026\newline Phạm Anh Phú & Claude Code (Opus 5.5) & Ghép mã KMP song song do thành viên tự viết vào kho; tích vô hướng song song; kiểm tra race condition; tài liệu PCAM và OpenMP & Ba chương trình kiểm thử qua; 4/4 đột biến bị phát hiện\\ \addlinespace
 20/12/2026\newline Bùi Tiến Đạt & Claude Code (Sonnet 5.6) & Nội dung trao đổi xem ở liên kết trong \tb{ailink} & Xem liên kết\\ \addlinespace
 26/12/2026 & Claude Code & Soạn bản thảo báo cáo từ mã nguồn, tài liệu và số liệu có sẵn của nhóm & Xem lần rà soát 27/12\\ \addlinespace
-27/12/2026 & Claude Code (Sonnet 5.6) & Rà soát báo cáo theo đề bài; bổ sung các bảng số liệu; cập nhật chương 4, 5 theo mã mới & Bảng số sinh bằng script từ CSV; chạy lại bốn chương trình kiểm thử\\ \addlinespace
+27/12/2026\newline Phạm Anh Phú & Claude Code (Sonnet 5.6) & Rà soát báo cáo theo đề bài; bổ sung các bảng số liệu; cập nhật chương 4, 5 theo mã mới & Bảng số sinh bằng script từ CSV; chạy lại bốn chương trình kiểm thử\\ \addlinespace
 27/12/2026\newline Bùi Tiến Đạt & Claude Code (Opus 5.6) & Trình bày lại báo cáo theo APA; viết lại và bổ sung nội dung các chương; đưa số liệu máy A vào chương 6; viết script sinh bảng và biểu đồ từ CSV; bổ sung tài liệu tham khảo; soạn bảng đóng góp của hai thành viên từ lịch sử Git; điền kết quả vào tài liệu PCAM và race condition & Đối chiếu số trong lời văn với CSV; kiểm tra tài liệu tham khảo qua DOI hoặc trang gốc; chạy lại bốn chương trình kiểm thử và phép thử đột biến\\
 \end{longtable}
 \endgroup
@@ -24,6 +24,7 @@ Nhóm có dùng ChatGPT \parencite{chatgpt} và Claude Code \parencite{claudecod
 \toprule
 Ngày & Công cụ & Liên kết chia sẻ\\ \midrule
 17/11/2026 & ChatGPT & \url{https://chatgpt.com/share/6afc746f-f93c-83ec-986c-9e08010c7d9d}\\ \addlinespace
+05/12/2026 & Claude Code & \url{https://claude.ai/share/f5641e63-933e-4102-b226-80e2cd4e5546}\\ \addlinespace
 20/12/2026 & Claude Code & \url{https://claude.ai/share/c99b06f2-4915-4aa2-a5f8-9616b28c1239}\\
 \bottomrule
 \end{tabularx}

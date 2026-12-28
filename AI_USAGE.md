@@ -60,13 +60,11 @@
 
 ### 6
 - Thời gian: 27/12/2026
-- Người sử dụng: (điền tên)
+- Người sử dụng: Phạm Anh Phú
 - Công cụ/mô hình: Claude Code (Claude Sonnet 5.6)
 - Mục đích: Rà soát và sửa báo cáo theo yêu cầu đồ án.
 - Prompt hoặc tóm tắt prompt: "Dựa vào file yêu cầu sửa lại báo cáo" (kèm tệp đề bài).
 - Kết quả: Thêm bảng thời gian theo phạm vi, bảng độ phân tán và efficiency của tích vô hướng, thư viện và phiên bản, nguồn và giấy phép, bảng đối chiếu yêu cầu trong `docs/bao-cao`; cập nhật chương 4, 5 theo code ở a5ec1d8.
-- Phần đã sử dụng: (điền)
-- Chỉnh sửa của nhóm: (điền)
 - Kiểm chứng: Bảng số sinh bằng script từ `results/summary_*.csv`; build lại và chạy 4 chương trình kiểm thử, đều qua (74, 30446, 30, 2401 kiểm tra). (Bổ sung phần nhóm tự kiểm tra.)
 - Commit/issue liên quan: a823fce, 3c66091
 
@@ -77,8 +75,6 @@
 - Mục đích: Trình bày lại báo cáo LaTeX theo APA và một báo cáo mẫu; bổ sung nội dung theo yêu cầu đồ án, mã nguồn và slide.
 - Prompt hoặc tóm tắt prompt: Gửi đề bài, một báo cáo mẫu và logo trường; yêu cầu sửa trình bày theo font của báo cáo mẫu, đặt logo ở trang bìa, xem mã nguồn và slide để trình bày đầy đủ những gì thầy yêu cầu, trình bày chuẩn APA, tài liệu tham khảo đầy đủ.
 - Kết quả: Viết lại các tệp `.tex` trong `docs/bao-cao`; thêm `sinh_so_lieu.py` (sinh bảng và biểu đồ từ `results/**/summary_*.csv`), `tailieu.bib`, thư mục `hinh/`, `fonts/`; đưa số liệu máy Ultra 7 155H vào chương 6 và thêm so sánh hai máy. Sau đó, theo yêu cầu của nhóm: soạn bảng đóng góp của TV1, TV2 trong `CONTRIBUTIONS.md` từ lịch sử Git; điền kết quả vào `docs/race_condition.md` và mục 7 của `docs/bao_cao_TV2_PCAM.md`; cập nhật tệp này và phụ lục B.
-- Phần đã sử dụng: (điền)
-- Chỉnh sửa của nhóm: (điền)
 - Kiểm chứng: AI đối chiếu số trong lời văn với CSV, kiểm tra tài liệu tham khảo qua DOI hoặc trang gốc, build bản sao của commit 3c66091 bằng GCC 13.2.0 rồi chạy 4 chương trình kiểm thử (74, 30446, 30, 2401 kiểm tra, đều qua) và `run_race_mutants.ps1` (phát hiện 4/4; M2 bị tính là phát hiện do chạy quá 180 s). Không đo lại hiệu năng. (Bổ sung phần nhóm tự kiểm tra.)
 - Commit/issue liên quan: 7c63f48
 
