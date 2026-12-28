@@ -17,8 +17,10 @@
 - Thời gian: 05/12/2026
 - Người sử dụng: Trần Văn Quyết
 - Công cụ/mô hình: Claude Code (Claude Opus 5.5)
+- Kết quả:
+  Bộ dữ liệu và script kiểm tra dữ liệu trong `data/` (`manifest`, `patterns`, `ground_truth`, `fixtures`, `metadata`), `scripts/{download_datasets,prepare_benchmarks,verify_datasets}.py`, `.gitattributes`, `.gitignore` (`7cfecdb`, `d5c268f` — giữ nguyên byte CRLF của `data/fixtures/tiny.txt`).
 - Link: https://claude.ai/share/f5641e63-933e-4102-b226-80e2cd4e5546
-- Mục đích, kết quả và phần đã sử dụng: Tìm kiếm dữ liệu phù hợp với bài toán, cấu trúc repo giai đoạn đầu
+- Mục đích và phần đã sử dụng: Tìm kiếm dữ liệu phù hợp với bài toán, cấu trúc repo giai đoạn đầu
 
 ### 3
 - Thời gian: 15/12/2026
