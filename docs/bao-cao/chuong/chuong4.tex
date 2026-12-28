@@ -38,7 +38,7 @@ Thành phần & Nội dung\\ \midrule
 \section{Vòng quét KMP dùng chung}
 Cả ba phiên bản gọi cùng một hàm \ma{kmpScan} (\dm{kmpscan}). Tham số \ma{ownEnd} giới hạn vị trí bắt đầu được giữ, \ma{base} đổi vị trí trong bộ đệm thành vị trí trong tệp. Bản tuần tự truyền \ma{ownEnd} bằng $N$ nên không bao giờ dừng sớm.
 
-\needspace{14\baselineskip}
+\Needspace{14\baselineskip}
 \begin{lstlisting}[caption={Vòng quét KMP có dừng sớm (include/search/KMPCore.h)},label={ma:kmpscan}]
 size_t j = 0;
 for (size_t i = begin; i < end; ++i) {
@@ -57,13 +57,7 @@ for (size_t i = begin; i < end; ++i) {
 \section{KMP song song trên RAM}
 \Dm{par} là phần lõi của \ma{searchKMPParallel}. Mỗi luồng ghi vào vector riêng \ma{parts[tid]}, luồng chính nối các vector sau vùng song song.
 
-Hai chi tiết cần chú ý:
-\begin{itemize}
-\item \textbf{Tràn số.} Biến \ma{end} được tính bằng \ma{start + min(chunkSize, totalPositions - start)}, và số khối được tính bằng phép chia lấy nguyên rồi cộng 1 nếu còn dư. Cách viết quen thuộc \ma{(a + chunkSize - 1) / chunkSize} sẽ tràn khi người dùng truyền kích thước khối rất lớn.
-\item \textbf{Ngoại lệ.} Ngoại lệ thoát khỏi vùng song song OpenMP sẽ làm chương trình dừng bằng \ma{std::terminate}, trong khi \ma{push_back} có thể ném \ma{std::bad_alloc} khi hết bộ nhớ. Vì vậy mỗi luồng tự bắt lỗi, ghi lỗi đầu tiên trong vùng \ma{critical}, bỏ qua các khối còn lại, và luồng chính ném lại lỗi sau vùng song song.
-\end{itemize}
-
-\needspace{22\baselineskip}
+\Needspace{18\baselineskip}
 \begin{lstlisting}[caption={Phần lõi của searchKMPParallel (src/search/KMPParallel.cpp)},label={ma:par}]
 std::vector<std::vector<size_t>> parts(threads);  // kết quả riêng của mỗi luồng
 std::exception_ptr error;                         // lỗi đầu tiên, nếu có
@@ -91,6 +85,13 @@ for (const auto& p : parts)                       // nối theo thứ tự luồ
     result.insert(result.end(), p.begin(), p.end());
 \end{lstlisting}
 
+\Needspace{5\baselineskip}
+Hai chi tiết cần chú ý:
+\begin{itemize}
+\item \textbf{Tràn số.} Biến \ma{end} được tính bằng \ma{start + min(chunkSize, totalPositions - start)}, và số khối được tính bằng phép chia lấy nguyên rồi cộng 1 nếu còn dư. Cách viết quen thuộc \ma{(a + chunkSize - 1) / chunkSize} sẽ tràn khi người dùng truyền kích thước khối rất lớn.
+\item \textbf{Ngoại lệ.} Ngoại lệ thoát khỏi vùng song song OpenMP sẽ làm chương trình dừng bằng \ma{std::terminate}, trong khi \ma{push_back} có thể ném \ma{std::bad_alloc} khi hết bộ nhớ. Vì vậy mỗi luồng tự bắt lỗi, ghi lỗi đầu tiên trong vùng \ma{critical}, bỏ qua các khối còn lại, và luồng chính ném lại lỗi sau vùng song song.
+\end{itemize}
+
 \section{Mô-đun đọc tệp}
 \begin{itemize}
 \item Tệp được mở ở chế độ nhị phân nên ký tự CRLF và byte 0 giữ nguyên, vị trí byte không bị lệch.
@@ -106,7 +107,7 @@ for (const auto& p : parts)                       // nối theo thứ tự luồ
 \section{Tích vô hướng}\label{muc:cddot}
 Bản tuần tự là một vòng lặp cộng dồn. Bản song song (\dm{dot}) thêm một chỉ thị OpenMP.
 
-\needspace{8\baselineskip}
+\Needspace{8\baselineskip}
 \begin{lstlisting}[caption={Tích vô hướng song song (src/vector/DotProductParallel.cpp)},label={ma:dot}]
 double sum = 0.0;
 #pragma omp parallel for schedule(static) reduction(+ : sum)

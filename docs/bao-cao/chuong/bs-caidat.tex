@@ -1,7 +1,7 @@
 \section{KMP đọc theo khối}
 Trong \dm{stream}, mỗi luồng tạo một \ma{FileRangeReader} riêng và một bộ đệm dùng lại giữa các khối. Vì mỗi luồng có handle tệp riêng nên vị trí đọc không bị luồng khác thay đổi. Với mỗi khối, luồng gọi \ma{readAt} rồi chạy \ma{kmpScan} trên bộ đệm với \ma{base = start}. Hàm kiểm tra số byte đọc được đúng bằng số byte cần, để không bỏ sót kết quả khi tệp bị thay đổi giữa chừng.
 
-\needspace{18\baselineskip}
+\Needspace{18\baselineskip}
 \begin{lstlisting}[caption={Phần lõi của searchKMPStreaming, rút gọn (src/search/KMPStreaming.cpp)},label={ma:stream}]
 #pragma omp parallel num_threads(threads)
 {

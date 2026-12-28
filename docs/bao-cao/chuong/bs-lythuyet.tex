@@ -1,7 +1,7 @@
 \subsection{Xây dựng bảng LPS}
 Bảng LPS được tính bằng chính ý tưởng của KMP: khớp mẫu với bản thân nó (\dm{lps}). Biến \ma{len} là độ dài tiền tố đồng thời là hậu tố đang có. Khi không kéo dài được, thuật toán lùi về \ma{lps[len - 1]} thay vì bắt đầu lại từ 0.
 
-\needspace{11\baselineskip}
+\Needspace{11\baselineskip}
 \begin{lstlisting}[caption={Hàm buildLPS (src/search/KMPSequential.cpp)},label={ma:lps}]
 std::vector<int> lps(m, 0);
 int len = 0;                              // độ dài tiền tố = hậu tố hiện có

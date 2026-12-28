@@ -8,7 +8,8 @@ powershell -ExecutionPolicy Bypass -File scripts/run_tests.ps1
 powershell -ExecutionPolicy Bypass -File scripts/run_race_mutants.ps1
 
 (*\textrm{\emph{\# Tìm một mẫu}}*)
-.\build\pts_search.exe --file data/fixtures/tiny.txt --pattern ABA --mode stream --threads 4 --chunk 1M
+.\build\pts_search.exe --file data/fixtures/tiny.txt --pattern ABA `
+    --mode stream --threads 4 --chunk 1M
 
 (*\textrm{\emph{\# Thực nghiệm}}*)
 powershell -ExecutionPolicy Bypass -File scripts/collect_env.ps1

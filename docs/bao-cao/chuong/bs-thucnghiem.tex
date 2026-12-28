@@ -4,6 +4,7 @@ Mục này dùng số liệu máy B vì máy A chỉ đo dữ liệu english. \T
 \input{chuong/bang-dulieu}
 \bieudo{speedup-b}{speedupb}{Speedup tổng theo loại dữ liệu và số mẫu trên máy B}{Tối đa 12 luồng, $C = 1$~MiB. Đường chấm xám là trường hợp lý tưởng.}
 
+\Needspace{9\baselineskip}
 \subsection{Dữ liệu DNA}
 Theo \tb{dna}, bản tuần tự mất 0,931~s, trong đó phần tìm chiếm khoảng 90\%. Tìm trên dna chậm hơn trên english dù mẫu chỉ xuất hiện 142 lần. Có thể do bảng chữ cái chỉ 4 ký tự làm khớp một phần thường xuyên và nhánh rẽ khó dự đoán. Phần tìm lớn nên song song hóa tốt: speedup phần tìm của \ma{par} là 7,61.
 
@@ -32,4 +33,5 @@ Cả hai máy đều đo english 200~MiB với cùng ma trận cấu hình (\tb{
 \input{chuong/bang-haimay}
 \bieudo{haimay}{haimay}{Speedup tổng trên hai máy}{english 200~MiB, một mẫu, $C = 1$~MiB.}
 
+\Needspace{7\baselineskip}
 Bản \ma{par} cho speedup gần như nhau trên hai máy (3,93 và 4,00) vì cả hai có cùng tỉ lệ đọc tệp $f \approx 0{,}12$. Đây là một bằng chứng nữa cho thấy phần đọc tuần tự mới là giới hạn, không phải CPU. Bản \ma{stream} thì hưởng lợi từ số lõi: 8,50 lần trên máy A (16 lõi) so với 7,48 lần trên máy B (8 lõi, 12 luồng logic). Kết luận chính, \ma{stream} nhanh hơn \ma{par} khoảng hai lần và tốn ít bộ nhớ hơn, giữ nguyên trên cả hai máy.

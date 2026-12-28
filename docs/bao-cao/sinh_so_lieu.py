@@ -157,7 +157,7 @@ for ds, n, name in SETS:
 table("dulieu", "dulieu", "Ảnh hưởng của loại dữ liệu và số mẫu trên máy B", "lrrrrrrrr",
       r"& \multicolumn{3}{c}{\ma{seq}} & \multicolumn{3}{c}{Speedup, 12 luồng} & \multicolumn{2}{c}{RAM đỉnh (MiB)} \\" "\n"
       r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}" "\n"
-      r"Dữ liệu & Đọc (s) & Tìm (s) & $f$ & \ma{par}, tìm & \ma{par}, tổng & \ma{stream} & \ma{par} & \ma{stream}", rows,
+      r"Dữ liệu & Đọc (s) & Tìm (s) & $f$ & \ma{par}, tìm & \ma{par}, tổng & \ma{stream} & \hspace*{1.6em}\ma{par} & \ma{stream}", rows,
       r"$C = 1$~MiB; $f$ là tỉ lệ thời gian đọc tệp trong tổng thời gian của bản \ma{seq}.")
 
 for name, ds, n, cap in (("dna", "dna200", 1, "Kết quả trên dữ liệu dna 200 MiB (máy B)"),

@@ -116,19 +116,19 @@ Bản \ma{stream} giữ nguyên cách chia khối và ánh xạ, nhưng mỗi lu
 \begin{figure}[!htbp]
 \caption{Trình tự đọc và tìm của hai bản song song (sơ đồ, không theo tỉ lệ)}\label{hinh:luongdulieu}
 \centering
-\begin{tikzpicture}[x=1cm,y=0.5cm,font=\footnotesize]
-  \node[anchor=west,font=\small\bfseries] at (0,4.9) {(a) par};
-  \fill[cam!75] (1.6,3.4) rectangle (5,4) node[midway,white] {đọc cả tệp};
-  \foreach \t in {0,1,2,3}{\node[anchor=west] at (0,{3.7-\t*0.8}) {luồng \t}; \fill[chinh!85] (5.05,{3.4-\t*0.8}) rectangle (7,{4-\t*0.8}) node[midway,white] {tìm};}
-  \fill[black!55] (7.05,3.4) rectangle (7.5,4) node[midway,white,font=\tiny] {gộp};
-  \begin{scope}[xshift=8.3cm]
-  \node[anchor=west,font=\small\bfseries] at (0,4.9) {(b) stream};
+\begin{tikzpicture}[x=1cm,y=0.54cm,font=\footnotesize]
+  \node[anchor=west,font=\small\bfseries] at (0,4.7) {(a) par};
+  \fill[cam!75] (1.6,3.4) rectangle (5,4) node[midway,white,font=\scriptsize] {\strut đọc cả tệp};
+  \foreach \t in {0,1,2,3}{\node[anchor=west] at (0,{3.7-\t*0.8}) {luồng \t}; \fill[chinh!85] (5.05,{3.4-\t*0.8}) rectangle (7,{4-\t*0.8}) node[midway,white,font=\scriptsize] {tìm};}
+  \fill[black!55] (7.05,3.4) rectangle (7.7,4) node[midway,white,font=\scriptsize] {gộp};
+  \begin{scope}[xshift=8.6cm]
+  \node[anchor=west,font=\small\bfseries] at (0,4.7) {(b) stream};
   \foreach \t in {0,1,2,3}{\node[anchor=west] at (0,{3.7-\t*0.8}) {luồng \t};
     \foreach \k in {0,1,2}{\fill[cam!75] ({1.6+\k*0.98},{3.4-\t*0.8}) rectangle +(0.3,0.6); \fill[chinh!85] ({1.92+\k*0.98},{3.4-\t*0.8}) rectangle +(0.62,0.6);}}
-  \fill[black!55] (4.6,3.4) rectangle (5.05,4) node[midway,white,font=\tiny] {gộp};
+  \fill[black!55] (4.6,3.4) rectangle (5.25,4) node[midway,white,font=\scriptsize] {gộp};
   \end{scope}
-  \draw[mui] (1.6,0.3)--(7.6,0.3) node[midway,below] {thời gian};
-  \draw[mui] (9.9,0.3)--(13.6,0.3) node[midway,below] {thời gian};
+  \draw[mui] (1.6,0.5)--(7.95,0.5) node[midway,below] {thời gian};
+  \draw[mui] (10.2,0.5)--(14.1,0.5) node[midway,below] {thời gian};
 \end{tikzpicture}
 \ghichu{Màu cam là đọc tệp, màu xanh là tìm.}
 \end{figure}
