@@ -9,15 +9,19 @@ Nhóm có dùng ChatGPT \parencite{chatgpt} và Claude Code \parencite{claudecod
 \bottomrule\endfoot
 17/11/2026\newline Bùi Tiến Đạt & ChatGPT & Lập kế hoạch, chia việc, gợi ý thiết kế PCAM, giao diện hàm và cấu trúc thư mục & Phát hiện một ví dụ sai trong kế hoạch (vị trí 2, 5, 11; đúng là 2, 5, 12) và sửa trong bộ kiểm thử\\ \addlinespace
 05/12/2026\newline Trần Văn Quyết & Claude Code (Opus 5.5) & Tìm kiếm dữ liệu phù hợp với bài toán, cấu trúc kho giai đoạn đầu; kết quả là bộ dữ liệu trong \maurl{data/} và các script tải, chuẩn bị, kiểm tra dữ liệu & Xem liên kết ở \tb{ailink}\\ \addlinespace
-15/12/2026\newline Phạm Anh Phú & Claude Code (Opus 5.5) & Ghép mã KMP song song do thành viên tự viết vào kho; tích vô hướng song song; kiểm tra race condition; tài liệu PCAM và OpenMP & Ba chương trình kiểm thử qua; 4/4 đột biến bị phát hiện\\ \addlinespace
+15/12/2026\newline Phạm Anh Phú & Claude Code (Opus 5.5) & Rà soát và sửa hai chương trình KMP song song do thành viên viết: sửa công thức chia khối, thêm dừng sớm; viết lại phần đọc của bản đọc theo khối để mỗi luồng có bộ đệm riêng & 78/78 lần chạy đúng với ba cỡ bộ đệm; khớp đáp án đếm riêng trên tệp 10 triệu ký tự\\ \addlinespace
+15/12/2026\newline Phạm Anh Phú & Claude Code (Opus 5.5) & Ghép mã KMP song song ở lần trên vào kho; tích vô hướng song song; kiểm tra race condition; tài liệu PCAM và OpenMP & Ba chương trình kiểm thử qua; 4/4 đột biến bị phát hiện\\ \addlinespace
 20/12/2026\newline Bùi Tiến Đạt & Claude Code (Sonnet 5.6) & Hỏi đáp về mã nguồn phần KMP tuần tự & Xem liên kết ở \tb{ailink}\\ \addlinespace
-26/12/2026 & Claude Code & Soạn bản thảo báo cáo từ mã nguồn, tài liệu và số liệu có sẵn của nhóm & Xem lần rà soát 27/12\\ \addlinespace
-27/12/2026\newline Phạm Anh Phú & Claude Code (Sonnet 5.6) & Rà soát báo cáo theo đề bài; bổ sung các bảng số liệu; cập nhật chương 4, 5 theo mã mới & Bảng số sinh bằng script từ CSV; chạy lại bốn chương trình kiểm thử\\ \addlinespace
-27/12/2026\newline Bùi Tiến Đạt & Claude Code (Opus 5.6) & Trình bày lại báo cáo theo APA; viết lại và bổ sung nội dung các chương; đưa số liệu máy A vào chương 6; viết script sinh bảng và biểu đồ từ CSV; bổ sung tài liệu tham khảo; soạn bảng đóng góp của hai thành viên từ lịch sử Git; điền kết quả vào tài liệu PCAM và race condition & Đối chiếu số trong lời văn với CSV; kiểm tra tài liệu tham khảo qua DOI hoặc trang gốc; chạy lại bốn chương trình kiểm thử và phép thử đột biến\\
+22--23/12/2026\newline Phạm Anh Phú & Claude Code (Sonnet 5.5, Sonnet 5.6) & Build và chạy các lệnh đo của nhóm trên máy A, đóng gói tệp CSV; AI chỉ chạy lệnh, số liệu do chương trình đo ghi & 4/4 chương trình kiểm thử qua; 164 cấu hình không lỗi, sau đó đối chiếu khớp đáp án độc lập\\ \addlinespace
+25/12/2026\newline Phạm Anh Phú & Claude Code (Opus 5.6) & Sửa slide 6, 8, 10, 14 cho khớp mã nguồn và số liệu; bổ sung ca kiểm thử; bắt ngoại lệ trong bản song song trên RAM, tránh tràn số trong bản đọc theo khối & Ca kiểm thử mới bắt được lỗi trên mã cũ và qua trên mã mới; 4/4 đột biến bị phát hiện\\ \addlinespace
+25/12/2026\newline Phạm Anh Phú & Claude Code (Opus 5.6) & Soạn câu hỏi và trả lời để ôn vấn đáp; không đưa vào sản phẩm & Đối chiếu với mã nguồn và CSV\\ \addlinespace
+26/12/2026\newline Phạm Anh Phú & Claude Code (Sonnet 5.6) & Soạn bản thảo báo cáo từ mã nguồn, tài liệu và số liệu có sẵn của nhóm & Đối chiếu bảng số với CSV; rà soát lại ngày 27/12\\ \addlinespace
+27/12/2026\newline Phạm Anh Phú & Claude Code (Sonnet 5.6, Opus 5.6) & Rà soát báo cáo theo đề bài; bổ sung các bảng số liệu; cập nhật chương 4, 5 theo mã mới & Bảng số sinh bằng script từ CSV; chạy lại bốn chương trình kiểm thử\\ \addlinespace
+27/12/2026\newline Bùi Tiến Đạt & Claude Code (Opus 5.6) & Trình bày lại báo cáo theo APA; viết lại và bổ sung nội dung các chương; đưa số liệu máy A vào chương 6; viết script sinh bảng và biểu đồ từ CSV; bổ sung tài liệu tham khảo; soạn bảng đóng góp của hai thành viên từ lịch sử Git; điền kết quả vào tài liệu PCAM và race condition & Đối chiếu số trong lời văn với CSV; kiểm tra tài liệu tham khảo qua DOI hoặc trang gốc; chạy lại bốn chương trình kiểm thử và phép thử đột biến\\ \addlinespace
+28/12/2026\newline Phạm Anh Phú & Claude Code (Opus 5.6) & Tổng hợp các lần dùng AI của thành viên từ lịch sử trò chuyện, cập nhật phụ lục này và \maurl{AI_USAGE.md} & Đối chiếu với lịch sử trò chuyện và lịch sử Git\\
 \end{longtable}
 \endgroup
 
-\clearpage
 \begin{table}[H]
 \caption{Liên kết minh chứng sử dụng AI}\label{tab:ailink}
 \footnotesize\begin{tabularx}{\linewidth}{@{}L{1.9cm}L{2.4cm}Y@{}}
