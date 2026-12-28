@@ -9,7 +9,6 @@
 - Mục đích: Lập kế hoạch, phân chia công việc cho 3 thành viên, gợi ý thiết kế chương trình và cấu trúc thư mục cho Chủ đề 7.
 - Prompt hoặc tóm tắt prompt: Dán đề bài, nêu chủ đề 7, yêu cầu lên kế hoạch, chia việc cho 3 người, gợi ý thiết kế và cấu trúc folder.
 - Kết quả: Kế hoạch 5 tuần, thiết kế PCAM, giao diện hàm (mục 8), cấu trúc thư mục, danh sách test.
-- Phần đã sử dụng: (điền)
 - Chỉnh sửa của nhóm: (điền). Ghi chú: ví dụ "ABABCABCABABABC", mẫu "ABC" trong kế hoạch ghi kết quả 2, 5, 11 là sai; đúng là 2, 5, 12 (đã sửa trong test).
 - Link: https://chatgpt.com/share/6afc746f-f93c-83ec-986c-9e08010c7d9d
 
@@ -44,7 +43,7 @@
 - Người sử dụng: Bùi Tiến Đạt
 - Công cụ/mô hình: Claude Code (Claude Sonnet 5.6)
 - Link: https://claude.ai/share/c99b06f2-4915-4aa2-a5f8-9616b28c1239
-- Mục đích, kết quả và phần đã sử dụng: (điền)
+- Mục đích, kết quả và phần đã sử dụng: hỏi đáp mã nguồn phần KMP tuần tự
 
 ### 5
 - Thời gian: 26/12/2026
