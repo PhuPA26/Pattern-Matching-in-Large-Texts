@@ -17,13 +17,8 @@
 - Thời gian: 05/12/2026
 - Người sử dụng: Trần Văn Quyết
 - Công cụ/mô hình: Claude Code (Claude Opus 5.5)
-- Mục đích: Hỗ trợ phần việc của TV3: module đọc tệp, bộ kiểm thử, chương trình sinh dữ liệu, benchmark, script build/chạy/vẽ biểu đồ, README.
-- Prompt hoặc tóm tắt prompt: "Mình là TV3, đã tải dữ liệu, làm tất cả những gì TV3 có thể làm hiện tại."
-- Kết quả: `include/io`, `src/io`, `include/benchmark`, `src/benchmark`, `src/utils`, `src/stubs`, `tests/`, `scripts/*.ps1`, `scripts/plot_results.py`, `CMakeLists.txt`, `README.md`.
-- Phần đã sử dụng: (điền)
-- Chỉnh sửa của nhóm: (điền)
-- Kiểm chứng: Build không cảnh báo (`-Wall -Wextra`); 3 test qua. Thử cố ý cài bản song song thiếu overlap, `test_search_correctness` bắt được 141/765 kiểm tra sai. Benchmark đối chiếu đủ 3.036.819 vị trí của 15 mẫu trên `english200` với đáp án trong `data/ground_truth`. (Bổ sung phần nhóm tự kiểm tra.)
-- Commit/issue liên quan: bdcaef1, 11dea7b, f18c110, 6aad83d, d296268
+- Link: https://claude.ai/share/f5641e63-933e-4102-b226-80e2cd4e5546
+- Mục đích, kết quả và phần đã sử dụng: Tìm kiếm dữ liệu phù hợp với bài toán, cấu trúc repo giai đoạn đầu
 
 ### 3
 - Thời gian: 15/12/2026
